@@ -238,17 +238,7 @@ export default function HomePage({
             {t("text")}
           </p>
 
-          <div className="flex flex-wrap justify-center md:justify-start gap-2.5">
-            <span className="px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-white bg-gradient-to-br from-orange-500 to-orange-600 shadow-md shadow-orange-500/25">
-              ⚡ Plată instant
-            </span>
-            <span className="px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-white bg-gradient-to-br from-orange-500 to-orange-600 shadow-md shadow-orange-500/25">
-              📱 Fără aplicație
-            </span>
-            <span className="px-4 py-2 rounded-full text-xs sm:text-sm font-bold text-white bg-gradient-to-br from-orange-500 to-orange-600 shadow-md shadow-orange-500/25">
-              🔒 Securizat
-            </span>
-          </div>
+
         </div>
 
         <div className="md:col-span-5 flex justify-center">
