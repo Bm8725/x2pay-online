@@ -1,0 +1,238 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ==================== ENUM-URI ====================
+
+enum UserRole {
+  SUPER_ADMIN // Tu (administratorul platformei x2pay)
+  ORG_ADMIN   // Patronul / administratorul firmei comerciante
+  OPERATOR    // Angajat care vede/gestionează doar aparatele alocate lui
+}
+
+enum PaymentStatus {
+  PENDING        // Comandă creată în Viva, se așteaptă plata
+  PAID           // Viva a confirmat plata, se trimite comanda MQTT la aparat
+  DISPENSED      // Aparatul a confirmat că a turnat produsul
+  DISPENSE_ERROR // Clientul a plătit, dar aparatul nu a confirmat turnarea!
+  FAILED         // Plata a eșuat sau a fost anulată
+  REFUNDED       // Bani returnați
+}
+
+enum AlertType {
+  HIGH_TEMP
+  DOOR_OPEN
+  LOW_STOCK
+  DEVICE_OFFLINE
+  DISPENSE_FAILED
+}
+
+enum AlertSeverity {
+  INFO
+  WARNING
+  CRITICAL
+}
+
+// ==================== 1. UTILIZATORI & ORGANIZAȚII ====================
+
+model Organization {
+  id        String   @id @default(cuid())
+  name      String
+  vatNumber String?  // CUI / CIF
+  address   String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users       User[]
+  devices     Device[]
+  payments    Payment[]
+  alerts      Alert[]
+  vivaAccount VivaAccount?
+}
+
+model User {
+  id             String   @id @default(cuid())
+  email          String   @unique
+  passwordHash   String?
+  name           String?
+  role           UserRole @default(ORG_ADMIN)
+  locale         String   @default("ro") // ro, en, hu
+  emailVerified  DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organizationId String?
+  organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  // Aparate alocate acestui operator (pentru /dashboard/users/[id])
+  assignedDevices Device[] @relation("DeviceOperators")
+
+  // Relații standard NextAuth
+  accounts Account[]
+  sessions Session[]
+}
+
+// Tabele necesare pentru NextAuth (Auth.js)
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ==================== 2. CONTURI VIVA ====================
+
+model VivaAccount {
+  id             String   @id @default(cuid())
+  organizationId String   @unique
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  merchantId     String?  // ID-ul comerciantului din sistemul Viva
+  sourceCode     String?  // Codul sursei de plată Viva
+  accessToken    String?  @db.Text
+  refreshToken   String?  @db.Text
+  tokenExpiresAt DateTime?
+  isConnected    Boolean  @default(false)
+
+  // Comisionul platformei x2pay (ex: 2.50 = 2.5%)
+  commissionRate Decimal  @default(0.00) @db.Decimal(5, 2)
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+// ==================== 3. APARATE IOT & TELEMETRIE ====================
+
+model Device {
+  id             String   @id @default(cuid())
+  serialNumber   String   @unique // Username-ul MQTT în EMQX (ex: "x2p-001")
+  mqttSecret     String   // Parola MQTT verificată de /api/iot/auth
+  name           String   // Ex: "Dozator Piața Mare"
+  location       String?
+  isActive       Boolean  @default(true)
+
+  // Configurare produs & preț
+  pricePerUnit   Decimal  @db.Decimal(10, 2) // Ex: 6.50
+  currency       String   @default("RON")    // RON, EUR, HUF
+  unitLabel      String   @default("Litru")  // Litru, Porție, etc.
+  minQuantity    Decimal  @default(0.5) @db.Decimal(10, 2)
+  maxQuantity    Decimal  @default(5.0) @db.Decimal(10, 2)
+
+  // Stare live (actualizată din webhook-ul EMQX)
+  isOnline       Boolean  @default(false)
+  lastSeenAt     DateTime?
+  currentTemp    Decimal? @db.Decimal(5, 2)  // Ex: 3.80 °C
+  stockLevel     Int?     // Procent (0-100) sau litri rămași
+  isDoorOpen     Boolean  @default(false)
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  // Operatorii care au acces la acest aparat
+  operators      User[]   @relation("DeviceOperators")
+
+  payments       Payment[]
+  telemetry      TelemetryLog[]
+  alerts         Alert[]
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([organizationId])
+}
+
+model TelemetryLog {
+  id          String   @id @default(cuid())
+  deviceId    String
+  device      Device   @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+
+  temperature Decimal? @db.Decimal(5, 2)
+  stockLevel  Int?
+  recordedAt  DateTime @default(now())
+
+  @@index([deviceId, recordedAt]) // Esențial pentru graficele de temperatură rapide
+}
+
+// ==================== 4. PLĂȚI ====================
+
+model Payment {
+  id                String        @id @default(cuid())
+  vivaOrderCode     String?       @unique // Returnat de Viva la create-order
+  vivaTransactionId String?       @unique // Primit în webhook la confirmare
+
+  amount            Decimal       @db.Decimal(10, 2) // Suma totală plătită de client
+  platformFee       Decimal       @default(0.00) @db.Decimal(10, 2) // Comisionul x2pay
+  currency          String        @default("RON")
+  quantity          Decimal       @db.Decimal(10, 2) // Cât produs a cumpărat (ex: 2.00 L)
+
+  status            PaymentStatus @default(PENDING)
+  dispensedAt       DateTime?     // Momentul exact când aparatul a confirmat turnarea
+  rawWebhookData    Json?         // Utile pentru debugging dacă apare o eroare Viva
+
+  deviceId          String
+  device            Device        @relation(fields: [deviceId], references: [id])
+
+  organizationId    String
+  organization      Organization  @relation(fields: [organizationId], references: [id])
+
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  @@index([organizationId, createdAt])
+  @@index([deviceId])
+}
+
+// ==================== 5. ALERTE ====================
+
+model Alert {
+  id             String        @id @default(cuid())
+  type           AlertType
+  severity       AlertSeverity @default(WARNING)
+  message        String
+  isResolved     Boolean       @default(false)
+  resolvedAt     DateTime?
+
+  deviceId       String
+  device         Device        @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+
+  organizationId String
+  organization   Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  createdAt      DateTime      @default(now())
+
+  @@index([organizationId, isResolved])
+}
