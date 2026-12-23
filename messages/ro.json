@@ -20,8 +20,10 @@
     "terms": "Termeni și condiții",
     "gdpr": "GDPR",
     "privacy": "Politica de confidențialitate",
+    "legal": "Cadrul legal",
     "status": "Toate sistemele funcționează normal",
     "poweredBy": "Plăți procesate securizat prin Viva Wallet"
+
   },
 
   "HomePage": {
@@ -78,5 +80,7 @@
     "ctaPrimary": "Creează cont",
     "ctaSecondary": "Contactează-ne"
   }
+
+
   }
 

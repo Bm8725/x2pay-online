@@ -238,3 +238,35 @@ model Alert {
 
   @@index([organizationId, isResolved])
 }
+
+//contact model 
+model ContactMessage {
+  id           String   @id @default(cuid())
+  topic        String   // "hardware", "integration", "support", "partnership"
+  machineType  String?  // "milk", "coffee", "vending", "carwash", "other"
+  fleetSize    String?  // "1-5", "6-20", "20+"
+  name         String
+  company      String?
+  cui          String?  // CUI / VAT ID
+  country      String   @default("România")
+  county       String?  // Județ / Regiune
+  city         String?  // Localitate
+  email        String
+  phone        String
+  locale       String   @default("ro")
+  message      String
+  status       String   @default("NEW") // NEW, READ, REPLIED
+  createdAt    DateTime @default(now())
+}
+
+// legal info et ctc 
+model LegalDocument {
+  id        String   @id @default(cuid())
+  slug      String   // "terms", "gdpr", "privacy", "compliance"
+  locale    String   // "ro", "en", "hu"
+  title     String
+  content   String   @db.Text
+  updatedAt DateTime @updatedAt
+
+  @@unique([slug, locale])
+}

@@ -153,15 +153,18 @@ export function Footer() {
             </span>
             <span className="hidden text-white/30 sm:inline">|</span>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <Link href={`/${locale}/contact`} className="transition hover:text-white hover:underline">
+              <Link href={`/${locale}/terms`} className="transition hover:text-white hover:underline">
                 {t("terms")}
               </Link>
-              <Link href={`/${locale}/contact`} className="transition hover:text-white hover:underline">
+              <Link href={`/${locale}/gdpr`} className="transition hover:text-white hover:underline">
                 {t("gdpr")}
               </Link>
-              <Link href={`/${locale}/contact`} className="transition hover:text-white hover:underline">
+              <Link href={`/${locale}/privacy`} className="transition hover:text-white hover:underline">
                 {t("privacy")}
               </Link>
+                <Link href={`/${locale}/legal`} className="transition hover:text-white hover:underline">
+                {t("legal")}
+                </Link>
             </div>
           </div>
 
