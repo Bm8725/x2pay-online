@@ -26,8 +26,8 @@
 
   "HomePage": {
     "eyebrow": "PLĂȚI QR & TELEMETRIE IOT",
-    "title": "Încasări contactless pentru automate comerciale.",
-    "text": "Clienții scanează codul QR și plătesc instant cu cardul, Apple Pay sau Google Pay. Banii ajung direct în contul tău Viva Wallet, iar aparatul livrează automat.",
+     "title": "Alternativă legală de plată electronică pentru automate comerciale.",
+    "text": "Asigură conformitatea cu legislația din România (Legea 406/2023 / OUG 193/2002) și normele europene privind acceptarea mijloacelor moderne de plată, fără POS-uri fizice costisitoare. Clienții plătesc instant prin QR cu cardul, Apple Pay sau Google Pay, iar încasările ajung direct în contul tău Viva.com.",
     "primaryCta": "Deschide cont",
     "secondaryCta": "Vezi prețurile",
     "trust1": "Decontare directă Viva Wallet",
@@ -48,5 +48,35 @@
     "ctaTitle": "Gata să îți conectezi primul automat?",
     "ctaSubtitle": "Creezi contul în 2 minute și primești imediat codurile QR.",
     "ctaButton": "Creează cont gratuit"
+  },
+
+  "AboutPage": {
+    "eyebrow": "DESPRE X2PAY.ONLINE",
+    "title": "Conectăm automatele comerciale la economia fără numerar.",
+    "subtitle": "Construim infrastructura completă dintre plățile digitale instant și echipamentele fizice autonome — fără POS-uri scumpe, fără mentenanță complicată.",
+    "stat1Value": "< 2.5 sec",
+    "stat1Label": "Latență medie plată → pornire releu",
+    "stat2Value": "24 / 7",
+    "stat2Label": "Telemetrie & alerte EMQX în timp real",
+    "stat3Value": "0% blocaj",
+    "stat3Label": "Decontare directă în contul tău Viva.com",
+    "storyEyebrow": "MISIUNEA NOASTRĂ",
+    "storyTitle": "Tehnologie industrială, simplă ca o scanare cu telefonul.",
+    "storyP1": "Operatorii de dozatoare, automate de cafea, vending sau spălătorii self-service pierd zilnic vânzări din cauza lipsei de numerar sau a POS-urilor clasice care se blochează și costă enorm.",
+    "storyP2": "Cu x2pay și modulul propriu x2qsmart (MDB / GPRS / GPS), orice aparat devine un punct de vânzare inteligent: clientul scanează codul QR, plătește cu Apple Pay, Google Pay sau cardul, iar produsul este livrat automat.",
+    "photoCaption": "Echipa & Infrastructura IoT x2pay",
+    "pillarsEyebrow": "ARHITECTURA NOASTRĂ",
+    "pillarsTitle": "Trei straturi construite pentru fiabilitate maximă.",
+    "pillar1Title": "Decontare Directă Viva.com",
+    "pillar1Desc": "Nu reținem banii tăi. Fiecare tranzacție este procesată securizat prin Viva Wallet și ajunge direct în contul tău de comerciant.",
+    "pillar2Title": "Cloud IoT & Telemetrie EMQX",
+    "pillar2Desc": "Comunicație bidirecțională criptată prin MQTT. Vezi live temperatura, stocul, semnalul GSM și primești alerte instant.",
+    "pillar3Title": "Hardware x2qsmart Plug & Play",
+    "pillar3Desc": "Modul dedicat cu interfață MDB, modem GPRS/4G integrat și localizare GPS, gata de montat în câteva minute.",
+    "ctaTitle": "Vrei să vezi cum funcționează pe aparatele tale?",
+    "ctaSubtitle": "Discută cu echipa noastră sau testează fluxul de plată QR chiar acum.",
+    "ctaPrimary": "Creează cont",
+    "ctaSecondary": "Contactează-ne"
   }
-}
+  }
+

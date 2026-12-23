@@ -35,90 +35,119 @@ function DemoQrCard({ locale }: { locale: string }) {
   return (
     <Link
       href={`/${locale}/pay/demo`}
-      className="group block w-full max-w-[320px] rounded-3xl border border-orange-200/80 bg-white p-6 shadow-xl shadow-orange-500/10 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/50"
+      className="group block w-full max-w-[320px] rounded-3xl border border-orange-200/80 bg-white p-6 shadow-2xl shadow-black/25 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/50"
     >
+      {/* Header Card */}
       <div className="flex items-center justify-between">
-        <span className="inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-[11px] font-bold tracking-wider text-brand-500 uppercase">
-          <span className="h-1.5 w-1.5 rounded-full bg-brand-500 animate-ping" />
-          DEMO SCAN &amp; PAY
+        <span className="inline-flex items-center rounded-full bg-brand-50 px-3 py-1 text-[10px] font-bold tracking-widest text-brand-500 uppercase">
+          INSTANT QR CHECKOUT
         </span>
-        <ArrowUpRight className="h-4 w-4 text-gray-400 transition group-hover:text-brand-500" />
+        <ArrowUpRight className="h-4 w-4 text-gray-400 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand-500" />
       </div>
 
+      {/* Zona pătrată cu intercalare smooth QR <-> Payment Approved */}
       <div className="relative my-5 aspect-square w-full overflow-hidden rounded-2xl border border-orange-100 bg-orange-50/30 p-4">
-        <div className="pointer-events-none absolute inset-x-4 top-1/2 h-0.5 -translate-y-1/2 bg-gradient-to-r from-transparent via-brand-500 to-transparent opacity-80 animate-pulse" />
+        {/* Strat 1: Codul QR + raza de scanare */}
+        <div className="animate-cycle-qr absolute inset-4">
+          <div className="animate-qr-laser pointer-events-none absolute inset-x-0 h-0.5 bg-gradient-to-r from-transparent via-brand-500 to-transparent opacity-85" />
 
-        <svg
-          viewBox={`-1 -1 ${size + 2} ${size + 2}`}
-          role="img"
-          aria-label="Demo QR Code x2pay.online"
-          className="block h-auto w-full"
-        >
-          <defs>
-            <linearGradient id="qrBrand" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#ff5500" />
-              <stop offset="100%" stopColor="#e61e1e" />
-            </linearGradient>
-          </defs>
-
-          {[
-            { x: 0, y: 0 },
-            { x: size - 7, y: 0 },
-            { x: 0, y: size - 7 },
-          ].map((pos, idx) => (
-            <g key={idx} transform={`translate(${pos.x}, ${pos.y})`}>
-              <rect
-                x="0"
-                y="0"
-                width="7"
-                height="7"
-                rx="1.8"
-                fill="none"
-                stroke="#111827"
-                strokeWidth="1"
-              />
-              <rect x="2" y="2" width="3" height="3" rx="0.9" fill="url(#qrBrand)" />
-            </g>
-          ))}
-
-          {modules.map((m) => (
-            <rect
-              key={`${m.r}-${m.c}`}
-              x={m.c + 0.12}
-              y={m.r + 0.12}
-              width="0.76"
-              height="0.76"
-              rx="0.25"
-              fill={m.accent ? "url(#qrBrand)" : "#111827"}
-            />
-          ))}
-
-          <rect x="8.2" y="8.2" width="4.6" height="4.6" rx="1.2" fill="#fff5ed" />
-          <text
-            x="10.5"
-            y="11.35"
-            textAnchor="middle"
-            fontSize="2.6"
-            fontWeight="800"
-            className="font-sans"
-            fill="url(#qrBrand)"
+          <svg
+            viewBox={`-1 -1 ${size + 2} ${size + 2}`}
+            role="img"
+            aria-label="Demo QR Code x2pay.online"
+            className="block h-auto w-full"
           >
-            x2
-          </text>
-        </svg>
+            <defs>
+              <linearGradient id="qrBrand" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#ff5500" />
+                <stop offset="100%" stopColor="#e61e1e" />
+              </linearGradient>
+            </defs>
+
+            {[
+              { x: 0, y: 0 },
+              { x: size - 7, y: 0 },
+              { x: 0, y: size - 7 },
+            ].map((pos, idx) => (
+              <g key={idx} transform={`translate(${pos.x}, ${pos.y})`}>
+                <rect
+                  x="0"
+                  y="0"
+                  width="7"
+                  height="7"
+                  rx="1.8"
+                  fill="none"
+                  stroke="#111827"
+                  strokeWidth="1"
+                />
+                <rect x="2" y="2" width="3" height="3" rx="0.9" fill="url(#qrBrand)" />
+              </g>
+            ))}
+
+            {modules.map((m) => (
+              <rect
+                key={`${m.r}-${m.c}`}
+                x={m.c + 0.12}
+                y={m.r + 0.12}
+                width="0.76"
+                height="0.76"
+                rx="0.25"
+                fill={m.accent ? "url(#qrBrand)" : "#111827"}
+              />
+            ))}
+
+            <rect x="8.2" y="8.2" width="4.6" height="4.6" rx="1.2" fill="#fff5ed" />
+            <text
+              x="10.5"
+              y="11.35"
+              textAnchor="middle"
+              fontSize="2.6"
+              fontWeight="800"
+              className="font-sans"
+              fill="url(#qrBrand)"
+            >
+              x2
+            </text>
+          </svg>
+        </div>
+
+        {/* Strat 2: Payment Approved + IoT Dispatch */}
+        <div className="animate-cycle-paid pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-white/98 p-5 text-center">
+          <div className="flex h-13 w-13 items-center justify-center rounded-2xl bg-emerald-500 text-white shadow-md shadow-emerald-500/20">
+            <CheckCircle2 className="h-7 w-7" />
+          </div>
+
+          <p className="mt-3 text-[11px] font-bold tracking-wider text-emerald-600 uppercase">
+            Payment Approved
+          </p>
+
+          <p className="mt-1 text-2xl font-extrabold tracking-tight text-ink">
+            25.00 RON
+          </p>
+
+          <p className="mt-1 text-xs font-medium text-gray-400">
+            Apple Pay • Viva.com
+          </p>
+
+          <div className="mt-3.5 inline-flex items-center rounded-full border border-gray-200 bg-gray-50 px-3 py-1 text-[11px] font-semibold text-gray-700">
+            IoT Relay Triggered
+          </div>
+        </div>
       </div>
 
+      {/* Footer Card */}
       <div className="flex items-center justify-between border-t border-gray-100 pt-3.5">
         <div>
-          <span className="block text-[11px] font-medium text-gray-400">Total demo</span>
-          <strong className="text-base font-extrabold text-ink">25,00 RON</strong>
+          <span className="block text-[11px] font-medium text-gray-400">Demo amount</span>
+          <strong className="text-base font-extrabold text-ink">25.00 RON</strong>
         </div>
-        <span className="rounded-full bg-ink px-3.5 py-1.5 text-xs font-semibold text-white transition group-hover:bg-brand-500">
+        <span className="rounded-full bg-ink px-3.5 py-1.5 text-xs font-semibold text-white transition-colors duration-200 group-hover:bg-brand-500">
           Apple Pay / Card
         </span>
       </div>
     </Link>
   );
+
 }
 
 export default function HomePage({
@@ -151,7 +180,7 @@ export default function HomePage({
 
   return (
     <div className="bg-white text-ink">
-      {/* 1. HERO CORPORATE CU POZĂ DISCRETĂ ÎN FUNDAL & AURĂ PORTOCALIE */}
+
       {/* 1. HERO CORPORATE PE POZĂ DARK CU ACCENTE PORTOCALII */}
       <section className="relative overflow-hidden bg-ink text-white">
         {/* Strat Poză Fundal + Overlay Portocaliu-Dark */}

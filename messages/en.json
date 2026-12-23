@@ -26,8 +26,9 @@
 
   "HomePage": {
     "eyebrow": "QR PAYMENTS & IOT TELEMETRY",
-    "title": "Contactless payments for commercial vending.",
-    "text": "Customers scan the QR code and pay instantly with card, Apple Pay, or Google Pay. Funds settle directly into your Viva Wallet account and the machine dispenses automatically.",
+       "title": "Legally compliant electronic payment alternative for commercial vending.",
+    "text": "Meet statutory electronic payment requirements in Romania (Law 406/2023 / GEO 193/2002) and across the European Union without costly physical POS terminals. Customers pay instantly via QR with card, Apple Pay, or Google Pay, with direct settlement to your Viva.com account.",
+
     "primaryCta": "Open account",
     "secondaryCta": "View pricing",
     "trust1": "Direct Viva Wallet settlement",
@@ -48,5 +49,34 @@
     "ctaTitle": "Ready to connect your first machine?",
     "ctaSubtitle": "Create your account in 2 minutes and generate your QR codes right away.",
     "ctaButton": "Create free account"
+  },
+
+  "AboutPage": {
+    "eyebrow": "ABOUT X2PAY.ONLINE",
+    "title": "Connecting commercial vending to the cashless economy.",
+    "subtitle": "We build the end-to-end bridge between instant digital payments and autonomous physical machines—without expensive POS terminals or complex maintenance.",
+    "stat1Value": "< 2.5 sec",
+    "stat1Label": "Average latency from payment to relay trigger",
+    "stat2Value": "24 / 7",
+    "stat2Label": "Real-time EMQX telemetry & alerts",
+    "stat3Value": "Direct",
+    "stat3Label": "Instant settlement to your Viva.com account",
+    "storyEyebrow": "OUR MISSION",
+    "storyTitle": "Industrial reliability, as simple as scanning with a phone.",
+    "storyP1": "Operators of milk dispensers, coffee machines, snack vending, and self-service car washes lose sales every day due to lack of cash or bulky card terminals that jam and require costly upkeep.",
+    "storyP2": "With x2pay and our dedicated x2qsmart module (MDB / GPRS / GPS), any machine becomes a smart point of sale: customers scan the QR code, pay via Apple Pay, Google Pay, or card, and receive their product immediately.",
+    "photoCaption": "x2pay IoT Infrastructure & Hardware Lab",
+    "pillarsEyebrow": "OUR ARCHITECTURE",
+    "pillarsTitle": "Three layers engineered for maximum uptime.",
+    "pillar1Title": "Direct Viva.com Settlement",
+    "pillar1Desc": "We never hold your funds. Every payment is securely processed via Viva Wallet and settles directly into your merchant account.",
+    "pillar2Title": "EMQX IoT Cloud & Telemetry",
+    "pillar2Desc": "Encrypted bidirectional MQTT communication. Track live temperature, stock levels, GSM signal, and instant alerts.",
+    "pillar3Title": "x2qsmart Plug & Play Hardware",
+    "pillar3Desc": "Purpose-built controller with MDB interface, integrated GPRS modem, and live GPS tracking—installed in minutes.",
+    "ctaTitle": "Want to see how it works on your machines?",
+    "ctaSubtitle": "Talk to our team or test the live QR checkout experience right now.",
+    "ctaPrimary": "Create account",
+    "ctaSecondary": "Contact us"
   }
 }

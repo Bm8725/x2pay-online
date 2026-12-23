@@ -74,5 +74,44 @@
       radial-gradient(60% 90% at 92% 10%, rgba(255, 165, 80, 0.35) 0%, rgba(255, 165, 80, 0) 100%),
       linear-gradient(135deg, #ff5500 0%, #eb3205 60%, #d91e00 100%);
   }
+  @keyframes fade-cycle-qr {
+    0%, 40% {
+      opacity: 1;
+      transform: translateY(0px) scale(1);
+    }
+    48%, 90% {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.97);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0px) scale(1);
+    }
+  }
+
+  @keyframes fade-cycle-paid {
+    0%, 40% {
+      opacity: 0;
+      transform: translateY(6px) scale(0.97);
+    }
+    48%, 90% {
+      opacity: 1;
+      transform: translateY(0px) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(6px) scale(0.97);
+    }
+  }
+
+  .animate-cycle-qr {
+    animation: fade-cycle-qr 8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    will-change: opacity, transform;
+  }
+
+  .animate-cycle-paid {
+    animation: fade-cycle-paid 8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    will-change: opacity, transform;
+  }
 
 }

@@ -26,8 +26,9 @@
 
   "HomePage": {
     "eyebrow": "QR-FIZETÉS ÉS IOT TELEMETRIA",
-    "title": "Érintésmentes fizetés kereskedelmi automatákhoz.",
-    "text": "A vásárlók beolvassák a QR-kódot, és azonnal fizetnek kártyával, Apple Pay-jel vagy Google Pay-jel. Az összeg közvetlenül a Viva Wallet számládra érkezik.",
+        "title": "Jogszabályoknak megfelelő elektronikus fizetési megoldás automatákhoz.",
+    "text": "Teljesítsd a modern elektronikus fizetési eszközök elfogadására vonatkozó romániai (406/2023-as törvény / 193/2002-es sürgősségi kormányrendelet) és európai uniós előírásokat drága POS terminálok nélkül. A vásárlók QR-kóddal fizetnek kártyával, Apple Pay-jel vagy Google Pay-jel, közvetlenül a Viva.com számládra.",
+
     "primaryCta": "Fiók nyitása",
     "secondaryCta": "Árak megtekintése",
     "trust1": "Közvetlen Viva Wallet jóváírás",
@@ -48,5 +49,34 @@
     "ctaTitle": "Készen állsz az első automata csatlakoztatására?",
     "ctaSubtitle": "Hozd létre fiókodat 2 perc alatt, és azonnal megkapod a QR-kódokat.",
     "ctaButton": "Ingyenes fiók létrehozása"
+  },
+
+  "AboutPage": {
+    "eyebrow": "AZ X2PAY.ONLINE-RÓL",
+    "title": "Összekötjük az automatákat a készpénzmentes gazdasággal.",
+    "subtitle": "Teljes körű hidat építünk az azonnali digitális fizetések és az önálló kereskedelmi automaták között – drága POS terminálok nélkül.",
+    "stat1Value": "< 2.5 mp",
+    "stat1Label": "Átlagos válaszidő fizetéstől az indításig",
+    "stat2Value": "24 / 7",
+    "stat2Label": "Valós idejű EMQX telemetria és riasztások",
+    "stat3Value": "Közvetlen",
+    "stat3Label": "Azonnali jóváírás a Viva.com számládra",
+    "storyEyebrow": "KÜLDETÉSÜNK",
+    "storyTitle": "Ipari megbízhatóság, olyan egyszerűen, mint egy telefonos beolvasás.",
+    "storyP1": "A tejautomaták, kávégépek, italautomaták és önkiszolgáló autómosók üzemeltetői naponta veszítenek bevételt a készpénzhiány vagy a meghibásodó POS terminálok miatt.",
+    "storyP2": "Az x2pay és a saját fejlesztésű x2qsmart modul (MDB / GPRS / GPS) segítségével bármelyik gép intelligens értékesítési ponttá válik: a vásárló beolvassa a QR-kódot, fizet Apple Pay-jel, Google Pay-jel vagy kártyával, és azonnal megkapja a terméket.",
+    "photoCaption": "x2pay IoT infrastruktúra és hardverfejlesztés",
+    "pillarsEyebrow": "ARCHITEKTÚRÁNK",
+    "pillarsTitle": "Három réteg a maximális üzembiztonságért.",
+    "pillar1Title": "Közvetlen Viva.com elszámolás",
+    "pillar1Desc": "Nem tartjuk vissza a pénzed. Minden tranzakció biztonságosan a Viva Walleten keresztül zajlik, és közvetlenül a kereskedői számládra érkezik.",
+    "pillar2Title": "EMQX IoT Cloud és Telemetria",
+    "pillar2Desc": "Titkosított kétirányú MQTT kommunikáció. Kövesd élőben a hőmérsékletet, a készletet, a térerőt és a riasztásokat.",
+    "pillar3Title": "x2qsmart Plug & Play hardver",
+    "pillar3Desc": "Célhardver MDB interfésszel, beépített GPRS modemmel és élő GPS követéssel – percek alatt telepíthető.",
+    "ctaTitle": "Szeretnéd látni, hogyan működik a saját gépeiden?",
+    "ctaSubtitle": "Lépj kapcsolatba csapatunkkal, vagy próbáld ki a QR-fizetést most.",
+    "ctaPrimary": "Fiók létrehozása",
+    "ctaSecondary": "Kapcsolatfelvétel"
   }
 }
