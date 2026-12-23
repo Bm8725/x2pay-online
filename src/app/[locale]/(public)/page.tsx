@@ -151,27 +151,45 @@ export default function HomePage({
 
   return (
     <div className="bg-white text-ink">
-      {/* 1. HERO CORPORATE CU AURA PORTOCALIE */}
-      <section className="bg-hero-glow relative overflow-hidden">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-24">
+      {/* 1. HERO CORPORATE CU POZĂ DISCRETĂ ÎN FUNDAL & AURĂ PORTOCALIE */}
+      {/* 1. HERO CORPORATE PE POZĂ DARK CU ACCENTE PORTOCALII */}
+      <section className="relative overflow-hidden bg-ink text-white">
+        {/* Strat Poză Fundal + Overlay Portocaliu-Dark */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
+          <img
+            src="/x2pay.jpg"
+            alt=""
+            className="h-full w-full object-cover object-center opacity-45"
+          />
+          {/* Gradient întunecat în stânga pentru contrast maxim pe text + aură portocalie */}
+          <div className="absolute inset-0 bg-gradient-to-r from-gray-950/95 via-gray-950/75 to-gray-950/40" />
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                "radial-gradient(55% 60% at 85% 20%, rgba(255, 85, 0, 0.25) 0%, rgba(255, 85, 0, 0) 100%)",
+            }}
+          />
+        </div>
+
+        {/* Conținutul Hero (z-10 deasupra fundalului) */}
+        <div className="relative z-10 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <span className="inline-block rounded-full border border-orange-200/80 bg-brand-50 px-3.5 py-1 text-[11px] font-bold tracking-widest text-brand-500 uppercase">
-                {t("eyebrow")}
-              </span>
+      
 
-              <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-ink sm:text-5xl lg:text-[54px] lg:leading-[1.08]">
+              <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[54px] lg:leading-[1.08]">
                 {t("title")}
               </h1>
 
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-gray-500 sm:text-lg">
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-gray-300 sm:text-lg">
                 {t("text")}
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Link
                   href={`/${locale}/register`}
-                  className="bg-brand-gradient inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-brand-500/25 transition hover:opacity-95"
+                  className="bg-brand-gradient inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-500/30 transition hover:opacity-95"
                 >
                   <span>{t("primaryCta")}</span>
                   <ArrowRight className="h-4 w-4" />
@@ -179,13 +197,13 @@ export default function HomePage({
 
                 <Link
                   href={`/${locale}/pricing`}
-                  className="inline-flex items-center rounded-full border border-gray-200 bg-white/80 px-6 py-3.5 text-sm font-semibold text-gray-700 transition hover:border-orange-200 hover:text-ink"
+                  className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-xs transition hover:border-orange-400/50 hover:bg-white/15"
                 >
                   {t("secondaryCta")}
                 </Link>
               </div>
 
-              <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-orange-100/80 pt-6 text-xs font-medium text-gray-500">
+              <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/15 pt-6 text-xs font-medium text-gray-300">
                 <span className="inline-flex items-center gap-1.5">
                   <Check className="h-4 w-4 text-brand-500" />
                   {t("trust1")}
@@ -207,6 +225,8 @@ export default function HomePage({
           </div>
         </div>
       </section>
+
+
 
       {/* 2. SECȚIUNEA CU POZA TA REALĂ */}
       <section className="bg-section-warm border-y border-orange-100/80 py-16 lg:py-24">

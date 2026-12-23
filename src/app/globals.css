@@ -30,4 +30,49 @@
   .bg-cta-warm {
     background: linear-gradient(135deg, #fff5ed 0%, #ffe8d4 45%, #fff8f3 100%);
   }
+    @keyframes shimmer-slide {
+    0% {
+      transform: translateX(-120%);
+    }
+    100% {
+      transform: translateX(300%);
+    }
+  }
+
+  @keyframes qr-laser {
+    0%, 100% {
+      top: 12%;
+    }
+    50% {
+      top: 86%;
+    }
+  }
+
+  @keyframes float-slow {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  .animate-shimmer {
+    animation: shimmer-slide 3.2s ease-in-out infinite;
+  }
+
+  .animate-qr-laser {
+    animation: qr-laser 2.8s ease-in-out infinite;
+  }
+
+  .animate-float-slow {
+    animation: float-slow 4s ease-in-out infinite;
+  }
+  .bg-footer-warm {
+    background-color: #ff5500;
+    background-image:
+      radial-gradient(60% 90% at 92% 10%, rgba(255, 165, 80, 0.35) 0%, rgba(255, 165, 80, 0) 100%),
+      linear-gradient(135deg, #ff5500 0%, #eb3205 60%, #d91e00 100%);
+  }
+
 }
