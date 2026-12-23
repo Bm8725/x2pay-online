@@ -10,18 +10,43 @@
     "language": "Nyelv",
     "scanQr": "QR fizetés",
     "account": "Fiók"
-  }
-}
-{
+  },
   "Footer": {
     "description": "Teljes körű érintésmentes QR-fizetési infrastruktúra és valós idejű IoT-telemetria intelligens automatákhoz és adagolókhoz.",
     "platformTitle": "Platform",
     "companyTitle": "Vállalat",
-    "legalTitle": "Megfelelőség és jog",
+    "hardwareTitle": "IoT Hardver",
+    "hardwareDesc": "Univerzális plug-and-play MDB / Pulse / GPRS / GPS modul bármilyen kereskedelmi automatához.",
     "terms": "Általános Szerződési Feltételek",
+    "gdpr": "GDPR",
     "privacy": "Adatvédelmi irányelvek",
-    "security": "Fizetési biztonság",
     "status": "Minden rendszer megfelelően működik",
     "poweredBy": "A fizetéseket biztonságosan a Viva Wallet dolgozza fel"
+  },
+
+  "HomePage": {
+    "eyebrow": "QR-FIZETÉS ÉS IOT TELEMETRIA",
+    "title": "Érintésmentes fizetés kereskedelmi automatákhoz.",
+    "text": "A vásárlók beolvassák a QR-kódot, és azonnal fizetnek kártyával, Apple Pay-jel vagy Google Pay-jel. Az összeg közvetlenül a Viva Wallet számládra érkezik.",
+    "primaryCta": "Fiók nyitása",
+    "secondaryCta": "Árak megtekintése",
+    "trust1": "Közvetlen Viva Wallet jóváírás",
+    "trust2": "Élő EMQX vezérlés",
+    "trust3": "Fizikai POS nélkül",
+    "showcaseEyebrow": "EGYSZERŰ HASZNÁLAT AZ AUTOMATÁNÁL",
+    "showcaseTitle": "5 másodperces fizetés, közvetlenül telefonról.",
+    "showcaseText": "Nincs szükség alkalmazás letöltésére vagy készpénzre. A vásárló beolvassa az automatán lévő QR-kódot, jóváhagyja a fizetést, és azonnal megkapja a terméket.",
+    "showcaseBadge": "Fizetés jóváhagyva • 2,4 mp",
+    "cardsEyebrow": "MIÉRT AZ X2PAY",
+    "cardsTitle": "Minden, amire egy önálló flottához szükséged van.",
+    "card1Title": "Közvetlen Viva Wallet elszámolás",
+    "card1Desc": "A bevétel közvetlenül a kereskedői számládra érkezik, közvetítők és késedelem nélkül.",
+    "card2Title": "Élő telemetria és riasztások (EMQX)",
+    "card2Desc": "Kövesd a hőmérsékletet, a készletszintet, az ajtó állapotát és az eladásokat valós időben.",
+    "card3Title": "Nincs fix havidíj",
+    "card3Desc": "Csak a feldolgozott tranzakciók után fizetsz átlátható jutalékot, készülékenkénti havidíj nélkül.",
+    "ctaTitle": "Készen állsz az első automata csatlakoztatására?",
+    "ctaSubtitle": "Hozd létre fiókodat 2 perc alatt, és azonnal megkapod a QR-kódokat.",
+    "ctaButton": "Ingyenes fiók létrehozása"
   }
 }

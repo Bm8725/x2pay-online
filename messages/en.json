@@ -10,20 +10,43 @@
     "language": "Language",
     "scanQr": "Scan QR",
     "account": "Account"
-  }
-}
-
-
-{
+  },
   "Footer": {
     "description": "Complete contactless QR payment infrastructure and real-time IoT telemetry for smart vending and automated dispensers.",
     "platformTitle": "Platform",
     "companyTitle": "Company",
-    "legalTitle": "Compliance & Legal",
+    "hardwareTitle": "IoT Hardware",
+    "hardwareDesc": "Universal plug-and-play MDB /pulse / GPRS / GPS module for any commercial vending machine.",
     "terms": "Terms of Service",
+    "gdpr": "GDPR",
     "privacy": "Privacy Policy",
-    "security": "Payment Security",
     "status": "All systems operational",
     "poweredBy": "Payments securely processed via Viva Wallet"
+  },
+
+  "HomePage": {
+    "eyebrow": "QR PAYMENTS & IOT TELEMETRY",
+    "title": "Contactless payments for commercial vending.",
+    "text": "Customers scan the QR code and pay instantly with card, Apple Pay, or Google Pay. Funds settle directly into your Viva Wallet account and the machine dispenses automatically.",
+    "primaryCta": "Open account",
+    "secondaryCta": "View pricing",
+    "trust1": "Direct Viva Wallet settlement",
+    "trust2": "Live EMQX control",
+    "trust3": "No physical POS",
+    "showcaseEyebrow": "EFFORTLESS AT THE MACHINE",
+    "showcaseTitle": "5-second checkout, straight from the phone.",
+    "showcaseText": "No app downloads and no cash handling. Customers point their camera at the machine's QR label, confirm payment, and receive their product immediately.",
+    "showcaseBadge": "Payment approved • 2.4 sec",
+    "cardsEyebrow": "WHY X2PAY",
+    "cardsTitle": "Everything you need for an autonomous fleet.",
+    "card1Title": "Direct Viva Wallet Settlement",
+    "card1Desc": "Funds settle directly into your merchant account with zero middlemen or payout delays.",
+    "card2Title": "Live Telemetry & Alerts (EMQX)",
+    "card2Desc": "Monitor temperature, stock levels, door status, and live sales straight from your dashboard.",
+    "card3Title": "Zero Fixed Monthly Fees",
+    "card3Desc": "Pay only a transparent fee per processed transaction, with no fixed per-device subscriptions.",
+    "ctaTitle": "Ready to connect your first machine?",
+    "ctaSubtitle": "Create your account in 2 minutes and generate your QR codes right away.",
+    "ctaButton": "Create free account"
   }
 }

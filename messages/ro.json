@@ -10,19 +10,43 @@
     "language": "Limba",
     "scanQr": "Plătește QR",
     "account": "Cont"
-  }
-}
-
-{
+  },
   "Footer": {
     "description": "Infrastructură completă de plăți contactless prin QR și telemetrie IoT în timp real pentru automate inteligente și dozatoare.",
     "platformTitle": "Platformă",
     "companyTitle": "Companie",
-    "legalTitle": "Conformitate & Legal",
+    "hardwareTitle": "Hardware IoT",
+    "hardwareDesc": "Modul universal MDB / Pulse / GPRS / GPS plug-and-play pentru orice automat comercial.",
     "terms": "Termeni și condiții",
+    "gdpr": "GDPR",
     "privacy": "Politica de confidențialitate",
-    "security": "Securitatea plăților",
     "status": "Toate sistemele funcționează normal",
     "poweredBy": "Plăți procesate securizat prin Viva Wallet"
+  },
+
+  "HomePage": {
+    "eyebrow": "PLĂȚI QR & TELEMETRIE IOT",
+    "title": "Încasări contactless pentru automate comerciale.",
+    "text": "Clienții scanează codul QR și plătesc instant cu cardul, Apple Pay sau Google Pay. Banii ajung direct în contul tău Viva Wallet, iar aparatul livrează automat.",
+    "primaryCta": "Deschide cont",
+    "secondaryCta": "Vezi prețurile",
+    "trust1": "Decontare directă Viva Wallet",
+    "trust2": "Control live EMQX",
+    "trust3": "Fără POS fizic",
+    "showcaseEyebrow": "EXPERIENȚĂ SIMPLĂ LA APARAT",
+    "showcaseTitle": "Plată în 5 secunde, direct de pe telefon.",
+    "showcaseText": "Fără aplicații de descărcat și fără numerar. Clientul apropie camera de codul QR de pe automat, confirmă plata și primește produsul pe loc.",
+    "showcaseBadge": "Tranzacție aprobată • 2,4 sec",
+    "cardsEyebrow": "DE CE X2PAY",
+    "cardsTitle": "Tot ce ai nevoie pentru o rețea autonomă.",
+    "card1Title": "Încasări directe în Viva Wallet",
+    "card1Desc": "Fondurile intră direct în contul tău de comerciant, fără intermediari și fără blocaje de lichiditate.",
+    "card2Title": "Telemetrie & Alerte Live (EMQX)",
+    "card2Desc": "Urmărești temperatura, nivelul stocului, starea ușii și vânzările în timp real din dashboard.",
+    "card3Title": "Zero abonament fix lunar",
+    "card3Desc": "Plătești doar un comision transparent per tranzacție procesată. Fără costuri ascunse pe aparat.",
+    "ctaTitle": "Gata să îți conectezi primul automat?",
+    "ctaSubtitle": "Creezi contul în 2 minute și primești imediat codurile QR.",
+    "ctaButton": "Creează cont gratuit"
   }
 }
