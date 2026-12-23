@@ -1,1 +1,29 @@
-{ "HomePage": { "title": "Under Construction", "text": "We'll be back soon." } }
+{
+  "Nav": {
+    "home": "Home",
+    "about": "About",
+    "pricing": "Pricing",
+    "contact": "Contact",
+    "signIn": "Sign in",
+    "getStarted": "Get started",
+    "createAccount": "Create account",
+    "language": "Language",
+    "scanQr": "Scan QR",
+    "account": "Account"
+  }
+}
+
+
+{
+  "Footer": {
+    "description": "Complete contactless QR payment infrastructure and real-time IoT telemetry for smart vending and automated dispensers.",
+    "platformTitle": "Platform",
+    "companyTitle": "Company",
+    "legalTitle": "Compliance & Legal",
+    "terms": "Terms of Service",
+    "privacy": "Privacy Policy",
+    "security": "Payment Security",
+    "status": "All systems operational",
+    "poweredBy": "Payments securely processed via Viva Wallet"
+  }
+}

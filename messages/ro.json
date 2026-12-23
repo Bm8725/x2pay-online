@@ -1,1 +1,28 @@
-{ "HomePage": { "title": "În construcție", "text": "Revenim în curând." } }
+{
+  "Nav": {
+    "home": "Acasă",
+    "about": "Despre noi",
+    "pricing": "Prețuri",
+    "contact": "Contact",
+    "signIn": "Intră în cont",
+    "getStarted": "Începe acum",
+    "createAccount": "Creează cont",
+    "language": "Limba",
+    "scanQr": "Plătește QR",
+    "account": "Cont"
+  }
+}
+
+{
+  "Footer": {
+    "description": "Infrastructură completă de plăți contactless prin QR și telemetrie IoT în timp real pentru automate inteligente și dozatoare.",
+    "platformTitle": "Platformă",
+    "companyTitle": "Companie",
+    "legalTitle": "Conformitate & Legal",
+    "terms": "Termeni și condiții",
+    "privacy": "Politica de confidențialitate",
+    "security": "Securitatea plăților",
+    "status": "Toate sistemele funcționează normal",
+    "poweredBy": "Plăți procesate securizat prin Viva Wallet"
+  }
+}
