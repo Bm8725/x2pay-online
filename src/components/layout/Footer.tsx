@@ -83,7 +83,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/pay/demo`} className="transition hover:text-white hover:underline">
+                <Link href={`/${locale}/scan/qr`} className="transition hover:text-white hover:underline">
                   {tNav("scanQr")}
                 </Link>
               </li>

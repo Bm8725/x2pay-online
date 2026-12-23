@@ -39,7 +39,7 @@ export function MobileBottomNav() {
         </Link>
 
         <Link
-          href={`/${locale}/pay/demo`}
+          href={`/${locale}/scan/qr`}
           className="flex flex-col items-center gap-1 text-[11px] font-semibold text-gray-700"
         >
           <span className="bg-brand-gradient -mt-5 flex h-12 w-12 items-center justify-center rounded-2xl text-white shadow-lg shadow-brand-500/35 ring-4 ring-white transition active:scale-95">
