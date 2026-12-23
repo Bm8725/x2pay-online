@@ -79,6 +79,21 @@
     "ctaSubtitle": "Discută cu echipa noastră sau testează fluxul de plată QR chiar acum.",
     "ctaPrimary": "Creează cont",
     "ctaSecondary": "Contactează-ne"
+  },
+  "CookieConsent": {
+    "title": "Preferințe privind modulele cookie",
+    "description": "Folosim cookie-uri strict necesare pentru securitatea sesiunii, procesarea plăților Viva.com și păstrarea limbii, precum și cookie-uri opționale pentru analiză.",
+    "policyLink": "Politica de confidențialitate & GDPR",
+    "acceptAll": "Acceptă toate",
+    "rejectOptional": "Doar necesare",
+    "customize": "Personalizează",
+    "savePreferences": "Salvează preferințele",
+    "catNecessaryTitle": "Strict necesare (obligatorii)",
+    "catNecessaryDesc": "Autentificare securizată, protecție CSRF, preferința de limbă (RO/EN/HU) și sesiunea de plată.",
+    "catAnalyticsTitle": "Analiză și performanță",
+    "catAnalyticsDesc": "Măsurarea anonimizată a vitezei și a utilizării platformei pentru optimizarea interfeței.",
+    "catMarketingTitle": "Marketing și atribuire",
+    "catMarketingDesc": "Personalizarea comunicărilor comerciale și măsurarea campaniilor x2pay.online."
   }
 
 

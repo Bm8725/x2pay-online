@@ -79,5 +79,21 @@
     "ctaSubtitle": "Lépj kapcsolatba csapatunkkal, vagy próbáld ki a QR-fizetést most.",
     "ctaPrimary": "Fiók létrehozása",
     "ctaSecondary": "Kapcsolatfelvétel"
+  },
+    "CookieConsent": {
+    "title": "Cookie-beállítások",
+    "description": "Feltétlenül szükséges sütiket használunk a biztonságos munkamenethez, a Viva.com fizetéshez és a nyelvi beállításokhoz, valamint opcionális elemzési sütiket.",
+    "policyLink": "Adatvédelmi és GDPR irányelvek",
+    "acceptAll": "Összes elfogadása",
+    "rejectOptional": "Csak szükségesek",
+    "customize": "Testreszabás",
+    "savePreferences": "Beállítások mentése",
+    "catNecessaryTitle": "Feltétlenül szükséges (kötelező)",
+    "catNecessaryDesc": "Biztonságos bejelentkezés, CSRF-védelem, nyelvi beállítás (RO/EN/HU) és fizetési munkamenet.",
+    "catAnalyticsTitle": "Elemzés és teljesítmény",
+    "catAnalyticsDesc": "Anonimizált használati statisztikák a platform sebességének javításához.",
+    "catMarketingTitle": "Marketing és kampányok",
+    "catMarketingDesc": "Az x2pay.online kampányainak hatékonyságmérése."
   }
+
 }

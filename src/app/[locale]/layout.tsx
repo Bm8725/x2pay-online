@@ -27,7 +27,7 @@ import { getMessages, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import '../globals.css';
-
+import { CookieConsent } from "@/components/ui/CookieConsent";
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -54,6 +54,7 @@ export default async function LocaleLayout({
       <body>
         <NextIntlClientProvider messages={messages}>
           {children}
+           <CookieConsent />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -79,5 +79,21 @@
     "ctaSubtitle": "Talk to our team or test the live QR checkout experience right now.",
     "ctaPrimary": "Create account",
     "ctaSecondary": "Contact us"
+  },
+    "CookieConsent": {
+    "title": "Cookie Preferences",
+    "description": "We use strictly necessary cookies for session security, Viva.com checkout integrity, and language settings, plus optional analytics cookies.",
+    "policyLink": "Privacy & GDPR Policy",
+    "acceptAll": "Accept all",
+    "rejectOptional": "Necessary only",
+    "customize": "Customize",
+    "savePreferences": "Save preferences",
+    "catNecessaryTitle": "Strictly Necessary (Always Active)",
+    "catNecessaryDesc": "Secure authentication, CSRF protection, language preference (RO/EN/HU), and checkout session.",
+    "catAnalyticsTitle": "Analytics & Performance",
+    "catAnalyticsDesc": "Anonymized usage metrics to monitor platform reliability and speed.",
+    "catMarketingTitle": "Marketing & Attribution",
+    "catMarketingDesc": "Measuring campaign effectiveness and relevant x2pay.online updates."
   }
+
 }
