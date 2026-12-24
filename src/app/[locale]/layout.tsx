@@ -59,7 +59,7 @@ export default async function LocaleLayout({
       <body>
         <NextIntlClientProvider messages={messages}>
           {children}
-           <CookieConsent />
+        
           <SwRegister />
         </NextIntlClientProvider>
       </body>

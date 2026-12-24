@@ -1,7 +1,7 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
-
+import { CookieConsent } from "@/components/ui/CookieConsent";
 export default function PublicLayout({
   children,
 }: {
@@ -12,6 +12,7 @@ export default function PublicLayout({
       <Header />
       <main className="flex-1 pb-24 md:pb-0">{children}</main>
       <Footer />
+      <CookieConsent />
       <MobileBottomNav />
     </div>
   );
