@@ -139,7 +139,7 @@ export function AiChatWidget() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label="x2pay Assistant"
+          aria-label="x2pay AI  Assistant"
           className="group fixed right-5 bottom-24 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-orange-500 to-orange-600 text-white shadow-2xl shadow-orange-500/30 ring-4 ring-white/80 transition-all duration-300 hover:scale-105 active:scale-95 md:bottom-6 md:right-6 md:h-12 md:w-12"
         >
           <MessageCircle className="h-7 w-7 md:h-6 md:w-6" />
@@ -162,8 +162,8 @@ export function AiChatWidget() {
                 <Sparkles className="h-5 w-5" />
               </div>
               <div>
-                <p className="font-semibold leading-tight">x2pay Assistant</p>
-                <p className="text-xs text-orange-100">Online • Răspunde instant</p>
+                <p className="font-semibold leading-tight">x2pay AI Assistant</p>
+                <p className="text-xs text-orange-100">Online</p>
               </div>
             </div>
 
