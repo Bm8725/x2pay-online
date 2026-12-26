@@ -1,4 +1,3 @@
-// PUNE IN: src/components/dashboard/DashboardShell.tsx
 "use client";
 
 import { useEffect, useState } from "react";
@@ -35,10 +34,13 @@ export function DashboardShell({ locale, role, name, children }: Props) {
     setDark(!dark);
   };
 
-  const isActive = (href: string) =>
-    href === "/dashboard"
-      ? pathname === `/${locale}${href}`
-      : pathname.startsWith(`/${locale}${href}`);
+  const isActive = (href: string) => {
+    const full = `/${locale}${href}`;
+    if (href === "/dashboard") {
+      return pathname === full;
+    }
+    return pathname === full || pathname.startsWith(full + "/");
+  };
 
   return (
     <div data-theme={dark ? "dark" : "light"} className="dash min-h-dvh bg-[var(--bg)] text-[var(--text)] md:flex">
@@ -49,8 +51,8 @@ export function DashboardShell({ locale, role, name, children }: Props) {
       )}
 
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 border-r border-[var(--line)] bg-[var(--card)] p-4 transition-transform md:visible md:static md:w-60 md:shrink-0 md:translate-x-0 ${
-          open ? "translate-x-0" : "invisible -translate-x-full"
+        className={`fixed inset-y-0 left-0 z-50 w-64 border-r border-[var(--line)] bg-[var(--card)] p-4 transition-transform md:static md:w-60 md:shrink-0 md:translate-x-0 ${
+          open ? "translate-x-0" : "-translate-x-full md:translate-x-0"
         }`}
       >
         <button
@@ -69,8 +71,10 @@ export function DashboardShell({ locale, role, name, children }: Props) {
             <Link
               key={m.href}
               href={`/${locale}${m.href}`}
-              className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium ${
-                isActive(m.href) ? "bg-orange-600 text-white" : "text-[var(--muted)] hover:bg-[var(--bg)]"
+              className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                isActive(m.href)
+                  ? "bg-orange-600 text-white"
+                  : "text-[var(--muted)] hover:bg-[var(--bg)]"
               }`}
             >
               <m.icon className="h-5 w-5" />
