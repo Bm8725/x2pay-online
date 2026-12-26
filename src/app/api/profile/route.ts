@@ -4,6 +4,20 @@ import { authOptions } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import bcrypt from 'bcryptjs';
 
+export async function GET() {
+  const session = await getServerSession(authOptions);
+  if (!session?.user?.email) {
+    return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });
+  }
+
+  const user = await prisma.user.findUnique({
+    where: { email: session.user.email },
+    select: { name: true, email: true },
+  });
+
+  return NextResponse.json(user);
+}
+
 export async function PATCH(req: Request) {
   const session = await getServerSession(authOptions);
   if (!session?.user?.email) {
@@ -21,7 +35,6 @@ export async function PATCH(req: Request) {
   }
 
   const data: any = {};
-
   if (name) data.name = name;
 
   if (newPassword) {

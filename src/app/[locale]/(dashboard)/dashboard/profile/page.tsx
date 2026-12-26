@@ -1,22 +1,30 @@
 // src/app/[locale]/(dashboard)/dashboard/profile/page.tsx
 'use client';
 
-import { useState } from 'react';
-import { useSession } from 'next-auth/react';
+import { useState, useEffect } from 'react';
 import { User, Mail, Lock, Loader2 } from 'lucide-react';
 
 export default function ProfilePage() {
-  const { data: session, update } = useSession();
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const [user, setUser] = useState({ name: '', email: '' });
 
   const [form, setForm] = useState({
-    name: session?.user?.name || '',
-    email: session?.user?.email || '',
+    name: '',
     currentPassword: '',
     newPassword: '',
   });
+
+  useEffect(() => {
+    fetch('/api/profile')
+      .then((r) => r.json())
+      .then((data) => {
+        setUser(data);
+        setForm((f) => ({ ...f, name: data.name || '' }));
+      })
+      .catch(() => {});
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -43,7 +51,6 @@ export default function ProfilePage() {
       }
 
       setMessage('Profile updated successfully');
-      await update(); // refresh session
     } catch {
       setError('Something went wrong');
     } finally {
@@ -76,7 +83,7 @@ export default function ProfilePage() {
             <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
             <input
               type="email"
-              value={form.email}
+              value={user.email}
               disabled
               className="w-full rounded-xl border border-gray-200 bg-gray-50 pl-10 pr-4 py-3 text-sm text-gray-500"
             />
