@@ -33,7 +33,7 @@ export default function LoginPage() {
         setLoading(false);
         return;
       }
-      router.push('/dashboard');
+      router.push('/');
       router.refresh();
     } catch {
       setError('Something went wrong. Try again.');
@@ -42,7 +42,7 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="grid min-h-dvh w-full bg-white text-slate-900 lg:grid-cols-2">
+    <main className="flex min-h-dvh w-full flex-col bg-white pb-24 text-slate-900 md:pb-0 lg:grid lg:grid-cols-2">
       <section className="flex flex-col justify-between gap-6 bg-orange-600 px-6 py-8 text-white sm:px-10 lg:p-16">
         <p className="text-2xl font-black tracking-tight">x2pay</p>
         <div>
@@ -52,19 +52,6 @@ export default function LoginPage() {
           <p className="mt-4 hidden max-w-sm text-lg text-orange-100 sm:block">
             See sales, temperature and alerts in one place.
           </p>
-        </div>
-        <div aria-hidden="true" className="relative mx-auto h-36 w-36 overflow-hidden rounded-2xl bg-white p-3 shadow-2xl animate-[float_4s_ease-in-out_infinite] motion-reduce:animate-none lg:h-56 lg:w-56">
-          <style>{`@keyframes float{50%{transform:translateY(-10px)}}@keyframes scan{50%{top:92%}}@keyframes blink{50%{opacity:.25}}`}</style>
-          <div className="grid h-full w-full grid-cols-7 gap-1">
-            {Array.from({ length: 49 }, (_, i) => (
-              <span
-                key={i}
-                style={{ animationDelay: `${(i % 7) * 0.2}s` }}
-                className={(i * 5) % 3 === 0 || i % 8 === 0 ? 'rounded-sm bg-slate-900 animate-[blink_3s_infinite] motion-reduce:animate-none' : ''}
-              />
-            ))}
-          </div>
-          <span className="absolute inset-x-2 top-[6%] h-1 rounded-full bg-orange-500 shadow-[0_0_16px_4px_rgba(249,115,22,.7)] animate-[scan_2.5s_ease-in-out_infinite] motion-reduce:animate-none" />
         </div>
         <p className="hidden text-sm text-orange-200 lg:block">x2pay.online</p>
       </section>
@@ -78,7 +65,7 @@ export default function LoginPage() {
 
           <button
             type="button"
-            onClick={() => signIn('google', { callbackUrl: '/dashboard' })}
+            onClick={() => signIn('google', { callbackUrl: '/' })}
             className="mt-8 flex h-12 w-full items-center justify-center gap-3 rounded-lg border border-slate-300 font-semibold hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-orange-500"
           >
             <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 24 24">
