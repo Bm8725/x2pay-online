@@ -1,7 +1,7 @@
 // PAGINA DE LOGIN -> pune in: src/app/[locale]/(auth)/login/page.tsx
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { signIn } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
@@ -15,6 +15,15 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  const [google, setGoogle] = useState(false);
+
+  // daca utilizatorul da "inapoi" de la Google, oprim incarcarea
+  useEffect(() => {
+    const reset = () => setGoogle(false);
+    window.addEventListener('pageshow', reset);
+    return () => window.removeEventListener('pageshow', reset);
+  }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,6 +52,21 @@ export default function LoginPage() {
 
   return (
     <main className="flex min-h-dvh w-full flex-col bg-white pb-24 text-slate-900 md:pb-0 lg:grid lg:grid-cols-2">
+      {(google || loading) && (
+        <div role="status" className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-5 bg-white/90 backdrop-blur-sm">
+          <div aria-hidden="true" className="grid grid-cols-3 gap-1.5">
+            {Array.from({ length: 9 }, (_, i) => (
+              <span
+                key={i}
+                style={{ animationDelay: `${((i % 3) + Math.floor(i / 3)) * 0.15}s` }}
+                className="h-4 w-4 animate-pulse rounded-sm bg-orange-600"
+              />
+            ))}
+          </div>
+          <p className="font-semibold text-slate-800">{google ? 'Connecting to Google' : 'Signing in'}</p>
+        </div>
+      )}
+
       <section className="flex flex-col justify-between gap-6 bg-orange-600 px-6 py-8 text-white sm:px-10 lg:p-16">
         <p className="text-2xl font-black tracking-tight">x2pay</p>
         <div>
@@ -65,7 +89,11 @@ export default function LoginPage() {
 
           <button
             type="button"
-            onClick={() => signIn('google', { callbackUrl: '/' })}
+            disabled={google || loading}
+            onClick={() => {
+              setGoogle(true);
+              signIn('google', { callbackUrl: '/' });
+            }}
             className="mt-8 flex h-12 w-full items-center justify-center gap-3 rounded-lg border border-slate-300 font-semibold hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-orange-500"
           >
             <svg aria-hidden="true" className="h-5 w-5" viewBox="0 0 24 24">
