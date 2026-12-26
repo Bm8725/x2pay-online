@@ -73,6 +73,7 @@ x2pay.online
             │   ├── login/page.tsx
             │   ├── register/page.tsx
             │   └── forgot-password/page.tsx
+                   route.ts
             │
             └── (dashboard)/    Zona privată
                 ├── layout.tsx            Meniu lateral + verificare că ești logat + MqttProvider
