@@ -1,3 +1,5 @@
+import { ModulePage } from "@/components/dashboard/ModulePage";
+
 export default function Page() {
-  return <div>TODO</div>;
+  return <ModulePage title="Prezentare" info="Vânzări, aparate online și alerte." />;
 }
