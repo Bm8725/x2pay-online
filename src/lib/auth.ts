@@ -1,3 +1,4 @@
+// AUTENTIFICARE -> pune in: src/lib/auth.ts
 import { getServerSession, type NextAuthOptions } from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
 import CredentialsProvider from "next-auth/providers/credentials";
@@ -22,7 +23,6 @@ export const authOptions: NextAuthOptions = {
         const user = await prisma.user.findUnique({
           where: { email: credentials.email },
         });
-
         if (!user || !user.passwordHash) return null;
 
         const isValid = await bcrypt.compare(credentials.password, user.passwordHash);
@@ -32,6 +32,20 @@ export const authOptions: NextAuthOptions = {
       },
     }),
   ],
+  callbacks: {
+    // Salveaza in baza de date pe cine intra cu Google
+    async signIn({ user, account }) {
+      if (account?.provider === "google") {
+        if (!user.email) return false;
+        await prisma.user.upsert({
+          where: { email: user.email },
+          update: {},
+          create: { email: user.email, name: user.name ?? user.email },
+        });
+      }
+      return true;
+    },
+  },
   secret: process.env.AUTH_SECRET,
   pages: {
     signIn: "/login",
