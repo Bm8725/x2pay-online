@@ -29,12 +29,20 @@ import { routing } from '@/i18n/routing';
 import '../globals.css';
 import { CookieConsent } from "@/components/ui/CookieConsent";
 import { SwRegister } from "@/components/pwa/SwRegister";
-
+import type { Metadata } from 'next';
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
 
+/**  favicon browser  */
+export const metadata: Metadata = {
+  icons: {
+    icon: '/favicon.ico',
+    shortcut: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
+  },
+};
 
 
 export default async function LocaleLayout({

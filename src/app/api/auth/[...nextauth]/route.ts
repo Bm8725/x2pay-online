@@ -1,7 +1,6 @@
-export async function GET() {
-  return new Response("TODO");
-}
+import NextAuth from "next-auth";
+import { authOptions } from "@/lib/auth";
 
-export async function POST() {
-  return new Response("TODO");
-}
+const handler = NextAuth(authOptions);
+
+export { handler as GET, handler as POST };
