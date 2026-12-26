@@ -1,9 +1,8 @@
+// PUNE IN: prisma/schema.prisma (inlocuieste tot)
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
 }
-
-
 
 datasource db {
   provider = "postgresql"
@@ -15,6 +14,7 @@ enum UserRole {
   SUPER_ADMIN // Tu (administratorul platformei x2pay)
   ORG_ADMIN   // Patronul / administratorul firmei comerciante
   OPERATOR    // Angajat care vede/gestionează doar aparatele alocate lui
+  USER        // Utilizator normal
 }
 
 enum PaymentStatus {
@@ -59,15 +59,15 @@ model Organization {
 }
 
 model User {
-  id             String   @id @default(cuid())
-  email          String   @unique
+  id             String    @id @default(cuid())
+  email          String    @unique
   passwordHash   String?
   name           String?
-  role           UserRole @default(ORG_ADMIN)
-  locale         String   @default("ro") // ro, en, hu
+  role           UserRole  @default(USER)
+  locale         String    @default("ro") // ro, en, hu
   emailVerified  DateTime?
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 
   organizationId String?
   organization   Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
@@ -119,16 +119,16 @@ model VerificationToken {
 // ==================== 2. CONTURI VIVA ====================
 
 model VivaAccount {
-  id             String   @id @default(cuid())
-  organizationId String   @unique
+  id             String       @id @default(cuid())
+  organizationId String       @unique
   organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
-  merchantId     String?  // ID-ul comerciantului din sistemul Viva
-  sourceCode     String?  // Codul sursei de plată Viva
-  accessToken    String?  @db.Text
-  refreshToken   String?  @db.Text
+  merchantId     String?   // ID-ul comerciantului din sistemul Viva
+  sourceCode     String?   // Codul sursei de plată Viva
+  accessToken    String?   @db.Text
+  refreshToken   String?   @db.Text
   tokenExpiresAt DateTime?
-  isConnected    Boolean  @default(false)
+  isConnected    Boolean   @default(false)
 
   // Comisionul platformei x2pay (ex: 2.50 = 2.5%)
   commissionRate Decimal  @default(0.00) @db.Decimal(5, 2)
@@ -155,11 +155,11 @@ model Device {
   maxQuantity    Decimal  @default(5.0) @db.Decimal(10, 2)
 
   // Stare live (actualizată din webhook-ul EMQX)
-  isOnline       Boolean  @default(false)
+  isOnline       Boolean   @default(false)
   lastSeenAt     DateTime?
-  currentTemp    Decimal? @db.Decimal(5, 2)  // Ex: 3.80 °C
-  stockLevel     Int?     // Procent (0-100) sau litri rămași
-  isDoorOpen     Boolean  @default(false)
+  currentTemp    Decimal?  @db.Decimal(5, 2)  // Ex: 3.80 °C
+  stockLevel     Int?      // Procent (0-100) sau litri rămași
+  isDoorOpen     Boolean   @default(false)
 
   organizationId String
   organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
@@ -239,7 +239,8 @@ model Alert {
   @@index([organizationId, isResolved])
 }
 
-//contact model 
+// ==================== 6. CONTACT ====================
+
 model ContactMessage {
   id           String   @id @default(cuid())
   topic        String   // "hardware", "integration", "support", "partnership"
@@ -259,7 +260,8 @@ model ContactMessage {
   createdAt    DateTime @default(now())
 }
 
-// legal info et ctc 
+// ==================== 7. DOCUMENTE LEGALE ====================
+
 model LegalDocument {
   id        String   @id @default(cuid())
   slug      String   // "terms", "gdpr", "privacy", "compliance"
