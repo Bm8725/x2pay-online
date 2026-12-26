@@ -94,6 +94,12 @@
     "catAnalyticsDesc": "Anonimizált használati statisztikák a platform sebességének javításához.",
     "catMarketingTitle": "Marketing és kampányok",
     "catMarketingDesc": "Az x2pay.online kampányainak hatékonyságmérése."
+  },
+    "Dashboard": {
+    "overview": "Áttekintés", "devices": "Készülékek", "alerts": "Riasztások", "billing": "Fizetések",
+    "users": "Felhasználók", "settings": "Beállítások", "profile": "Profil",
+    "openMenu": "Menü megnyitása", "closeMenu": "Menü bezárása",
+    "light": "Világos mód", "dark": "Sötét mód", "signOut": "Kijelentkezés"
   }
 
 }

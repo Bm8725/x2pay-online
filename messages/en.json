@@ -94,6 +94,12 @@
     "catAnalyticsDesc": "Anonymized usage metrics to monitor platform reliability and speed.",
     "catMarketingTitle": "Marketing & Attribution",
     "catMarketingDesc": "Measuring campaign effectiveness and relevant x2pay.online updates."
+  },
+    "Dashboard": {
+    "overview": "Overview", "devices": "Devices", "alerts": "Alerts", "billing": "Payments",
+    "users": "Users", "settings": "Settings", "profile": "Profile",
+    "openMenu": "Open menu", "closeMenu": "Close menu",
+    "light": "Light mode", "dark": "Dark mode", "signOut": "Sign out"
   }
 
 }

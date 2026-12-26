@@ -1,17 +1,19 @@
-import { Home, Cpu, Bell, Wallet, Users, Settings, UserRound, type LucideIcon } from "lucide-react";
+// PUNE IN: src/components/dashboard/modules.ts
+import { Home, Settings, Cpu, Bell, Wallet, Users, UserRound, type LucideIcon } from "lucide-react";
 
 export type Role = "SUPER_ADMIN" | "ORG_ADMIN" | "OPERATOR" | "USER";
 
-type Module = { href: string; label: string; icon: LucideIcon; roles: Role[] };
+type Module = { href: string; key: string; icon: LucideIcon; roles: Role[] };
 
 const ALL: Role[] = ["SUPER_ADMIN", "ORG_ADMIN", "OPERATOR", "USER"];
 
+// Modul nou = o linie aici + un page.tsx in folderul lui
 export const MODULES: Module[] = [
-  { href: "/dashboard", label: "Prezentare", icon: Home, roles: ALL },
-  { href: "/dashboard/devices", label: "Aparate", icon: Cpu, roles: ["SUPER_ADMIN", "ORG_ADMIN", "OPERATOR"] },
-  { href: "/dashboard/alerts", label: "Alerte", icon: Bell, roles: ["SUPER_ADMIN", "ORG_ADMIN", "OPERATOR"] },
-  { href: "/dashboard/billing", label: "Plăți", icon: Wallet, roles: ["SUPER_ADMIN", "ORG_ADMIN"] },
-  { href: "/dashboard/users", label: "Utilizatori", icon: Users, roles: ["SUPER_ADMIN"] },
-  { href: "/dashboard/settings", label: "Setări", icon: Settings, roles: ["SUPER_ADMIN", "ORG_ADMIN"] },
-  { href: "/dashboard/profile", label: "Profil", icon: UserRound, roles: ALL },
+  { href: "/dashboard", key: "overview", icon: Home, roles: ALL },
+  { href: "/dashboard/devices", key: "devices", icon: Cpu, roles: ["SUPER_ADMIN", "ORG_ADMIN", "OPERATOR"] },
+  { href: "/dashboard/alerts", key: "alerts", icon: Bell, roles: ["SUPER_ADMIN", "ORG_ADMIN", "OPERATOR"] },
+  { href: "/dashboard/billing", key: "billing", icon: Wallet, roles: ["SUPER_ADMIN", "ORG_ADMIN"] },
+  { href: "/dashboard/users", key: "users", icon: Users, roles: ["SUPER_ADMIN"] },
+  { href: "/dashboard/settings", key: "settings", icon: Settings, roles: ["SUPER_ADMIN", "ORG_ADMIN"] },
+  { href: "/dashboard/profile", key: "profile", icon: UserRound, roles: ALL },
 ];
