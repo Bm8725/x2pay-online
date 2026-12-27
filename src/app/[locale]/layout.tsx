@@ -29,7 +29,7 @@ import '../globals.css';
 import { CookieConsent } from "@/components/ui/CookieConsent";
 import { SwRegister } from "@/components/pwa/SwRegister";
 import type { Metadata } from 'next';
-
+import { Analytics } from "@vercel/analytics/next"
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -127,6 +127,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider messages={messages}>
           {children}
           <SwRegister />
+           <Analytics />
         </NextIntlClientProvider>
       </body>
     </html>
