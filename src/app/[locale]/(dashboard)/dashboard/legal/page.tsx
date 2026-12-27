@@ -1,6 +1,5 @@
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { redirect } from "next/navigation";
 import { Link } from "@/i18n/routing";
 
 const DOCS = [
@@ -12,13 +11,19 @@ const DOCS = [
 
 export default async function LegalPage() {
   const session = await auth();
-  if ((session?.user as any)?.role !== "SUPER_ADMIN") redirect("/dashboard");
+  
+  // Debug
+  console.log("ROLE:", (session?.user as any)?.role);
 
   const docs = await prisma.legalDocument.findMany();
 
   return (
     <div className="max-w-3xl">
-      <h1 className="text-2xl font-bold mb-6">Documente legale</h1>
+      <h1 className="text-2xl font-bold mb-2">Documente legale</h1>
+      <p className="mb-6 text-sm text-[var(--muted)]">
+        Rolul tău: {(session?.user as any)?.role || "necunoscut"}
+      </p>
+
       <div className="space-y-3">
         {DOCS.map((d) => {
           const count = docs.filter((x) => x.slug === d.slug).length;
