@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next-intl/navigation";
+import { Link, usePathname } from "@/i18n/routing";
 import { signOut } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import { LogOut, Menu, Moon, Sun, X, Globe, ExternalLink } from "lucide-react";
