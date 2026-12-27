@@ -97,7 +97,23 @@ export function DashboardShell({ locale, role, name, children }: Props) {
             </button>
             <p className="truncate font-semibold">{name}</p>
           </div>
+
           <div className="flex items-center gap-1">
+            {/* Language switcher */}
+            {["ro", "en", "hu"].map((code) => (
+              <Link
+                key={code}
+                href={pathname.replace(`/${locale}`, `/${code}`)}
+                className={`rounded-md px-2 py-1 text-xs font-medium ${
+                  code === locale
+                    ? "ring-2 ring-[var(--accent)] text-[var(--accent)]"
+                    : "opacity-60 hover:opacity-100"
+                }`}
+              >
+                {code.toUpperCase()}
+              </Link>
+            ))}
+
             <button
               type="button"
               onClick={toggle}

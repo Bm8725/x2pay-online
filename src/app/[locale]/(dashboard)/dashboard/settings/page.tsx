@@ -36,28 +36,28 @@ export default async function SettingsPage() {
         <span
           className={`rounded-full px-3 py-1 text-sm font-medium ${
             org.isActive
-              ? "bg-green-100 text-green-700"
-              : "bg-orange-100 text-orange-700"
+              ? "bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300"
+              : "bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300"
           }`}
         >
           {org.isActive ? "Firmă activă" : "Cererea așteaptă aprobarea"}
         </span>
       </div>
 
-      <div className="bg-white rounded-2xl border border-orange-100 p-6 shadow-sm space-y-5">
+      <div className="rounded-2xl border border-[var(--line)] bg-[var(--card)] p-6 shadow-sm space-y-5">
         <div className="flex items-start gap-3">
-          <Building2 className="h-5 w-5 text-orange-600 mt-0.5" />
+          <Building2 className="h-5 w-5 text-[var(--accent)] mt-0.5" />
           <div>
-            <p className="text-sm text-gray-500">Nume firmă</p>
+            <p className="text-sm text-[var(--muted)]">Nume firmă</p>
             <p className="font-medium">{org.name}</p>
           </div>
         </div>
 
         {org.vatNumber && (
           <div className="flex items-start gap-3">
-            <FileText className="h-5 w-5 text-orange-600 mt-0.5" />
+            <FileText className="h-5 w-5 text-[var(--accent)] mt-0.5" />
             <div>
-              <p className="text-sm text-gray-500">CUI / VAT</p>
+              <p className="text-sm text-[var(--muted)]">CUI / VAT</p>
               <p className="font-medium">{org.vatNumber}</p>
             </div>
           </div>
@@ -65,9 +65,9 @@ export default async function SettingsPage() {
 
         {org.phone && (
           <div className="flex items-start gap-3">
-            <Phone className="h-5 w-5 text-orange-600 mt-0.5" />
+            <Phone className="h-5 w-5 text-[var(--accent)] mt-0.5" />
             <div>
-              <p className="text-sm text-gray-500">Telefon</p>
+              <p className="text-sm text-[var(--muted)]">Telefon</p>
               <p className="font-medium">{org.phone}</p>
             </div>
           </div>
@@ -75,9 +75,9 @@ export default async function SettingsPage() {
 
         {(org.address || org.city || org.county) && (
           <div className="flex items-start gap-3">
-            <MapPin className="h-5 w-5 text-orange-600 mt-0.5" />
+            <MapPin className="h-5 w-5 text-[var(--accent)] mt-0.5" />
             <div>
-              <p className="text-sm text-gray-500">Adresă</p>
+              <p className="text-sm text-[var(--muted)]">Adresă</p>
               <p className="font-medium">
                 {[org.address, org.city, org.county].filter(Boolean).join(", ")}
               </p>
@@ -87,14 +87,14 @@ export default async function SettingsPage() {
 
         {org.businessType && (
           <div>
-            <p className="text-sm text-gray-500">Tip activitate</p>
+            <p className="text-sm text-[var(--muted)]">Tip activitate</p>
             <p className="font-medium">{org.businessType}</p>
           </div>
         )}
 
         {org.fleetSize && (
           <div>
-            <p className="text-sm text-gray-500">Mărime flotă</p>
+            <p className="text-sm text-[var(--muted)]">Mărime flotă</p>
             <p className="font-medium">{org.fleetSize}</p>
           </div>
         )}
