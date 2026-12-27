@@ -65,7 +65,7 @@
   "ctaTitle": "Gata să îți conectezi primul automat?",
   "ctaSubtitle": "Creezi contul în 2 minute și primești imediat codurile QR.",
   "ctaButton": "Creează cont gratuit",
-  "hwBuy": "Cumpără"
+  "hwDetails": "Cumpără"
 },
 
   "AboutPage": {
@@ -142,6 +142,42 @@
     "user": "Utilizator", "merchant": "Comerciant", "create": "Creează cont", "creating": "Se creează contul", "slogan": "Vânzări, temperatură și alerte într-un singur loc.",
     "have": "Ai deja cont?", "signIn": "Intră în cont", "google": "Continuă cu Google", "connecting": "Se conectează la Google", "orEmail": "sau folosește emailul",
     "exists": "Acest email are deja cont.", "failed": "Nu s-a putut salva. Încearcă din nou."
-  }
+  },
+  "X2qsmart": {
+  "back": "Înapoi",
+  "eyebrow": "Hardware",
+  "heroText": "Modul hardware inteligent pentru plăți QR și telemetrie pe automate comerciale.",
+  "latestVersion": "Ultima versiune",
+  "f1Title": "MDB / SSP / PULSE",
+  "f1Desc": "Compatibil cu majoritatea automatelor",
+  "f2Title": "Conectivitate",
+  "f2Desc": "4G / GPS",
+  "f3Title": "Securizat",
+  "f3Desc": "Comunicare criptată",
+  "f4Title": "Instant",
+  "f4Desc": "Plată și confirmare rapidă",
+  "versionsTitle": "Versiuni",
+  "ctaTitle": "Vrei să comanzi?",
+  "ctaText": "Contactează-ne pentru ofertă personalizată.",
+  "ctaButton": "Contactează-ne"
+},
+"X2qsmart": {
+  "back": "Înapoi",
+  "eyebrow": "Hardware",
+  "heroText": "Modul hardware inteligent pentru plăți QR și telemetrie pe automate comerciale.",
+  "latestVersion": "Ultima versiune",
+  "f1Title": "MDB / SSP / PULSE",
+  "f1Desc": "Compatibil cu majoritatea automatelor",
+  "f2Title": "Conectivitate",
+  "f2Desc": "4G / ",
+  "f3Title": "Securizat",
+  "f3Desc": "Comunicare criptată",
+  "f4Title": "Instant",
+  "f4Desc": "Plată și confirmare rapidă",
+  "versionsTitle": "Versiuni",
+  "ctaTitle": "Vrei să comanzi?",
+  "ctaText": "Contactează-ne pentru ofertă personalizată.",
+  "ctaButton": "Contactează-ne"
+}
 }
 

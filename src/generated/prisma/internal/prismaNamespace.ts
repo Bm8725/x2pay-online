@@ -408,7 +408,8 @@ export const ModelName = {
   Payment: 'Payment',
   Alert: 'Alert',
   ContactMessage: 'ContactMessage',
-  LegalDocument: 'LegalDocument'
+  LegalDocument: 'LegalDocument',
+  HardwareVersion: 'HardwareVersion'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -424,7 +425,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "organization" | "user" | "account" | "session" | "verificationToken" | "vivaAccount" | "device" | "telemetryLog" | "payment" | "alert" | "contactMessage" | "legalDocument"
+    modelProps: "organization" | "user" | "account" | "session" | "verificationToken" | "vivaAccount" | "device" | "telemetryLog" | "payment" | "alert" | "contactMessage" | "legalDocument" | "hardwareVersion"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1316,6 +1317,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    HardwareVersion: {
+      payload: Prisma.$HardwareVersionPayload<ExtArgs>
+      fields: Prisma.HardwareVersionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.HardwareVersionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareVersionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.HardwareVersionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareVersionPayload>
+        }
+        findFirst: {
+          args: Prisma.HardwareVersionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareVersionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.HardwareVersionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareVersionPayload>
+        }
+        findMany: {
+          args: Prisma.HardwareVersionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareVersionPayload>[]
+        }
+        create: {
+          args: Prisma.HardwareVersionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareVersionPayload>
+        }
+        createMany: {
+          args: Prisma.HardwareVersionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.HardwareVersionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareVersionPayload>[]
+        }
+        delete: {
+          args: Prisma.HardwareVersionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareVersionPayload>
+        }
+        update: {
+          args: Prisma.HardwareVersionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareVersionPayload>
+        }
+        deleteMany: {
+          args: Prisma.HardwareVersionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.HardwareVersionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.HardwareVersionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareVersionPayload>[]
+        }
+        upsert: {
+          args: Prisma.HardwareVersionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareVersionPayload>
+        }
+        aggregate: {
+          args: Prisma.HardwareVersionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHardwareVersion>
+        }
+        groupBy: {
+          args: Prisma.HardwareVersionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HardwareVersionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.HardwareVersionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HardwareVersionCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1547,6 +1622,21 @@ export const LegalDocumentScalarFieldEnum = {
 } as const
 
 export type LegalDocumentScalarFieldEnum = (typeof LegalDocumentScalarFieldEnum)[keyof typeof LegalDocumentScalarFieldEnum]
+
+
+export const HardwareVersionScalarFieldEnum = {
+  id: 'id',
+  version: 'version',
+  locale: 'locale',
+  title: 'title',
+  description: 'description',
+  changelog: 'changelog',
+  isLatest: 'isLatest',
+  releasedAt: 'releasedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type HardwareVersionScalarFieldEnum = (typeof HardwareVersionScalarFieldEnum)[keyof typeof HardwareVersionScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1905,6 +1995,7 @@ export type GlobalOmitConfig = {
   alert?: Prisma.AlertOmit
   contactMessage?: Prisma.ContactMessageOmit
   legalDocument?: Prisma.LegalDocumentOmit
+  hardwareVersion?: Prisma.HardwareVersionOmit
 }
 
 /* Types for Logging */

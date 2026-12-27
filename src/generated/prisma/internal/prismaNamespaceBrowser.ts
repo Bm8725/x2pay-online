@@ -62,7 +62,8 @@ export const ModelName = {
   Payment: 'Payment',
   Alert: 'Alert',
   ContactMessage: 'ContactMessage',
-  LegalDocument: 'LegalDocument'
+  LegalDocument: 'LegalDocument',
+  HardwareVersion: 'HardwareVersion'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -273,6 +274,21 @@ export const LegalDocumentScalarFieldEnum = {
 } as const
 
 export type LegalDocumentScalarFieldEnum = (typeof LegalDocumentScalarFieldEnum)[keyof typeof LegalDocumentScalarFieldEnum]
+
+
+export const HardwareVersionScalarFieldEnum = {
+  id: 'id',
+  version: 'version',
+  locale: 'locale',
+  title: 'title',
+  description: 'description',
+  changelog: 'changelog',
+  isLatest: 'isLatest',
+  releasedAt: 'releasedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type HardwareVersionScalarFieldEnum = (typeof HardwareVersionScalarFieldEnum)[keyof typeof HardwareVersionScalarFieldEnum]
 
 
 export const SortOrder = {

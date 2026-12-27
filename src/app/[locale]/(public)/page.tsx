@@ -321,7 +321,7 @@ export default function HomePage({
         </div>
       </section>
 
-  {/* OFERTE HARDWARE */}
+ {/* OFERTE HARDWARE */}
 <section className="bg-section-warm border-y border-orange-100/80 py-16 lg:py-24">
   <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div className="max-w-2xl">
@@ -338,10 +338,16 @@ export default function HomePage({
 
     <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
       {/* Card 1 */}
-      <div className="group overflow-hidden rounded-3xl border border-orange-200/70 bg-white shadow-sm transition hover:shadow-xl">
-        <div className="aspect-[16/10] bg-gradient-to-br from-orange-100 to-orange-50">
-          <img src="/x2qsmart.jpg" alt="" className="h-full w-full object-cover" />
+      <div className="group relative overflow-hidden rounded-3xl border border-orange-200/70 bg-white shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-orange-500/15">
+        <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-orange-100 to-orange-50">
+          <img
+            src="/x2qsmart.jpg"
+            alt=""
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
         </div>
+
         <div className="p-7">
           <div className="inline-flex rounded-full bg-orange-100 px-3 py-1 text-xs font-bold text-orange-600">
             {t("hw1Price")}
@@ -349,25 +355,41 @@ export default function HomePage({
           <h3 className="mt-4 text-xl font-bold text-ink">{t("hw1Title")}</h3>
           <p className="mt-2 text-sm leading-relaxed text-gray-500">{t("hw1Desc")}</p>
           <ul className="mt-5 space-y-2 text-sm text-gray-600">
-            <li className="flex items-center gap-2"><Check className="h-4 w-4 text-emerald-500" />{t("hw1f1")}</li>
-            <li className="flex items-center gap-2"><Check className="h-4 w-4 text-emerald-500" />{t("hw1f2")}</li>
-            <li className="flex items-center gap-2"><Check className="h-4 w-4 text-emerald-500" />{t("hw1f3")}</li>
+            <li className="flex items-center gap-2">
+              <Check className="h-4 w-4 text-emerald-500" />
+              {t("hw1f1")}
+            </li>
+            <li className="flex items-center gap-2">
+              <Check className="h-4 w-4 text-emerald-500" />
+              {t("hw1f2")}
+            </li>
+            <li className="flex items-center gap-2">
+              <Check className="h-4 w-4 text-emerald-500" />
+              {t("hw1f3")}
+            </li>
           </ul>
-<Link
-  href={`/${locale}/buy`}
-  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-orange-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-orange-700"
->
-  {t("hwBuy")}
-  <ArrowRight className="h-4 w-4" />
-</Link>
+
+          <Link
+            href={`/${locale}/x2qsmart`}
+            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full border border-orange-200 bg-white px-5 py-3 text-sm font-semibold text-orange-600 transition-all duration-300 hover:bg-orange-600 hover:text-white hover:border-orange-600"
+          >
+            {t("hwDetails")}
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
       </div>
 
       {/* Card 2 */}
-      <div className="group overflow-hidden rounded-3xl border border-orange-200/70 bg-white shadow-sm transition hover:shadow-xl">
-        <div className="aspect-[16/10] bg-gradient-to-br from-orange-100 to-orange-50">
-          <img src="/x2qsmart1.jpg" alt="" className="h-full w-full object-cover" />
+      <div className="group relative overflow-hidden rounded-3xl border border-orange-200/70 bg-white shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-orange-500/15">
+        <div className="relative aspect-[16/10] overflow-hidden bg-gradient-to-br from-orange-100 to-orange-50">
+          <img
+            src="/x2qsmart1.jpg"
+            alt=""
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
         </div>
+
         <div className="p-7">
           <div className="inline-flex rounded-full bg-orange-600 px-3 py-1 text-xs font-bold text-white">
             {t("hw2Price")}
@@ -375,23 +397,32 @@ export default function HomePage({
           <h3 className="mt-4 text-xl font-bold text-ink">{t("hw2Title")}</h3>
           <p className="mt-2 text-sm leading-relaxed text-gray-500">{t("hw2Desc")}</p>
           <ul className="mt-5 space-y-2 text-sm text-gray-600">
-            <li className="flex items-center gap-2"><Check className="h-4 w-4 text-emerald-500" />{t("hw2f1")}</li>
-            <li className="flex items-center gap-2"><Check className="h-4 w-4 text-emerald-500" />{t("hw2f2")}</li>
-            <li className="flex items-center gap-2"><Check className="h-4 w-4 text-emerald-500" />{t("hw2f3")}</li>
+            <li className="flex items-center gap-2">
+              <Check className="h-4 w-4 text-emerald-500" />
+              {t("hw2f1")}
+            </li>
+            <li className="flex items-center gap-2">
+              <Check className="h-4 w-4 text-emerald-500" />
+              {t("hw2f2")}
+            </li>
+            <li className="flex items-center gap-2">
+              <Check className="h-4 w-4 text-emerald-500" />
+              {t("hw2f3")}
+            </li>
           </ul>
-<Link
-  href={`/${locale}/buy`}
-  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-orange-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-orange-700"
->
-  {t("hwBuy")}
-  <ArrowRight className="h-4 w-4" />
-</Link>
+
+          <Link
+            href={`/${locale}/x2qsmart`}
+            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full border border-orange-200 bg-white px-5 py-3 text-sm font-semibold text-orange-600 transition-all duration-300 hover:bg-orange-600 hover:text-white hover:border-orange-600"
+          >
+            {t("hwDetails")}
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
       </div>
     </div>
   </div>
 </section>
-
       
       {/* 4. CTA FINAL */}
       <section className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:px-8">

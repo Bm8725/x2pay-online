@@ -64,7 +64,7 @@
   "ctaTitle": "Készen állsz az első automatád csatlakoztatására?",
   "ctaSubtitle": "2 perc alatt létrehozod a fiókod és azonnal megkapod a QR kódokat.",
   "ctaButton": "Ingyenes fiók létrehozása",
-  "hwBuy": "Vásárlás"
+  "hwDetails": "Vásárlás"
 },
 
   "AboutPage": {
@@ -141,5 +141,23 @@
     "user": "Felhasználó", "merchant": "Kereskedő", "create": "Fiók létrehozása", "creating": "Fiók létrehozása folyamatban", "slogan": "Eladások, hőmérséklet és riasztások egy helyen.",
     "have": "Már van fiókja?", "signIn": "Bejelentkezés", "google": "Folytatás Google-fiókkal", "connecting": "Kapcsolódás a Google-hoz", "orEmail": "vagy e-mail-címmel",
     "exists": "Ezzel az e-mail-címmel már van fiók.", "failed": "A mentés nem sikerült. Próbálja újra."
-  }
+  },
+  "X2qsmart": {
+  "back": "Vissza",
+  "eyebrow": "Hardver",
+  "heroText": "Intelligens hardver modul QR fizetéshez és telemetriához automatákon.",
+  "latestVersion": "Legújabb verzió",
+  "f1Title": "MDB / SSP / PULSE",
+  "f1Desc": "Kompatibilis a legtöbb automatával",
+  "f2Title": "Kapcsolat",
+  "f2Desc": "4G / ",
+  "f3Title": "Biztonságos",
+  "f3Desc": "Titkosított kommunikáció",
+  "f4Title": "Azonnali",
+  "f4Desc": "Gyors fizetés és megerősítés",
+  "versionsTitle": "Verziók",
+  "ctaTitle": "Szeretnél rendelni?",
+  "ctaText": "Lépj kapcsolatba velünk személyre szabott ajánlatért.",
+  "ctaButton": "Kapcsolat"
+}
 }

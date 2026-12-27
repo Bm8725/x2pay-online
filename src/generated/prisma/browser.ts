@@ -77,3 +77,8 @@ export type ContactMessage = Prisma.ContactMessageModel
  * 
  */
 export type LegalDocument = Prisma.LegalDocumentModel
+/**
+ * Model HardwareVersion
+ * 
+ */
+export type HardwareVersion = Prisma.HardwareVersionModel

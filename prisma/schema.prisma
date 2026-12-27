@@ -278,3 +278,17 @@ model LegalDocument {
 
   @@unique([slug, locale])
 }
+// =================== hardware +++++++++++==============//
+model HardwareVersion {
+  id          String   @id @default(cuid())
+  version     String   // "1.2.0"
+  locale      String   // "ro", "en", "hu"
+  title       String
+  description String   @db.Text
+  changelog   String   @db.Text
+  isLatest    Boolean  @default(false)
+  releasedAt  DateTime @default(now())
+  createdAt   DateTime @default(now())
+
+  @@unique([version, locale])
+}
