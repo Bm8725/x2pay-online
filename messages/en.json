@@ -187,6 +187,34 @@
   "error": "Something went wrong. Please try again.",
   "gdprTitle": "I agree to data processing",
 "gdprText": "Your data will only be used to respond to your message, in accordance with GDPR."
-} 
+} ,
+"Pricing": {
+  "eyebrow": "Pricing",
+  "title": "Simple and transparent.",
+  "subtitle": "No monthly subscription. Pay for the module once and a small commission per transaction.",
+  "plan1Name": "x2qsmart Payments",
+  "plan2Name": "x2qsmart Full",
+  "popular": "Recommended",
+  "oneTime": "one-time payment",
+  "subscription": "Subscription",
+  "products": "Products / module",
+  "commission": "Commission / transaction",
+  "p1f1": "Instant QR payments",
+  "p1f2": "MDB / SSP / PULSE",
+  "p1f3": "Viva integration",
+  "p1f4": "Up to 10 products",
+  "p2f1": "Everything in Payments",
+  "p2f2": "Full telemetry",
+  "p2f3": "Real-time alerts",
+  "p2f4": "Up to 30 products",
+  "p2f5": "Advanced dashboard",
+  "cta": "Contact us",
+  "note": "The 8% commission applies per processed transaction. No hidden costs.",
+  "ctaTitle": "Ready to start?",
+  "ctaText": "Contact us for a personalized offer.",
+  "ctaButton": "Get a quote",
+  "perModule": "per module", "forTwoModules": "for 2 modules", "modules": "Modules", "bestValue": "Best value", "offerBadge": "Get 2 modules",
+  "Conectivity":"Link 4G GSM, cover Ro, EU, Hu"
+}
 
 }

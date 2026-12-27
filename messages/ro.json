@@ -206,6 +206,38 @@
   "error": "A apărut o eroare. Încearcă din nou.",
   "gdprTitle": "Sunt de acord cu prelucrarea datelor",
 "gdprText": "Datele tale vor fi folosite doar pentru a răspunde la mesaj, conform GDPR."
+},
+ "Pricing": {
+  "eyebrow": "Prețuri",
+  "title": "Simplu și transparent.",
+  "subtitle": "Fără abonament lunar. Plătești modulul o dată și un comision mic per tranzacție.",
+  "plan1Name": "x2qsmart Payments",
+  "plan2Name": "x2qsmart Full",
+  "popular": "Recomandat",
+  "oneTime": "plată unică",
+  "subscription": "Abonament",
+  "products": "Produse / modul",
+  "commission": "Comision / tranzacție",
+  "p1f1": "Plăți QR instant",
+  "p1f2": "MDB / SSP / PULSE",
+  "p1f3": "Integrare Viva",
+  "p1f4": "Până la 10 produse",
+  "p2f1": "Tot din varianta Payments",
+  "p2f2": "Telemetrie completă",
+  "p2f3": "Alerte în timp real",
+  "p2f4": "Până la 30 produse",
+  "p2f5": "Dashboard avansat",
+  "cta": "Contactează-ne",
+  "note": "Comisionul de 8% se aplică per tranzacție procesată. Fără costuri ascunse.",
+  "ctaTitle": "Gata să începi?",
+  "ctaText": "Contactează-ne pentru ofertă personalizată.",
+  "ctaButton": "Cere ofertă",
+  "perModule": "per modul",
+"forTwoModules": "pentru 2 module",
+"modules": "Module",
+"bestValue": "Cea mai bună ofertă",
+"offerBadge": "Primești 2 module",
+"Conectivity":"Link 4G GSM, acoperire nationala"
 }
 }
 
