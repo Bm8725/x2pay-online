@@ -1,4 +1,3 @@
-// PUNE IN: src/app/[locale]/(dashboard)/layout.tsx
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -12,20 +11,16 @@ export default async function DashboardLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const session = await auth();
-  const email = session?.user?.email;
+  const email = (await auth())?.user?.email;
   if (!email) redirect(`/${locale}/login`);
 
   const user = await prisma.user.findUnique({
     where: { email },
-    select: { name: true, role: true, organization: { select: { isActive: true } } },
+    select: { name: true, role: true },
   });
 
-  // Adminul neaprobat vede meniul de utilizator normal
-  const pending = user?.role === "ORG_ADMIN" && !user.organization?.isActive;
-
   return (
-    <DashboardShell locale={locale} role={pending ? "USER" : (user?.role ?? "USER")} name={user?.name ?? email}>
+    <DashboardShell locale={locale} role={user?.role ?? "USER"} name={user?.name ?? email}>
       {children}
     </DashboardShell>
   );

@@ -42,7 +42,7 @@ export default function LoginPage() {
         setLoading(false);
         return;
       }
-      router.push('/');
+      router.push('/after-login');
       router.refresh();
     } catch {
       setError('Something went wrong. Try again.');
@@ -92,7 +92,7 @@ export default function LoginPage() {
             disabled={google || loading}
             onClick={() => {
               setGoogle(true);
-              signIn('google', { callbackUrl: '/' });
+              signIn('google', { callbackUrl: '/after-login' });
             }}
             className="mt-8 flex h-12 w-full items-center justify-center gap-3 rounded-lg border border-slate-300 font-semibold hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-orange-500"
           >

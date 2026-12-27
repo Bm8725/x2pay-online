@@ -59,7 +59,7 @@ export default function RegisterPage() {
         password: body.password,
         redirect: false,
       });
-      router.push(login?.error ? '/login' : '/');
+      router.push(login?.error ? '/login' : '/after-login');
       router.refresh();
     } catch {
       setError(t('failed'));
@@ -130,7 +130,7 @@ export default function RegisterPage() {
             disabled={google || loading || !accepted}
             onClick={() => {
               setGoogle(true);
-              signIn('google', { callbackUrl: type === 'merchant' ? `/${locale}/dashboard/settings` : '/' });
+              signIn('google', { callbackUrl: type === 'merchant' ? `/${locale}/dashboard/settings` : '/after-login' });
             }}
             className="mt-4 disabled:opacity-50 flex h-12 w-full items-center justify-center gap-3 rounded-lg border border-slate-300 font-semibold hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-orange-500"
           >
