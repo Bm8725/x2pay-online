@@ -16,4 +16,5 @@ export const MODULES: Module[] = [
   { href: "/dashboard/users", key: "users", icon: Users, roles: ["SUPER_ADMIN"] },
   { href: "/dashboard/settings", key: "settings", icon: Settings, roles: ["SUPER_ADMIN", "ORG_ADMIN"] },
   { href: "/dashboard/profile", key: "profile", icon: UserRound, roles: ALL },
+    { href: "/dashboard/legal", key: "legal", icon: FileText, roles: ["SUPER_ADMIN"] },
 ];

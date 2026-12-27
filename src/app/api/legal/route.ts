@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 export async function GET(req: Request) {
@@ -15,7 +16,11 @@ export async function GET(req: Request) {
 
 export async function POST(req: Request) {
   try {
-    // Aici poți adăuga și verificarea ta de sesiune ADMIN din @/lib/auth
+    const session = await auth();
+    if (session?.user?.role !== "SUPER_ADMIN") {
+      return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+    }
+
     const body = await req.json();
     const { slug, locale, title, content } = body;
 
