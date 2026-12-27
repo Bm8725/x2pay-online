@@ -29,6 +29,11 @@ export type OrganizationMinAggregateOutputType = {
   name: string | null
   vatNumber: string | null
   address: string | null
+  phone: string | null
+  county: string | null
+  city: string | null
+  businessType: string | null
+  fleetSize: string | null
   isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -39,6 +44,11 @@ export type OrganizationMaxAggregateOutputType = {
   name: string | null
   vatNumber: string | null
   address: string | null
+  phone: string | null
+  county: string | null
+  city: string | null
+  businessType: string | null
+  fleetSize: string | null
   isActive: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -49,6 +59,11 @@ export type OrganizationCountAggregateOutputType = {
   name: number
   vatNumber: number
   address: number
+  phone: number
+  county: number
+  city: number
+  businessType: number
+  fleetSize: number
   isActive: number
   createdAt: number
   updatedAt: number
@@ -61,6 +76,11 @@ export type OrganizationMinAggregateInputType = {
   name?: true
   vatNumber?: true
   address?: true
+  phone?: true
+  county?: true
+  city?: true
+  businessType?: true
+  fleetSize?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
@@ -71,6 +91,11 @@ export type OrganizationMaxAggregateInputType = {
   name?: true
   vatNumber?: true
   address?: true
+  phone?: true
+  county?: true
+  city?: true
+  businessType?: true
+  fleetSize?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
@@ -81,6 +106,11 @@ export type OrganizationCountAggregateInputType = {
   name?: true
   vatNumber?: true
   address?: true
+  phone?: true
+  county?: true
+  city?: true
+  businessType?: true
+  fleetSize?: true
   isActive?: true
   createdAt?: true
   updatedAt?: true
@@ -164,6 +194,11 @@ export type OrganizationGroupByOutputType = {
   name: string
   vatNumber: string | null
   address: string | null
+  phone: string | null
+  county: string | null
+  city: string | null
+  businessType: string | null
+  fleetSize: string | null
   isActive: boolean
   createdAt: Date
   updatedAt: Date
@@ -195,6 +230,11 @@ export type OrganizationWhereInput = {
   name?: Prisma.StringFilter<"Organization"> | string
   vatNumber?: Prisma.StringNullableFilter<"Organization"> | string | null
   address?: Prisma.StringNullableFilter<"Organization"> | string | null
+  phone?: Prisma.StringNullableFilter<"Organization"> | string | null
+  county?: Prisma.StringNullableFilter<"Organization"> | string | null
+  city?: Prisma.StringNullableFilter<"Organization"> | string | null
+  businessType?: Prisma.StringNullableFilter<"Organization"> | string | null
+  fleetSize?: Prisma.StringNullableFilter<"Organization"> | string | null
   isActive?: Prisma.BoolFilter<"Organization"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
@@ -210,6 +250,11 @@ export type OrganizationOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   vatNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
+  phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  county?: Prisma.SortOrderInput | Prisma.SortOrder
+  city?: Prisma.SortOrderInput | Prisma.SortOrder
+  businessType?: Prisma.SortOrderInput | Prisma.SortOrder
+  fleetSize?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -228,6 +273,11 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Organization"> | string
   vatNumber?: Prisma.StringNullableFilter<"Organization"> | string | null
   address?: Prisma.StringNullableFilter<"Organization"> | string | null
+  phone?: Prisma.StringNullableFilter<"Organization"> | string | null
+  county?: Prisma.StringNullableFilter<"Organization"> | string | null
+  city?: Prisma.StringNullableFilter<"Organization"> | string | null
+  businessType?: Prisma.StringNullableFilter<"Organization"> | string | null
+  fleetSize?: Prisma.StringNullableFilter<"Organization"> | string | null
   isActive?: Prisma.BoolFilter<"Organization"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
@@ -243,6 +293,11 @@ export type OrganizationOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   vatNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
+  phone?: Prisma.SortOrderInput | Prisma.SortOrder
+  county?: Prisma.SortOrderInput | Prisma.SortOrder
+  city?: Prisma.SortOrderInput | Prisma.SortOrder
+  businessType?: Prisma.SortOrderInput | Prisma.SortOrder
+  fleetSize?: Prisma.SortOrderInput | Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -259,6 +314,11 @@ export type OrganizationScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Organization"> | string
   vatNumber?: Prisma.StringNullableWithAggregatesFilter<"Organization"> | string | null
   address?: Prisma.StringNullableWithAggregatesFilter<"Organization"> | string | null
+  phone?: Prisma.StringNullableWithAggregatesFilter<"Organization"> | string | null
+  county?: Prisma.StringNullableWithAggregatesFilter<"Organization"> | string | null
+  city?: Prisma.StringNullableWithAggregatesFilter<"Organization"> | string | null
+  businessType?: Prisma.StringNullableWithAggregatesFilter<"Organization"> | string | null
+  fleetSize?: Prisma.StringNullableWithAggregatesFilter<"Organization"> | string | null
   isActive?: Prisma.BoolWithAggregatesFilter<"Organization"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Organization"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Organization"> | Date | string
@@ -269,6 +329,11 @@ export type OrganizationCreateInput = {
   name: string
   vatNumber?: string | null
   address?: string | null
+  phone?: string | null
+  county?: string | null
+  city?: string | null
+  businessType?: string | null
+  fleetSize?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -284,6 +349,11 @@ export type OrganizationUncheckedCreateInput = {
   name: string
   vatNumber?: string | null
   address?: string | null
+  phone?: string | null
+  county?: string | null
+  city?: string | null
+  businessType?: string | null
+  fleetSize?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -299,6 +369,11 @@ export type OrganizationUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   vatNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  county?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fleetSize?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -314,6 +389,11 @@ export type OrganizationUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   vatNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  county?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fleetSize?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -329,6 +409,11 @@ export type OrganizationCreateManyInput = {
   name: string
   vatNumber?: string | null
   address?: string | null
+  phone?: string | null
+  county?: string | null
+  city?: string | null
+  businessType?: string | null
+  fleetSize?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -339,6 +424,11 @@ export type OrganizationUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   vatNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  county?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fleetSize?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -349,6 +439,11 @@ export type OrganizationUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   vatNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  county?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fleetSize?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -359,6 +454,11 @@ export type OrganizationCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   vatNumber?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  county?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  businessType?: Prisma.SortOrder
+  fleetSize?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -369,6 +469,11 @@ export type OrganizationMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   vatNumber?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  county?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  businessType?: Prisma.SortOrder
+  fleetSize?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -379,6 +484,11 @@ export type OrganizationMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   vatNumber?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  phone?: Prisma.SortOrder
+  county?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  businessType?: Prisma.SortOrder
+  fleetSize?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -487,6 +597,11 @@ export type OrganizationCreateWithoutUsersInput = {
   name: string
   vatNumber?: string | null
   address?: string | null
+  phone?: string | null
+  county?: string | null
+  city?: string | null
+  businessType?: string | null
+  fleetSize?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -501,6 +616,11 @@ export type OrganizationUncheckedCreateWithoutUsersInput = {
   name: string
   vatNumber?: string | null
   address?: string | null
+  phone?: string | null
+  county?: string | null
+  city?: string | null
+  businessType?: string | null
+  fleetSize?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -531,6 +651,11 @@ export type OrganizationUpdateWithoutUsersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   vatNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  county?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fleetSize?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -545,6 +670,11 @@ export type OrganizationUncheckedUpdateWithoutUsersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   vatNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  county?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fleetSize?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -559,6 +689,11 @@ export type OrganizationCreateWithoutVivaAccountInput = {
   name: string
   vatNumber?: string | null
   address?: string | null
+  phone?: string | null
+  county?: string | null
+  city?: string | null
+  businessType?: string | null
+  fleetSize?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -573,6 +708,11 @@ export type OrganizationUncheckedCreateWithoutVivaAccountInput = {
   name: string
   vatNumber?: string | null
   address?: string | null
+  phone?: string | null
+  county?: string | null
+  city?: string | null
+  businessType?: string | null
+  fleetSize?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -603,6 +743,11 @@ export type OrganizationUpdateWithoutVivaAccountInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   vatNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  county?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fleetSize?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -617,6 +762,11 @@ export type OrganizationUncheckedUpdateWithoutVivaAccountInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   vatNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  county?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fleetSize?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -631,6 +781,11 @@ export type OrganizationCreateWithoutDevicesInput = {
   name: string
   vatNumber?: string | null
   address?: string | null
+  phone?: string | null
+  county?: string | null
+  city?: string | null
+  businessType?: string | null
+  fleetSize?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -645,6 +800,11 @@ export type OrganizationUncheckedCreateWithoutDevicesInput = {
   name: string
   vatNumber?: string | null
   address?: string | null
+  phone?: string | null
+  county?: string | null
+  city?: string | null
+  businessType?: string | null
+  fleetSize?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -675,6 +835,11 @@ export type OrganizationUpdateWithoutDevicesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   vatNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  county?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fleetSize?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -689,6 +854,11 @@ export type OrganizationUncheckedUpdateWithoutDevicesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   vatNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  county?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fleetSize?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -703,6 +873,11 @@ export type OrganizationCreateWithoutPaymentsInput = {
   name: string
   vatNumber?: string | null
   address?: string | null
+  phone?: string | null
+  county?: string | null
+  city?: string | null
+  businessType?: string | null
+  fleetSize?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -717,6 +892,11 @@ export type OrganizationUncheckedCreateWithoutPaymentsInput = {
   name: string
   vatNumber?: string | null
   address?: string | null
+  phone?: string | null
+  county?: string | null
+  city?: string | null
+  businessType?: string | null
+  fleetSize?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -747,6 +927,11 @@ export type OrganizationUpdateWithoutPaymentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   vatNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  county?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fleetSize?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -761,6 +946,11 @@ export type OrganizationUncheckedUpdateWithoutPaymentsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   vatNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  county?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fleetSize?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -775,6 +965,11 @@ export type OrganizationCreateWithoutAlertsInput = {
   name: string
   vatNumber?: string | null
   address?: string | null
+  phone?: string | null
+  county?: string | null
+  city?: string | null
+  businessType?: string | null
+  fleetSize?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -789,6 +984,11 @@ export type OrganizationUncheckedCreateWithoutAlertsInput = {
   name: string
   vatNumber?: string | null
   address?: string | null
+  phone?: string | null
+  county?: string | null
+  city?: string | null
+  businessType?: string | null
+  fleetSize?: string | null
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -819,6 +1019,11 @@ export type OrganizationUpdateWithoutAlertsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   vatNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  county?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fleetSize?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -833,6 +1038,11 @@ export type OrganizationUncheckedUpdateWithoutAlertsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   vatNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  county?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fleetSize?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -905,6 +1115,11 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   name?: boolean
   vatNumber?: boolean
   address?: boolean
+  phone?: boolean
+  county?: boolean
+  city?: boolean
+  businessType?: boolean
+  fleetSize?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -921,6 +1136,11 @@ export type OrganizationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   name?: boolean
   vatNumber?: boolean
   address?: boolean
+  phone?: boolean
+  county?: boolean
+  city?: boolean
+  businessType?: boolean
+  fleetSize?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -931,6 +1151,11 @@ export type OrganizationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   name?: boolean
   vatNumber?: boolean
   address?: boolean
+  phone?: boolean
+  county?: boolean
+  city?: boolean
+  businessType?: boolean
+  fleetSize?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -941,12 +1166,17 @@ export type OrganizationSelectScalar = {
   name?: boolean
   vatNumber?: boolean
   address?: boolean
+  phone?: boolean
+  county?: boolean
+  city?: boolean
+  businessType?: boolean
+  fleetSize?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "vatNumber" | "address" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["organization"]>
+export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "vatNumber" | "address" | "phone" | "county" | "city" | "businessType" | "fleetSize" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["organization"]>
 export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users?: boolean | Prisma.Organization$usersArgs<ExtArgs>
   devices?: boolean | Prisma.Organization$devicesArgs<ExtArgs>
@@ -972,6 +1202,11 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     name: string
     vatNumber: string | null
     address: string | null
+    phone: string | null
+    county: string | null
+    city: string | null
+    businessType: string | null
+    fleetSize: string | null
     isActive: boolean
     createdAt: Date
     updatedAt: Date
@@ -1407,6 +1642,11 @@ export interface OrganizationFieldRefs {
   readonly name: Prisma.FieldRef<"Organization", 'String'>
   readonly vatNumber: Prisma.FieldRef<"Organization", 'String'>
   readonly address: Prisma.FieldRef<"Organization", 'String'>
+  readonly phone: Prisma.FieldRef<"Organization", 'String'>
+  readonly county: Prisma.FieldRef<"Organization", 'String'>
+  readonly city: Prisma.FieldRef<"Organization", 'String'>
+  readonly businessType: Prisma.FieldRef<"Organization", 'String'>
+  readonly fleetSize: Prisma.FieldRef<"Organization", 'String'>
   readonly isActive: Prisma.FieldRef<"Organization", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Organization", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Organization", 'DateTime'>

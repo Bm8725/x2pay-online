@@ -100,7 +100,7 @@ export function MerchantWizard({ loggedIn = false, accepted = false }: { loggedI
               required
               minLength={key === "password" ? 6 : undefined}
               value={data[key] ?? ""}
-              onChange={(e) => set(key, e.targeitem.value)}
+              onChange={(e) => set(key, e.target.value)}
               className="mt-1.5 h-12 w-full rounded-lg border border-slate-300 bg-transparent px-4 text-base outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30"
             />
           </label>

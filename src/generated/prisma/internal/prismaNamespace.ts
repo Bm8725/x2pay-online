@@ -1360,6 +1360,11 @@ export const OrganizationScalarFieldEnum = {
   name: 'name',
   vatNumber: 'vatNumber',
   address: 'address',
+  phone: 'phone',
+  county: 'county',
+  city: 'city',
+  businessType: 'businessType',
+  fleetSize: 'fleetSize',
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
