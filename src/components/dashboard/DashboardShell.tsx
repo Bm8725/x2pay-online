@@ -33,13 +33,13 @@ export function DashboardShell({ locale, role, name, children }: Props) {
     setDark(!dark);
   };
 
-  const isActive = (href: string) => {
-    if (href === "/dashboard") {
-      return pathname === "/dashboard" || pathname === "/dashboard/";
-    }
-    return pathname === href || pathname.startsWith(href + "/");
-  };
-
+const isActive = (href: string) => {
+  const path = pathname as string;
+  if (href === "/dashboard") {
+    return path === "/dashboard" || path === "/dashboard/";
+  }
+  return path === href || path.startsWith(href + "/");
+};
   return (
     <div data-theme={dark ? "dark" : "light"} className="dash min-h-dvh bg-[var(--bg)] text-[var(--text)] md:flex">
       <style>{THEME}</style>
