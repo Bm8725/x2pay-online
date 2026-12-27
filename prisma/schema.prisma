@@ -43,13 +43,18 @@ enum AlertSeverity {
 // ==================== 1. UTILIZATORI & ORGANIZAȚII ====================
 
 model Organization {
-  id        String   @id @default(cuid())
-  name      String
-  vatNumber String?  // CUI / CIF
-  address   String?
-  isActive  Boolean  @default(true)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id           String   @id @default(cuid())
+  name         String
+  vatNumber    String?  // CUI / CIF
+  address      String?
+  phone        String?
+  county       String?
+  city         String?
+  businessType String?
+  fleetSize    String?
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 
   users       User[]
   devices     Device[]

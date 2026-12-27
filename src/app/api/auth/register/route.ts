@@ -1,69 +1,65 @@
+// PUNE IN: src/app/api/auth/register/route.ts
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
+import { auth } from "@/lib/auth";
+
+const fail = (message: string, status = 400) => NextResponse.json({ message }, { status });
 
 export async function POST(req: Request) {
   try {
-    const { name, email, password, type, companyName, vatNumber } = await req.json();
+    const body = await req.json();
+    const get = (key: string) => String(body[key] ?? "").trim();
+    const merchant = body.type === "merchant";
 
-    if (!name || !email || typeof password !== "string" || password.length < 6) {
-      return NextResponse.json(
-        { message: "Fill in all fields. Password needs 6 characters or more." },
-        { status: 400 }
-      );
-    }
+    const company = ["companyName", "vatNumber", "phone", "county", "city", "address", "businessType", "fleetSize"];
+    if (merchant && company.some((key) => !get(key))) return fail("Fill in all company details.");
 
-    const exists = await prisma.user.findUnique({ where: { email } });
-    if (exists) {
-      return NextResponse.json(
-        { message: "This email already has an account. Sign in instead." },
-        { status: 409 }
-      );
-    }
+    const org = {
+      create: {
+        name: get("companyName"),
+        vatNumber: get("vatNumber"),
+        phone: get("phone"),
+        county: get("county"),
+        city: get("city"),
+        address: get("address"),
+        businessType: get("businessType"),
+        fleetSize: get("fleetSize"),
+        isActive: false, // asteapta aprobarea
+      },
+    };
 
-    const passwordHash = await bcrypt.hash(password, 10);
-
-    if (type === "merchant") {
-      if (!companyName) {
-        return NextResponse.json(
-          { message: "Company name is required for merchant accounts." },
-          { status: 400 }
-        );
+    // Deja logat (de ex. cu Google): adaugam firma la contul existent
+    const sessionEmail = (await auth())?.user?.email;
+    if (sessionEmail) {
+      const me = await prisma.user.findUnique({ where: { email: sessionEmail } });
+      if (!merchant || !me || me.role !== "USER" || me.organizationId) {
+        return fail("This account cannot register a company.", 403);
       }
-
-      const org = await prisma.organization.create({
-        data: {
-          name: companyName,
-          vatNumber: vatNumber || null,
-        },
-      });
-
-      await prisma.user.create({
-        data: {
-          name,
-          email,
-          passwordHash,
-          role: "ORG_ADMIN",
-          organizationId: org.id,
-        },
-      });
-    } else {
-      await prisma.user.create({
-        data: {
-          name,
-          email,
-          passwordHash,
-          role: "USER",
-        },
-      });
+      await prisma.user.update({ where: { id: me.id }, data: { role: "ORG_ADMIN", organization: org } });
+      return NextResponse.json({ ok: true });
     }
 
+    const name = get("name");
+    const email = get("email");
+    const password = String(body.password ?? "");
+    if (!name || !email || password.length < 6) return fail("Fill in all fields. Password needs 6 characters or more.");
+
+    if (await prisma.user.findUnique({ where: { email } })) {
+      return fail("This email already has an account. Sign in instead.", 409);
+    }
+
+    await prisma.user.create({
+      data: {
+        name,
+        email,
+        passwordHash: await bcrypt.hash(password, 10),
+        ...(merchant ? { role: "ORG_ADMIN" as const, organization: org } : {}),
+      },
+    });
     return NextResponse.json({ ok: true }, { status: 201 });
   } catch (error) {
     console.error("REGISTER ERROR:", error);
-    return NextResponse.json(
-      { message: "The account could not be saved. Try again." },
-      { status: 500 }
-    );
+    return fail("The account could not be saved. Try again.", 500);
   }
 }
