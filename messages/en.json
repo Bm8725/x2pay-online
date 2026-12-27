@@ -141,5 +141,23 @@
     "user": "User", "merchant": "Merchant", "create": "Create account", "creating": "Creating account", "slogan": "Sales, temperature and alerts in one place.",
     "have": "Already have an account?", "signIn": "Sign in", "google": "Continue with Google", "connecting": "Connecting to Google", "orEmail": "or use your email",
     "exists": "This email already has an account.", "failed": "Could not save. Try again."
-  }
+  },
+  "X2qsmart": {
+  "back": "Back",
+  "eyebrow": "Hardware",
+  "heroText": "Smart hardware module for QR payments and telemetry on vending machines.",
+  "latestVersion": "Latest version",
+  "f1Title": "MDB / SSP / PULSE",
+  "f1Desc": "Compatible with most vending machines",
+  "f2Title": "Connectivity",
+  "f2Desc": "4G / GPS",
+  "f3Title": "Secure",
+  "f3Desc": "Encrypted communication",
+  "f4Title": "Instant",
+  "f4Desc": "Fast payment and confirmation",
+  "versionsTitle": "Versions",
+  "ctaTitle": "Want to order?",
+  "ctaText": "Contact us for a personalized offer.",
+  "ctaButton": "Contact us"
+}
 }
