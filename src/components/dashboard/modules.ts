@@ -1,5 +1,5 @@
 // PUNE IN: src/components/dashboard/modules.ts
-import { Home, Settings, Cpu, Bell, Wallet, Users, UserRound, type LucideIcon } from "lucide-react";
+import { Home, Settings, Cpu, Bell, Wallet, Users, UserRound, FileText, type LucideIcon } from "lucide-react";
 
 export type Role = "SUPER_ADMIN" | "ORG_ADMIN" | "OPERATOR" | "USER";
 
