@@ -370,7 +370,7 @@ export default function HomePage({
           </ul>
 
           <Link
-            href={`/${locale}/x2qsmart`}
+            href={`/${locale}/contact`}
             className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full border border-orange-200 bg-white px-5 py-3 text-sm font-semibold text-orange-600 transition-all duration-300 hover:bg-orange-600 hover:text-white hover:border-orange-600"
           >
             {t("hwDetails")}
@@ -412,7 +412,7 @@ export default function HomePage({
           </ul>
 
           <Link
-            href={`/${locale}/x2qsmart`}
+            href={`/${locale}/contact`}
             className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full border border-orange-200 bg-white px-5 py-3 text-sm font-semibold text-orange-600 transition-all duration-300 hover:bg-orange-600 hover:text-white hover:border-orange-600"
           >
             {t("hwDetails")}
