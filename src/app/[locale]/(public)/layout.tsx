@@ -3,6 +3,8 @@ import { Footer } from "@/components/layout/Footer";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { CookieConsent } from "@/components/ui/CookieConsent";
 import { AiChatWidget } from "@/components/chat/AiChatWidget";
+
+
 export default function PublicLayout({
   children,
 }: {
