@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname } from "next-intl/navigation";
 import { signOut } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import { LogOut, Menu, Moon, Sun, X, Globe, ExternalLink } from "lucide-react";
@@ -34,28 +34,32 @@ export function DashboardShell({ locale, role, name, children }: Props) {
     setDark(!dark);
   };
 
-  // Debug - vezi în consolă
-  console.log("DEBUG pathname:", pathname, "| locale:", locale);
-
   const isActive = (href: string) => {
-    // Scoate orice locale din începutul path-ului
-    const clean = pathname.replace(/^\/(ro|en|hu)/, "") || "/";
-
     if (href === "/dashboard") {
-      return clean === "/dashboard" || clean === "/dashboard/";
+      return pathname === "/dashboard" || pathname === "/dashboard/";
     }
-
-    return clean === href || clean.startsWith(href + "/");
+    return pathname === href || pathname.startsWith(href + "/");
   };
 
   return (
     <div data-theme={dark ? "dark" : "light"} className="dash min-h-dvh bg-[var(--bg)] text-[var(--text)] md:flex">
       <style>{THEME}</style>
 
-      {open && <div onClick={() => setOpen(false)} className="fixed inset-0 z-40 bg-black/50 md:hidden" />}
+      {open && (
+        <div aria-hidden="true" onClick={() => setOpen(false)} className="fixed inset-0 z-40 bg-black/50 md:hidden" />
+      )}
 
-      <aside className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-[var(--line)] bg-[var(--card)] p-4 transition-transform md:static md:w-60 md:shrink-0 ${open ? "translate-x-0" : "-translate-x-full md:translate-x-0"}`}>
-        <button type="button" onClick={() => setOpen(false)} className="absolute top-5 right-4 p-1 md:hidden">
+      <aside
+        className={`fixed inset-y-0 left-0 z-50 flex w-64 flex-col border-r border-[var(--line)] bg-[var(--card)] p-4 transition-transform md:static md:w-60 md:shrink-0 ${
+          open ? "translate-x-0" : "-translate-x-full md:translate-x-0"
+        }`}
+      >
+        <button
+          type="button"
+          onClick={() => setOpen(false)}
+          aria-label={t("closeMenu")}
+          className="absolute top-5 right-4 p-1 md:hidden"
+        >
           <X className="h-5 w-5" />
         </button>
 
@@ -64,55 +68,75 @@ export function DashboardShell({ locale, role, name, children }: Props) {
         </Link>
 
         <nav className="mt-6 flex-1 space-y-1 overflow-y-auto">
-          {items.map((m) => {
-            const active = isActive(m.href);
-            return (
-              <Link
-                key={m.href}
-                href={`/${locale}${m.href}`}
-                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
-                  active ? "bg-orange-600 text-white" : "text-[var(--muted)] hover:bg-[var(--bg)]"
-                }`}
-              >
-                <m.icon className="h-5 w-5 shrink-0" />
-                {t(m.key)}
-              </Link>
-            );
-          })}
+          {items.map((m) => (
+            <Link
+              key={m.href}
+              href={`/${locale}${m.href}`}
+              className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                isActive(m.href)
+                  ? "bg-orange-600 text-white"
+                  : "text-[var(--muted)] hover:bg-[var(--bg)]"
+              }`}
+            >
+              <m.icon className="h-5 w-5 shrink-0" />
+              {t(m.key)}
+            </Link>
+          ))}
         </nav>
 
         <div className="mt-4 border-t border-[var(--line)] pt-4 space-y-1">
+          {/* Language switcher */}
           <div className="flex items-center gap-1 px-3 py-2">
             <Globe className="h-4 w-4 text-[var(--muted)]" />
             {["ro", "en", "hu"].map((code) => (
               <Link
                 key={code}
                 href={pathname.replace(`/${locale}`, `/${code}`)}
-                className={`rounded px-2 py-1 text-xs font-medium ${code === locale ? "bg-orange-600 text-white" : "text-[var(--muted)] hover:bg-[var(--bg)]"}`}
+                className={`rounded px-2 py-1 text-xs font-medium ${
+                  code === locale ? "bg-orange-600 text-white" : "text-[var(--muted)] hover:bg-[var(--bg)]"
+                }`}
               >
                 {code.toUpperCase()}
               </Link>
             ))}
           </div>
 
-          <Link href={`/${locale}`} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--muted)] hover:bg-[var(--bg)]">
-            <ExternalLink className="h-5 w-5" /> Site public
+          <Link
+            href={`/${locale}`}
+            className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--muted)] hover:bg-[var(--bg)] transition"
+          >
+            <ExternalLink className="h-5 w-5" />
+            <span>Site public</span>
           </Link>
 
-          <button type="button" onClick={toggle} className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--muted)] hover:bg-[var(--bg)]">
+          <button
+            type="button"
+            onClick={toggle}
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--muted)] hover:bg-[var(--bg)] transition"
+          >
             {dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-            {dark ? t("light") : t("dark")}
+            <span>{dark ? t("light") : t("dark")}</span>
           </button>
 
-          <button type="button" onClick={() => signOut({ callbackUrl: `/${locale}` })} className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50">
-            <LogOut className="h-5 w-5" /> {t("signOut")}
+          <button
+            type="button"
+            onClick={() => signOut({ callbackUrl: `/${locale}` })}
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition"
+          >
+            <LogOut className="h-5 w-5" />
+            <span>{t("signOut")}</span>
           </button>
         </div>
       </aside>
 
       <div className="min-w-0 flex-1">
         <header className="flex h-16 items-center gap-3 border-b border-[var(--line)] bg-[var(--card)] px-4 md:px-8">
-          <button type="button" onClick={() => setOpen(true)} className="rounded-lg border border-[var(--line)] p-2 md:hidden">
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label={t("openMenu")}
+            className="rounded-lg border border-[var(--line)] p-2 md:hidden"
+          >
             <Menu className="h-5 w-5" />
           </button>
           <p className="truncate font-semibold">{name}</p>
