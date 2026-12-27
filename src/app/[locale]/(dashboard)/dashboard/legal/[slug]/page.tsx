@@ -5,12 +5,10 @@ import { LegalEditor } from "./LegalEditor";
 
 export default async function EditLegalPage({ params }: { params: Promise<{ slug: string }> }) {
   const session = await auth();
-  if (session?.user?.role !== "SUPER_ADMIN") redirect("/dashboard");
+  if ((session?.user as any)?.role !== "SUPER_ADMIN") redirect("/dashboard");
 
   const { slug } = await params;
-
   const docs = await prisma.legalDocument.findMany({ where: { slug } });
-
   const byLocale = Object.fromEntries(docs.map((d) => [d.locale, d]));
 
   return (

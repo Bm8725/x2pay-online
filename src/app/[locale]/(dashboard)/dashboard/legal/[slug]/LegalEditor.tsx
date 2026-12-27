@@ -33,38 +33,14 @@ export function LegalEditor({ slug, initial }: { slug: string; initial: Record<s
     <div className="space-y-4">
       <div className="flex gap-2">
         {["ro", "en", "hu"].map((l) => (
-          <button
-            key={l}
-            onClick={() => switchLocale(l)}
-            className={`rounded-lg px-4 py-2 text-sm font-medium ${
-              locale === l ? "bg-orange-600 text-white" : "bg-[var(--bg)]"
-            }`}
-          >
+          <button key={l} onClick={() => switchLocale(l)} className={`rounded-lg px-4 py-2 text-sm font-medium ${locale === l ? "bg-orange-600 text-white" : "bg-[var(--bg)]"}`}>
             {l.toUpperCase()}
           </button>
         ))}
       </div>
-
-      <input
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-        placeholder="Titlu"
-        className="w-full rounded-xl border border-[var(--line)] bg-[var(--card)] px-4 py-3"
-      />
-
-      <textarea
-        value={content}
-        onChange={(e) => setContent(e.target.value)}
-        rows={18}
-        placeholder="Conținut..."
-        className="w-full rounded-xl border border-[var(--line)] bg-[var(--card)] px-4 py-3 font-mono text-sm"
-      />
-
-      <button
-        onClick={save}
-        disabled={saving}
-        className="rounded-xl bg-orange-600 px-6 py-3 font-semibold text-white disabled:opacity-60"
-      >
+      <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Titlu" className="w-full rounded-xl border border-[var(--line)] bg-[var(--card)] px-4 py-3" />
+      <textarea value={content} onChange={(e) => setContent(e.target.value)} rows={18} placeholder="Conținut..." className="w-full rounded-xl border border-[var(--line)] bg-[var(--card)] px-4 py-3 font-mono text-sm" />
+      <button onClick={save} disabled={saving} className="rounded-xl bg-orange-600 px-6 py-3 font-semibold text-white disabled:opacity-60">
         {saving ? "Se salvează..." : "Salvează"}
       </button>
     </div>
