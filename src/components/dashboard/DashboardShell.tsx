@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { Link, usePathname } from "@/i18n/routing";
 import { signOut } from "next-auth/react";
 import { useTranslations } from "next-intl";
@@ -63,7 +62,7 @@ export function DashboardShell({ locale, role, name, children }: Props) {
           <X className="h-5 w-5" />
         </button>
 
-        <Link href={`/${locale}`} className="block px-3 py-2 text-2xl font-black text-[var(--accent)]">
+        <Link href="/" className="block px-3 py-2 text-2xl font-black text-[var(--accent)]">
           x2pay
         </Link>
 
@@ -71,7 +70,7 @@ export function DashboardShell({ locale, role, name, children }: Props) {
           {items.map((m) => (
             <Link
               key={m.href}
-              href={`/${locale}${m.href}`}
+              href={m.href as any}
               className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                 isActive(m.href)
                   ? "bg-orange-600 text-white"
@@ -91,7 +90,8 @@ export function DashboardShell({ locale, role, name, children }: Props) {
             {["ro", "en", "hu"].map((code) => (
               <Link
                 key={code}
-                href={pathname.replace(`/${locale}`, `/${code}`)}
+                href={pathname as any}
+                locale={code as any}
                 className={`rounded px-2 py-1 text-xs font-medium ${
                   code === locale ? "bg-orange-600 text-white" : "text-[var(--muted)] hover:bg-[var(--bg)]"
                 }`}
@@ -102,7 +102,7 @@ export function DashboardShell({ locale, role, name, children }: Props) {
           </div>
 
           <Link
-            href={`/${locale}`}
+            href="/"
             className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--muted)] hover:bg-[var(--bg)] transition"
           >
             <ExternalLink className="h-5 w-5" />
