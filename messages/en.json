@@ -100,6 +100,22 @@
     "users": "Users", "settings": "Settings", "profile": "Profile",
     "openMenu": "Open menu", "closeMenu": "Close menu",
     "light": "Light mode", "dark": "Dark mode", "signOut": "Sign out"
+  },
+  "Company": {
+    "myAccount": "My account", "sellQuestion": "Do you own machines and want to sell with x2pay?", "become": "Become a merchant",
+    "panel": "Control panel", "pending": "Your company is awaiting approval.", "devices": "Devices", "online": "Online now", "alerts": "Active alerts",
+    "details": "Company details", "edit": "Edit", "email": "Account email", "noCompany": "You have no company to manage.", "save": "Save",
+    "name": "Company name", "vatNumber": "VAT number", "phone": "Phone", "county": "County", "city": "City",
+    "address": "Address", "businessType": "Business type", "fleetSize": "Number of machines"
+  },
+"Signup": {
+    "agree": "I accept and have read:", "terms": "Terms of Service", "privacy": "Privacy Policy (GDPR)", "mustAccept": "You must accept to continue.",
+    "account": "Your account", "company": "Your company", "address": "Address", "business": "Your business",
+    "name": "Your name", "email": "Email", "password": "Password (min. 6)", "companyName": "Company name", "vatNumber": "VAT number", "phone": "Phone", "county": "County", "city": "City",
+    "milk": "Milk", "coffee": "Coffee", "vending": "Vending", "carwash": "Car wash", "other": "Other",
+    "howMany": "How many machines?", "choose": "Choose a business type and the number of machines.", "back": "Back", "next": "Continue", "send": "Send application",
+    "user": "User", "merchant": "Merchant", "create": "Create account", "creating": "Creating account", "slogan": "Sales, temperature and alerts in one place.",
+    "have": "Already have an account?", "signIn": "Sign in", "google": "Continue with Google", "connecting": "Connecting to Google", "orEmail": "or use your email",
+    "exists": "This email already has an account.", "failed": "Could not save. Try again."
   }
-
 }

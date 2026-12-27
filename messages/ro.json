@@ -95,13 +95,28 @@
     "catMarketingTitle": "Marketing și atribuire",
     "catMarketingDesc": "Personalizarea comunicărilor comerciale și măsurarea campaniilor x2pay.online."
   },
-    "Dashboard": {
+"Dashboard": {
     "overview": "Prezentare", "devices": "Aparate", "alerts": "Alerte", "billing": "Plăți",
     "users": "Utilizatori", "settings": "Setări", "profile": "Profil",
     "openMenu": "Deschide meniul", "closeMenu": "Închide meniul",
     "light": "Mod luminos", "dark": "Mod întunecat", "signOut": "Ieși din cont"
+  },
+  "Company": {
+    "myAccount": "Contul meu", "sellQuestion": "Ai aparate și vrei să vinzi prin x2pay?", "become": "Devino comerciant",
+    "panel": "Panou de control", "pending": "Firma așteaptă aprobarea.", "devices": "Aparate", "online": "Online acum", "alerts": "Alerte active",
+    "details": "Datele firmei", "edit": "Editează", "email": "Email cont", "noCompany": "Nu ai o firmă de administrat.", "save": "Salvează",
+    "name": "Numele firmei", "vatNumber": "CUI / CIF", "phone": "Telefon", "county": "Județ", "city": "Localitate",
+    "address": "Adresa", "businessType": "Tipul afacerii", "fleetSize": "Număr de aparate"
+  },
+"Signup": {
+    "agree": "Accept și confirm că am citit:", "terms": "Termenii și condițiile", "privacy": "Politica de confidențialitate (GDPR)", "mustAccept": "Trebuie să accepți ca să continui.",
+    "account": "Contul tău", "company": "Firma ta", "address": "Adresa", "business": "Afacerea ta",
+    "name": "Numele tău", "email": "Email", "password": "Parola (minim 6)", "companyName": "Numele firmei", "vatNumber": "CUI / CIF", "phone": "Telefon", "county": "Județ", "city": "Localitate",
+    "milk": "Lapte", "coffee": "Cafea", "vending": "Automate", "carwash": "Spălătorie auto", "other": "Altceva",
+    "howMany": "Câte aparate ai?", "choose": "Alege tipul afacerii și numărul de aparate.", "back": "Înapoi", "next": "Continuă", "send": "Trimite cererea",
+    "user": "Utilizator", "merchant": "Comerciant", "create": "Creează cont", "creating": "Se creează contul", "slogan": "Vânzări, temperatură și alerte într-un singur loc.",
+    "have": "Ai deja cont?", "signIn": "Intră în cont", "google": "Continuă cu Google", "connecting": "Se conectează la Google", "orEmail": "sau folosește emailul",
+    "exists": "Acest email are deja cont.", "failed": "Nu s-a putut salva. Încearcă din nou."
   }
-
-
-  }
+}
 

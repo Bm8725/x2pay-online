@@ -11,6 +11,8 @@ export async function POST(req: Request) {
     const body = await req.json();
     const get = (key: string) => String(body[key] ?? "").trim();
     const merchant = body.type === "merchant";
+    if (body.acceptTerms !== true) return fail("Terms must be accepted.");
+    const termsAcceptedAt = new Date();
 
     const company = ["companyName", "vatNumber", "phone", "county", "city", "address", "businessType", "fleetSize"];
     if (merchant && company.some((key) => !get(key))) return fail("Fill in all company details.");
@@ -36,7 +38,7 @@ export async function POST(req: Request) {
       if (!merchant || !me || me.role !== "USER" || me.organizationId) {
         return fail("This account cannot register a company.", 403);
       }
-      await prisma.user.update({ where: { id: me.id }, data: { role: "ORG_ADMIN", organization: org } });
+      await prisma.user.update({ where: { id: me.id }, data: { role: "ORG_ADMIN", organization: org, termsAcceptedAt } });
       return NextResponse.json({ ok: true });
     }
 
@@ -54,6 +56,7 @@ export async function POST(req: Request) {
         name,
         email,
         passwordHash: await bcrypt.hash(password, 10),
+        termsAcceptedAt,
         ...(merchant ? { role: "ORG_ADMIN" as const, organization: org } : {}),
       },
     });

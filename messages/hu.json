@@ -95,11 +95,27 @@
     "catMarketingTitle": "Marketing és kampányok",
     "catMarketingDesc": "Az x2pay.online kampányainak hatékonyságmérése."
   },
-    "Dashboard": {
+"Dashboard": {
     "overview": "Áttekintés", "devices": "Készülékek", "alerts": "Riasztások", "billing": "Fizetések",
     "users": "Felhasználók", "settings": "Beállítások", "profile": "Profil",
     "openMenu": "Menü megnyitása", "closeMenu": "Menü bezárása",
     "light": "Világos mód", "dark": "Sötét mód", "signOut": "Kijelentkezés"
+  },
+  "Company": {
+    "myAccount": "Fiókom", "sellQuestion": "Vannak gépei, és az x2pay-en keresztül szeretne értékesíteni?", "become": "Legyen kereskedő",
+    "panel": "Vezérlőpult", "pending": "A cég jóváhagyásra vár.", "devices": "Készülékek", "online": "Most online", "alerts": "Aktív riasztások",
+    "details": "Cégadatok", "edit": "Szerkesztés", "email": "Fiók e-mail címe", "noCompany": "Nincs kezelhető cége.", "save": "Mentés",
+    "name": "Cégnév", "vatNumber": "Adószám", "phone": "Telefon", "county": "Megye", "city": "Település",
+    "address": "Cím", "businessType": "Tevékenység típusa", "fleetSize": "Gépek száma"
+  },
+"Signup": {
+    "agree": "Elolvastam és elfogadom:", "terms": "Általános Szerződési Feltételek", "privacy": "Adatvédelmi tájékoztató (GDPR)", "mustAccept": "A folytatáshoz el kell fogadnia.",
+    "account": "Az Ön fiókja", "company": "Az Ön cége", "address": "Cím", "business": "Tevékenysége",
+    "name": "Az Ön neve", "email": "E-mail", "password": "Jelszó (min. 6)", "companyName": "Cégnév", "vatNumber": "Adószám", "phone": "Telefon", "county": "Megye", "city": "Település",
+    "milk": "Tej", "coffee": "Kávé", "vending": "Automaták", "carwash": "Autómosó", "other": "Egyéb",
+    "howMany": "Hány gépe van?", "choose": "Válassza ki a tevékenységet és a gépek számát.", "back": "Vissza", "next": "Tovább", "send": "Kérelem elküldése",
+    "user": "Felhasználó", "merchant": "Kereskedő", "create": "Fiók létrehozása", "creating": "Fiók létrehozása folyamatban", "slogan": "Eladások, hőmérséklet és riasztások egy helyen.",
+    "have": "Már van fiókja?", "signIn": "Bejelentkezés", "google": "Folytatás Google-fiókkal", "connecting": "Kapcsolódás a Google-hoz", "orEmail": "vagy e-mail-címmel",
+    "exists": "Ezzel az e-mail-címmel már van fiók.", "failed": "A mentés nem sikerült. Próbálja újra."
   }
-
 }

@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import { signIn } from "next-auth/react";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Building2, MapPin, UserRound, Store, Milk, Coffee, Car, Package, Check, Loader2 } from "lucide-react";
 
 const STEPS = [
@@ -27,13 +27,17 @@ const TYPES = [
   { value: "other", label: "Other", icon: Store },
 ];
 
-export function MerchantWizard({ loggedIn = false }: { loggedIn?: boolean }) {
+export function MerchantWizard({ loggedIn = false, accepted = false }: { loggedIn?: boolean; accepted?: boolean }) {
   const locale = useLocale();
+  const tr = useTranslations("Signup");
   const steps = loggedIn ? STEPS.slice(1) : STEPS;
   const [index, setIndex] = useState(0);
   const [data, setData] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [agree, setAgree] = useState(false);
+  // pe pagina de inregistrare bifa e sus; in dashboard e in formular
+  const ok = loggedIn ? agree : accepted;
 
   const step = steps[index];
   const last = index === steps.length - 1;
@@ -43,18 +47,20 @@ export function MerchantWizard({ loggedIn = false }: { loggedIn?: boolean }) {
     e.preventDefault();
     setError("");
     if (!last) return setIndex(index + 1);
-    if (!data.businessType || !data.fleetSize) return setError("Choose a business type and the number of machines.");
+    if (!data.businessType || !data.fleetSize) return setError(tr("choose"));
+
+    if (!ok) return setError(tr("mustAccept"));
 
     setLoading(true);
     try {
       const res = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, type: "merchant" }),
+        body: JSON.stringify({ ...data, type: "merchant", acceptTerms: ok }),
       });
       const result = await res.json();
       if (!res.ok) {
-        setError(result.message);
+        setError(tr(res.status === 409 ? "exists" : "failed"));
         setLoading(false);
         return;
       }
@@ -63,7 +69,7 @@ export function MerchantWizard({ loggedIn = false }: { loggedIn?: boolean }) {
       }
       window.location.assign(`/${locale}/dashboard`);
     } catch {
-      setError("Something went wrong. Try again.");
+      setError(tr("failed"));
       setLoading(false);
     }
   };
@@ -84,17 +90,17 @@ export function MerchantWizard({ loggedIn = false }: { loggedIn?: boolean }) {
       </ol>
 
       <div key={step.id} className="mt-6 space-y-4 animate-[stepIn_.35s_ease-out] motion-reduce:animate-none">
-        <h2 className="text-2xl font-bold">{step.title}</h2>
+        <h2 className="text-2xl font-bold">{tr(step.id)}</h2>
 
-        {FIELDS[step.id]?.map(([key, label, type]) => (
+        {FIELDS[step.id]?.map(([key, , type]) => (
           <label key={key} className="block text-sm font-medium">
-            {label}
+            {tr(key)}
             <input
               type={type}
               required
               minLength={key === "password" ? 6 : undefined}
               value={data[key] ?? ""}
-              onChange={(e) => set(key, e.target.value)}
+              onChange={(e) => set(key, e.targeitem.value)}
               className="mt-1.5 h-12 w-full rounded-lg border border-slate-300 bg-transparent px-4 text-base outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30"
             />
           </label>
@@ -103,22 +109,22 @@ export function MerchantWizard({ loggedIn = false }: { loggedIn?: boolean }) {
         {step.id === "business" && (
           <>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {TYPES.map((t) => (
+              {TYPES.map((item) => (
                 <button
-                  key={t.value}
+                  key={item.value}
                   type="button"
-                  aria-pressed={data.businessType === t.value}
-                  onClick={() => set("businessType", t.value)}
+                  aria-pressed={data.businessType === item.value}
+                  onClick={() => set("businessType", item.value)}
                   className={`flex flex-col items-center gap-2 rounded-xl border-2 p-4 text-sm font-semibold transition active:scale-95 ${
-                    data.businessType === t.value ? "border-orange-600 bg-orange-600/10" : "border-slate-300/60"
+                    data.businessType === item.value ? "border-orange-600 bg-orange-600/10" : "border-slate-300/60"
                   }`}
                 >
-                  <t.icon className="h-7 w-7 text-orange-600" />
-                  {t.label}
+                  <item.icon className="h-7 w-7 text-orange-600" />
+                  {tr(item.value)}
                 </button>
               ))}
             </div>
-            <p className="text-sm font-medium">How many machines?</p>
+            <p className="text-sm font-medium">{tr("howMany")}</p>
             <div className="grid grid-cols-3 gap-2">
               {["1-5", "6-20", "20+"].map((size) => (
                 <button
@@ -136,17 +142,28 @@ export function MerchantWizard({ loggedIn = false }: { loggedIn?: boolean }) {
         )}
       </div>
 
+      {loggedIn && last && (
+        <label className="mt-4 flex items-start gap-3 text-sm">
+            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-orange-600" />
+            <span>
+              {tr("agree")}{" "}
+              <a href={`/${locale}/terms`} target="_blank" className="underline">{tr("terms")}</a>{", "}
+              <a href={`/${locale}/privacy`} target="_blank" className="underline">{tr("privacy")}</a>
+            </span>
+          </label>
+      )}
+
       {error && <p role="alert" className="mt-4 text-sm text-red-600">{error}</p>}
 
       <div className="mt-6 flex gap-3">
         {index > 0 && (
           <button type="button" onClick={() => setIndex(index - 1)} className="h-12 rounded-lg border border-slate-300 px-5 font-semibold">
-            Back
+            {tr("back")}
           </button>
         )}
         <button type="submit" disabled={loading} className="flex h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-orange-600 font-semibold text-white disabled:opacity-60">
           {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-          {last ? "Send application" : "Continue"}
+          {last ? tr("send") : tr("next")}
         </button>
       </div>
     </form>
