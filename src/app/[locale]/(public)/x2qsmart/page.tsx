@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { prisma } from "@/lib/prisma";
-import { Check, ArrowLeft, Cpu, Wifi, Shield, Zap } from "lucide-react";
+import { ArrowLeft, Cpu, Wifi, Shield, Zap } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
@@ -68,7 +68,7 @@ export default async function X2qsmartPage({
         </div>
       </section>
 
-      {/* Versions from DB */}
+      {/* Versions */}
       {versions.length > 0 && (
         <section className="border-y border-orange-100 bg-orange-50/30 py-16">
           <div className="mx-auto max-w-4xl px-4 sm:px-6">

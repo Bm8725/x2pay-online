@@ -159,5 +159,34 @@
   "ctaTitle": "Want to order?",
   "ctaText": "Contact us for a personalized offer.",
   "ctaButton": "Contact us"
-}
+},
+"Contact": {
+  "title": "Contact us",
+  "subtitle": "Complete in a few simple steps.",
+  "step1Title": "What are you interested in?",
+  "step2Title": "Your details",
+  "step3Title": "Your message",
+  "topicHardware": "Hardware / x2qsmart",
+  "topicHardwareDesc": "Modules, pricing, integration",
+  "topicIntegration": "Integration",
+  "topicIntegrationDesc": "Connect machines / existing systems",
+  "topicSupport": "Technical support",
+  "topicSupportDesc": "Issues, questions, assistance",
+  "topicPartnership": "Partnership",
+  "topicPartnershipDesc": "Collaborations and distribution",
+  "name": "Full name",
+  "email": "Email",
+  "phone": "Phone",
+  "company": "Company (optional)",
+  "message": "Write your message...",
+  "back": "Back",
+  "continue": "Continue",
+  "send": "Send",
+  "successTitle": "Message sent",
+  "successText": "You will receive a confirmation email shortly.",
+  "error": "Something went wrong. Please try again.",
+  "gdprTitle": "I agree to data processing",
+"gdprText": "Your data will only be used to respond to your message, in accordance with GDPR."
+} 
+
 }

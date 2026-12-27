@@ -178,6 +178,34 @@
   "ctaTitle": "Vrei să comanzi?",
   "ctaText": "Contactează-ne pentru ofertă personalizată.",
   "ctaButton": "Contactează-ne"
+},
+"Contact": {
+  "title": "Contactează-ne",
+  "subtitle": "Completează în câțiva pași simpli.",
+  "step1Title": "Ce te interesează?",
+  "step2Title": "Datele tale",
+  "step3Title": "Mesajul tău",
+  "topicHardware": "Hardware / x2qsmart",
+  "topicHardwareDesc": "Module, prețuri, integrare",
+  "topicIntegration": "Integrare",
+  "topicIntegrationDesc": "Conectare automată / sisteme existente",
+  "topicSupport": "Suport tehnic",
+  "topicSupportDesc": "Probleme, întrebări, asistență",
+  "topicPartnership": "Parteneriat",
+  "topicPartnershipDesc": "Colaborări și distribuție",
+  "name": "Nume complet",
+  "email": "Email",
+  "phone": "Telefon",
+  "company": "Companie (opțional)",
+  "message": "Scrie mesajul...",
+  "back": "Înapoi",
+  "continue": "Continuă",
+  "send": "Trimite",
+  "successTitle": "Mesaj trimis",
+  "successText": "Vei primi un email de confirmare în scurt timp.",
+  "error": "A apărut o eroare. Încearcă din nou.",
+  "gdprTitle": "Sunt de acord cu prelucrarea datelor",
+"gdprText": "Datele tale vor fi folosite doar pentru a răspunde la mesaj, conform GDPR."
 }
 }
 

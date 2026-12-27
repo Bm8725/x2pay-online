@@ -159,5 +159,33 @@
   "ctaTitle": "Szeretnél rendelni?",
   "ctaText": "Lépj kapcsolatba velünk személyre szabott ajánlatért.",
   "ctaButton": "Kapcsolat"
+},
+"Contact": {
+  "title": "Kapcsolat",
+  "subtitle": "Töltsd ki néhány egyszerű lépésben.",
+  "step1Title": "Mi érdekel?",
+  "step2Title": "Adataid",
+  "step3Title": "Üzeneted",
+  "topicHardware": "Hardver / x2qsmart",
+  "topicHardwareDesc": "Modulok, árak, integráció",
+  "topicIntegration": "Integráció",
+  "topicIntegrationDesc": "Automaták / meglévő rendszerek csatlakoztatása",
+  "topicSupport": "Technikai támogatás",
+  "topicSupportDesc": "Problémák, kérdések, segítség",
+  "topicPartnership": "Partnerség",
+  "topicPartnershipDesc": "Együttműködések és disztribúció",
+  "name": "Teljes név",
+  "email": "Email",
+  "phone": "Telefon",
+  "company": "Cég (opcionális)",
+  "message": "Írd meg az üzeneted...",
+  "back": "Vissza",
+  "continue": "Tovább",
+  "send": "Küldés",
+  "successTitle": "Üzenet elküldve",
+  "successText": "Hamarosan megerősítő emailt kapsz.",
+  "error": "Hiba történt. Próbáld újra.",
+  "gdprTitle": "Hozzájárulok az adatkezeléshez",
+"gdprText": "Adataidat csak az üzeneted megválaszolására használjuk, a GDPR szerint."
 }
 }
