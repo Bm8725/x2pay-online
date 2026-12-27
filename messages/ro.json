@@ -96,11 +96,20 @@
     "catMarketingDesc": "Personalizarea comunicărilor comerciale și măsurarea campaniilor x2pay.online."
   },
 "Dashboard": {
-    "overview": "Prezentare", "devices": "Aparate", "alerts": "Alerte", "billing": "Plăți",
-    "users": "Utilizatori", "settings": "Setări", "profile": "Profil",
-    "openMenu": "Deschide meniul", "closeMenu": "Închide meniul",
-    "light": "Mod luminos", "dark": "Mod întunecat", "signOut": "Ieși din cont"
-  },
+  "overview": "Prezentare",
+  "devices": "Aparate",
+  "alerts": "Alerte",
+  "billing": "Plăți",
+  "users": "Utilizatori",
+  "settings": "Setări",
+  "profile": "Profil",
+  "legal": "Documente legale",
+  "openMenu": "Deschide meniul",
+  "closeMenu": "Închide meniul",
+  "light": "Mod luminos",
+  "dark": "Mod întunecat",
+  "signOut": "Ieși din cont"
+},
   "Company": {
     "myAccount": "Contul meu", "sellQuestion": "Ai aparate și vrei să vinzi prin x2pay?", "become": "Devino comerciant",
     "panel": "Panou de control", "pending": "Firma așteaptă aprobarea.", "devices": "Aparate", "online": "Online acum", "alerts": "Alerte active",
