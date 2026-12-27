@@ -96,19 +96,19 @@
     "catMarketingDesc": "Measuring campaign effectiveness and relevant x2pay.online updates."
   },
 "Dashboard": {
-  "overview": "Prezentare",
-  "devices": "Aparate",
-  "alerts": "Alerte",
-  "billing": "Plăți",
-  "users": "Utilizatori",
-  "settings": "Setări",
-  "profile": "Profil",
-  "legal": "Documente legale",
-  "openMenu": "Deschide meniul",
-  "closeMenu": "Închide meniul",
-  "light": "Mod luminos",
-  "dark": "Mod întunecat",
-  "signOut": "Ieși din cont"
+  "overview": "Overview",
+  "devices": "Devices",
+  "alerts": "Alerts",
+  "billing": "Billing",
+  "users": "Users",
+  "settings": "Settings",
+  "profile": "Profile",
+  "legal": "Legal documents",
+  "openMenu": "Open menu",
+  "closeMenu": "Close menu",
+  "light": "Light mode",
+  "dark": "Dark mode",
+  "signOut": "Sign out"
 },
   "Company": {
     "myAccount": "My account", "sellQuestion": "Do you own machines and want to sell with x2pay?", "become": "Become a merchant",
