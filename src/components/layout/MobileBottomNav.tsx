@@ -17,7 +17,7 @@ export function MobileBottomNav() {
 
   useEffect(() => {
     getSession().then((s) => setUser(s?.user ?? null));
-  }, [pathname]);
+  }, []);
 
   const item = (href: string) => {
     const full = `/${locale}${href}`;

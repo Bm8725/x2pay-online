@@ -52,8 +52,12 @@ export function Header() {
   useEffect(() => {
     setMobileOpen(false);
     setLangOpen(false);
-    getSession().then((s) => setUser(s?.user ?? null));
   }, [pathname]);
+
+  // sesiunea se cere o singura data
+  useEffect(() => {
+    getSession().then((s) => setUser(s?.user ?? null));
+  }, []);
 
   const logout = () => signOut({ callbackUrl: `/${locale}` });
 
