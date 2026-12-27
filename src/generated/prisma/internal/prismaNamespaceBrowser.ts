@@ -100,6 +100,7 @@ export type OrganizationScalarFieldEnum = (typeof OrganizationScalarFieldEnum)[k
 
 
 export const UserScalarFieldEnum = {
+  termsAcceptedAt: 'termsAcceptedAt',
   id: 'id',
   email: 'email',
   passwordHash: 'passwordHash',

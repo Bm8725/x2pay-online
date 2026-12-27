@@ -64,6 +64,7 @@ model Organization {
 }
 
 model User {
+    termsAcceptedAt DateTime?
   id             String    @id @default(cuid())
   email          String    @unique
   passwordHash   String?
