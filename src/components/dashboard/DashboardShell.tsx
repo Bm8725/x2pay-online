@@ -34,14 +34,23 @@ export function DashboardShell({ locale, role, name, children }: Props) {
     setDark(!dark);
   };
 
-  // Fix: funcționează pe toate limbile
-  const isActive = (href: string) => {
-    const pathWithoutLocale = pathname.replace(new RegExp(`^/${locale}`), "") || "/";
-    if (href === "/dashboard") {
-      return pathWithoutLocale === "/dashboard" || pathWithoutLocale === "/dashboard/";
+const isActive = (href: string) => {
+  // Normalizează pathname (scoate locale-ul)
+  let cleanPath = pathname;
+  const locales = ["ro", "en", "hu"];
+  for (const loc of locales) {
+    if (cleanPath.startsWith(`/${loc}/`) || cleanPath === `/${loc}`) {
+      cleanPath = cleanPath.replace(`/${loc}`, "") || "/";
+      break;
     }
-    return pathWithoutLocale === href || pathWithoutLocale.startsWith(href + "/");
-  };
+  }
+
+  if (href === "/dashboard") {
+    return cleanPath === "/dashboard" || cleanPath === "/dashboard/";
+  }
+
+  return cleanPath === href || cleanPath.startsWith(href + "/");
+};
 
   return (
     <div data-theme={dark ? "dark" : "light"} className="dash min-h-dvh bg-[var(--bg)] text-[var(--text)] md:flex">
