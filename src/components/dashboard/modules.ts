@@ -7,7 +7,7 @@ type Module = { href: string; key: string; icon: LucideIcon; roles: Role[] };
 
 const ALL: Role[] = ["SUPER_ADMIN", "ORG_ADMIN", "OPERATOR", "USER"];
 
-// Modul nou = o linie aici + un page.tsx in folderul lui
+// 
 export const MODULES: Module[] = [
   { href: "/dashboard", key: "overview", icon: Home, roles: ALL },
   { href: "/dashboard/devices", key: "devices", icon: Cpu, roles: ["SUPER_ADMIN", "ORG_ADMIN", "OPERATOR"] },

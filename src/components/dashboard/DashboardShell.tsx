@@ -34,10 +34,13 @@ export function DashboardShell({ locale, role, name, children }: Props) {
     setDark(!dark);
   };
 
+  // Fix: funcționează pe toate limbile
   const isActive = (href: string) => {
-    const full = `/${locale}${href}`;
-    if (href === "/dashboard") return pathname === full;
-    return pathname === full || pathname.startsWith(full + "/");
+    const pathWithoutLocale = pathname.replace(new RegExp(`^/${locale}`), "") || "/";
+    if (href === "/dashboard") {
+      return pathWithoutLocale === "/dashboard" || pathWithoutLocale === "/dashboard/";
+    }
+    return pathWithoutLocale === href || pathWithoutLocale.startsWith(href + "/");
   };
 
   return (
@@ -83,9 +86,8 @@ export function DashboardShell({ locale, role, name, children }: Props) {
           ))}
         </nav>
 
-        {/* Jos */}
         <div className="mt-4 border-t border-[var(--line)] pt-4 space-y-1">
-          {/* Language switcher */}
+          {/* Language */}
           <div className="flex items-center gap-1 px-3 py-2">
             <Globe className="h-4 w-4 text-[var(--muted)]" />
             {["ro", "en", "hu"].map((code) => (
@@ -93,9 +95,7 @@ export function DashboardShell({ locale, role, name, children }: Props) {
                 key={code}
                 href={pathname.replace(`/${locale}`, `/${code}`)}
                 className={`rounded px-2 py-1 text-xs font-medium ${
-                  code === locale
-                    ? "bg-orange-600 text-white"
-                    : "text-[var(--muted)] hover:bg-[var(--bg)]"
+                  code === locale ? "bg-orange-600 text-white" : "text-[var(--muted)] hover:bg-[var(--bg)]"
                 }`}
               >
                 {code.toUpperCase()}
@@ -103,7 +103,6 @@ export function DashboardShell({ locale, role, name, children }: Props) {
             ))}
           </div>
 
-          {/* Go to public site */}
           <Link
             href={`/${locale}`}
             className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--muted)] hover:bg-[var(--bg)] transition"
@@ -112,7 +111,6 @@ export function DashboardShell({ locale, role, name, children }: Props) {
             <span>Site public</span>
           </Link>
 
-          {/* Theme */}
           <button
             type="button"
             onClick={toggle}
@@ -122,7 +120,6 @@ export function DashboardShell({ locale, role, name, children }: Props) {
             <span>{dark ? t("light") : t("dark")}</span>
           </button>
 
-          {/* Logout */}
           <button
             type="button"
             onClick={() => signOut({ callbackUrl: `/${locale}` })}
