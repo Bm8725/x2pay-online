@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 import { useTranslations } from "next-intl";
-import { LogOut, Menu, Moon, Sun, X } from "lucide-react";
+import { LogOut, Menu, Moon, Sun, X, Globe, ExternalLink } from "lucide-react";
 import { MODULES, type Role } from "./modules";
 
 const THEME = `
@@ -83,26 +83,54 @@ export function DashboardShell({ locale, role, name, children }: Props) {
           ))}
         </nav>
 
-        {/* Jos - Theme + Logout (frumos) */}
-        <div className="mt-4 border-t border-[var(--line)] pt-4">
-          <div className="flex flex-col gap-1">
-            <button
-              type="button"
-              onClick={toggle}
-              className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--muted)] hover:bg-[var(--bg)] transition"
-            >
-              {dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-              <span>{dark ? t("light") : t("dark")}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => signOut({ callbackUrl: `/${locale}` })}
-              className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition"
-            >
-              <LogOut className="h-5 w-5" />
-              <span>{t("signOut")}</span>
-            </button>
+        {/* Jos */}
+        <div className="mt-4 border-t border-[var(--line)] pt-4 space-y-1">
+          {/* Language switcher */}
+          <div className="flex items-center gap-1 px-3 py-2">
+            <Globe className="h-4 w-4 text-[var(--muted)]" />
+            {["ro", "en", "hu"].map((code) => (
+              <Link
+                key={code}
+                href={pathname.replace(`/${locale}`, `/${code}`)}
+                className={`rounded px-2 py-1 text-xs font-medium ${
+                  code === locale
+                    ? "bg-orange-600 text-white"
+                    : "text-[var(--muted)] hover:bg-[var(--bg)]"
+                }`}
+              >
+                {code.toUpperCase()}
+              </Link>
+            ))}
           </div>
+
+          {/* Go to public site */}
+          <Link
+            href={`/${locale}`}
+            className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--muted)] hover:bg-[var(--bg)] transition"
+          >
+            <ExternalLink className="h-5 w-5" />
+            <span>Site public</span>
+          </Link>
+
+          {/* Theme */}
+          <button
+            type="button"
+            onClick={toggle}
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--muted)] hover:bg-[var(--bg)] transition"
+          >
+            {dark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            <span>{dark ? t("light") : t("dark")}</span>
+          </button>
+
+          {/* Logout */}
+          <button
+            type="button"
+            onClick={() => signOut({ callbackUrl: `/${locale}` })}
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40 transition"
+          >
+            <LogOut className="h-5 w-5" />
+            <span>{t("signOut")}</span>
+          </button>
         </div>
       </aside>
 
