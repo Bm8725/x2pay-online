@@ -12,6 +12,13 @@ const THEME = `
 .dash[data-theme="dark"]{--bg:#1e1e1e;--card:#252526;--text:#d4d4d4;--muted:#9d9d9d;--line:#3c3c3c;--accent:#fb923c;color-scheme:dark;font-family:Monaco,Menlo,Consolas,monospace}
 `;
 
+const ROLE_LABEL: Record<Role, string> = {
+  SUPER_ADMIN: "Super Admin",
+  ORG_ADMIN: "Admin",
+  OPERATOR: "Operator",
+  USER: "User",
+};
+
 type Props = { locale: string; role: Role; name: string; children: React.ReactNode };
 
 export function DashboardShell({ locale, role, name, children }: Props) {
@@ -33,13 +40,14 @@ export function DashboardShell({ locale, role, name, children }: Props) {
     setDark(!dark);
   };
 
-const isActive = (href: string) => {
-  const path = pathname as string;
-  if (href === "/dashboard") {
-    return path === "/dashboard" || path === "/dashboard/";
-  }
-  return path === href || path.startsWith(href + "/");
-};
+  const isActive = (href: string) => {
+    const path = String(pathname);
+    if (href === "/dashboard") {
+      return path === "/dashboard";
+    }
+    return path === href || path.startsWith(href + "/");
+  };
+
   return (
     <div data-theme={dark ? "dark" : "light"} className="dash min-h-dvh bg-[var(--bg)] text-[var(--text)] md:flex">
       <style>{THEME}</style>
@@ -84,7 +92,6 @@ const isActive = (href: string) => {
         </nav>
 
         <div className="mt-4 border-t border-[var(--line)] pt-4 space-y-1">
-          {/* Language switcher */}
           <div className="flex items-center gap-1 px-3 py-2">
             <Globe className="h-4 w-4 text-[var(--muted)]" />
             {["ro", "en", "hu"].map((code) => (
@@ -139,7 +146,10 @@ const isActive = (href: string) => {
           >
             <Menu className="h-5 w-5" />
           </button>
-          <p className="truncate font-semibold">{name}</p>
+          <div className="min-w-0">
+            <p className="truncate font-semibold">{name}</p>
+            <p className="text-xs text-[var(--muted)]">{ROLE_LABEL[role]}</p>
+          </div>
         </header>
         <main className="p-4 md:p-8">{children}</main>
       </div>
