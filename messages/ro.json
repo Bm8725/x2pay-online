@@ -94,7 +94,13 @@
     "ctaTitle": "Vrei să vezi cum funcționează pe aparatele tale?",
     "ctaSubtitle": "Discută cu echipa noastră sau testează fluxul de plată QR chiar acum.",
     "ctaPrimary": "Creează cont",
-    "ctaSecondary": "Contactează-ne"
+    "ctaSecondary": "Contactează-ne",
+    "whyEyebrow": "De ce x2pay",
+"whyTitle": "Construit pentru România",
+"why1": "Conformitate cu Legea 406/2023",
+"why2": "Integrare directă Viva Wallet",
+"why3": "Telemetrie în timp real",
+"why4": "Fără POS fizic costisitor"
   },
   "CookieConsent": {
     "title": "Preferințe privind modulele cookie",

@@ -93,7 +93,13 @@
     "ctaTitle": "Szeretnéd látni, hogyan működik a saját gépeiden?",
     "ctaSubtitle": "Lépj kapcsolatba csapatunkkal, vagy próbáld ki a QR-fizetést most.",
     "ctaPrimary": "Fiók létrehozása",
-    "ctaSecondary": "Kapcsolatfelvétel"
+    "ctaSecondary": "Kapcsolatfelvétel",
+    "whyEyebrow": "Miért x2pay",
+"whyTitle": "Romániának tervezve",
+"why1": "Megfelel a 406/2023 törvénynek",
+"why2": "Közvetlen Viva Wallet integráció",
+"why3": "Valós idejű telemetria",
+"why4": "Nincs drága fizikai POS"
   },
     "CookieConsent": {
     "title": "Cookie-beállítások",

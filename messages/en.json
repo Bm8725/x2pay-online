@@ -93,7 +93,13 @@
     "ctaTitle": "Want to see how it works on your machines?",
     "ctaSubtitle": "Talk to our team or test the live QR checkout experience right now.",
     "ctaPrimary": "Create account",
-    "ctaSecondary": "Contact us"
+    "ctaSecondary": "Contact us",
+    "whyEyebrow": "Why x2pay",
+"whyTitle": "Built for Europe",
+"why1": "Compliant with EU payment regulations",
+"why2": "Direct Viva Wallet integration",
+"why3": "Real-time telemetry",
+"why4": "No expensive physical POS"
   },
     "CookieConsent": {
     "title": "Cookie Preferences",
