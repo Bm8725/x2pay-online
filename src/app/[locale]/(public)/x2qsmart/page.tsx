@@ -1,65 +1,8 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { ArrowLeft, Cpu, Wifi, Shield, Zap, Check, Plus, Cloud } from "lucide-react";
 import { AddToCartButton } from "@/components/shop/AddToCartButton";
 import { ShareProductButton } from "@/components/shop/ShareProductButton";
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}): Promise<Metadata> {
-  const { locale } = await params;
-
-  const metaByLocale: Record<string, { title: string; description: string }> = {
-    ro: {
-      title: "x2qsmart — Terminal IoT & Plăți QR (250 – 450 EUR) | x2pay",
-      description:
-        "Modul hardware MDB / SSP / PULSE cu Dashboard Cloud inclus (0 EUR/lună). Variante: x2qsmart Payments (250 EUR) și x2qsmart Full cu telemetrie și senzori (450 EUR).",
-    },
-    hu: {
-      title: "x2qsmart — IoT Terminál & QR Fizetés (250 – 450 EUR) | x2pay",
-      description:
-        "MDB / SSP / PULSE hardver modul Cloud Dashboard-dal (0 EUR/hó). Verziók: x2qsmart Payments (250 EUR) és x2qsmart Full telemetriával (450 EUR).",
-    },
-    en: {
-      title: "x2qsmart — IoT Terminal & QR Payments (250 – 450 EUR) | x2pay",
-      description:
-        "MDB / SSP / PULSE hardware module with Cloud Dashboard included (0 EUR/mo). Models: x2qsmart Payments (250 EUR) & x2qsmart Full with telemetry (450 EUR).",
-    },
-  };
-
-  const current = metaByLocale[locale] || metaByLocale.en;
-  const pageUrl = `https://x2pay.online{locale}/x2qsmart`;
-  const imageUrl = "https://x2pay.online";
-
-  return {
-    title: current.title,
-    description: current.description,
-    openGraph: {
-      title: current.title,
-      description: current.description,
-      url: pageUrl,
-      siteName: "x2pay.online",
-      type: "website",
-      images: [
-        {
-          url: imageUrl,
-          width: 1200,
-          height: 630,
-          alt: "x2qsmart IoT Hardware (250 - 450 EUR)",
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: current.title,
-      description: current.description,
-      images: [imageUrl],
-    },
-  };
-}
 
 interface HardwarePackage {
   id: string;
@@ -180,6 +123,7 @@ function getHardwarePackages(locale: string): HardwarePackage[] {
     },
   ];
 }
+
 export default async function X2qsmartPage({
   params,
 }: {
@@ -280,7 +224,6 @@ export default async function X2qsmartPage({
           </div>
         </div>
       </section>
-
       {/* Variante Hardware: Payments (250 EUR) & Full (450 EUR) */}
       <section id="packages" className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="text-center">
