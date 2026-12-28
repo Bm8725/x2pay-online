@@ -409,7 +409,9 @@ export const ModelName = {
   Alert: 'Alert',
   ContactMessage: 'ContactMessage',
   LegalDocument: 'LegalDocument',
-  HardwareVersion: 'HardwareVersion'
+  HardwareVersion: 'HardwareVersion',
+  HardwareOrder: 'HardwareOrder',
+  HardwareOrderItem: 'HardwareOrderItem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -425,7 +427,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "organization" | "user" | "account" | "session" | "verificationToken" | "vivaAccount" | "device" | "telemetryLog" | "payment" | "alert" | "contactMessage" | "legalDocument" | "hardwareVersion"
+    modelProps: "organization" | "user" | "account" | "session" | "verificationToken" | "vivaAccount" | "device" | "telemetryLog" | "payment" | "alert" | "contactMessage" | "legalDocument" | "hardwareVersion" | "hardwareOrder" | "hardwareOrderItem"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1391,6 +1393,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    HardwareOrder: {
+      payload: Prisma.$HardwareOrderPayload<ExtArgs>
+      fields: Prisma.HardwareOrderFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.HardwareOrderFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareOrderPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.HardwareOrderFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareOrderPayload>
+        }
+        findFirst: {
+          args: Prisma.HardwareOrderFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareOrderPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.HardwareOrderFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareOrderPayload>
+        }
+        findMany: {
+          args: Prisma.HardwareOrderFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareOrderPayload>[]
+        }
+        create: {
+          args: Prisma.HardwareOrderCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareOrderPayload>
+        }
+        createMany: {
+          args: Prisma.HardwareOrderCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.HardwareOrderCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareOrderPayload>[]
+        }
+        delete: {
+          args: Prisma.HardwareOrderDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareOrderPayload>
+        }
+        update: {
+          args: Prisma.HardwareOrderUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareOrderPayload>
+        }
+        deleteMany: {
+          args: Prisma.HardwareOrderDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.HardwareOrderUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.HardwareOrderUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareOrderPayload>[]
+        }
+        upsert: {
+          args: Prisma.HardwareOrderUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareOrderPayload>
+        }
+        aggregate: {
+          args: Prisma.HardwareOrderAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHardwareOrder>
+        }
+        groupBy: {
+          args: Prisma.HardwareOrderGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HardwareOrderGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.HardwareOrderCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HardwareOrderCountAggregateOutputType> | number
+        }
+      }
+    }
+    HardwareOrderItem: {
+      payload: Prisma.$HardwareOrderItemPayload<ExtArgs>
+      fields: Prisma.HardwareOrderItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.HardwareOrderItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareOrderItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.HardwareOrderItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareOrderItemPayload>
+        }
+        findFirst: {
+          args: Prisma.HardwareOrderItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareOrderItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.HardwareOrderItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareOrderItemPayload>
+        }
+        findMany: {
+          args: Prisma.HardwareOrderItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareOrderItemPayload>[]
+        }
+        create: {
+          args: Prisma.HardwareOrderItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareOrderItemPayload>
+        }
+        createMany: {
+          args: Prisma.HardwareOrderItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.HardwareOrderItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareOrderItemPayload>[]
+        }
+        delete: {
+          args: Prisma.HardwareOrderItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareOrderItemPayload>
+        }
+        update: {
+          args: Prisma.HardwareOrderItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareOrderItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.HardwareOrderItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.HardwareOrderItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.HardwareOrderItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareOrderItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.HardwareOrderItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$HardwareOrderItemPayload>
+        }
+        aggregate: {
+          args: Prisma.HardwareOrderItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateHardwareOrderItem>
+        }
+        groupBy: {
+          args: Prisma.HardwareOrderItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HardwareOrderItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.HardwareOrderItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.HardwareOrderItemCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1639,6 +1789,49 @@ export const HardwareVersionScalarFieldEnum = {
 export type HardwareVersionScalarFieldEnum = (typeof HardwareVersionScalarFieldEnum)[keyof typeof HardwareVersionScalarFieldEnum]
 
 
+export const HardwareOrderScalarFieldEnum = {
+  id: 'id',
+  orderNumber: 'orderNumber',
+  status: 'status',
+  paymentMethod: 'paymentMethod',
+  customerName: 'customerName',
+  companyName: 'companyName',
+  vatNumber: 'vatNumber',
+  email: 'email',
+  phone: 'phone',
+  county: 'county',
+  city: 'city',
+  shippingAddress: 'shippingAddress',
+  notes: 'notes',
+  subtotal: 'subtotal',
+  vatAmount: 'vatAmount',
+  totalAmount: 'totalAmount',
+  currency: 'currency',
+  vivaOrderCode: 'vivaOrderCode',
+  userId: 'userId',
+  organizationId: 'organizationId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  confirmToken: 'confirmToken',
+  emailConfirmedAt: 'emailConfirmedAt'
+} as const
+
+export type HardwareOrderScalarFieldEnum = (typeof HardwareOrderScalarFieldEnum)[keyof typeof HardwareOrderScalarFieldEnum]
+
+
+export const HardwareOrderItemScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  productSlug: 'productSlug',
+  productName: 'productName',
+  unitPrice: 'unitPrice',
+  quantity: 'quantity',
+  totalPrice: 'totalPrice'
+} as const
+
+export type HardwareOrderItemScalarFieldEnum = (typeof HardwareOrderItemScalarFieldEnum)[keyof typeof HardwareOrderItemScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1820,6 +2013,20 @@ export type ListEnumAlertSeverityFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
+ * Reference to a field of type 'OrderStatus'
+ */
+export type EnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'OrderStatus[]'
+ */
+export type ListEnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -1996,6 +2203,8 @@ export type GlobalOmitConfig = {
   contactMessage?: Prisma.ContactMessageOmit
   legalDocument?: Prisma.LegalDocumentOmit
   hardwareVersion?: Prisma.HardwareVersionOmit
+  hardwareOrder?: Prisma.HardwareOrderOmit
+  hardwareOrderItem?: Prisma.HardwareOrderItemOmit
 }
 
 /* Types for Logging */

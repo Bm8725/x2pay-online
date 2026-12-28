@@ -1,4 +1,3 @@
-// MENIUL DE SUS -> inlocuieste fisierul care contine "export function Header"
 "use client";
 
 import { useState, useEffect } from "react";
@@ -7,8 +6,9 @@ import { usePathname } from "next/navigation";
 import { getSession, signOut } from "next-auth/react";
 import type { Session } from "next-auth";
 import { useLocale, useTranslations } from "next-intl";
-import { Menu, X, ChevronDown, Info, Mail, ArrowRight, LogOut } from "lucide-react";
+import { Menu, X, ChevronDown, Info, Mail, ArrowRight, LogOut, ShoppingBag } from "lucide-react";
 import { LocaleFlag } from "@/components/ui/LocaleFlag";
+import { getCart } from "@/lib/cart";
 
 const LOCALES = [
   { code: "ro", label: "Română" },
@@ -29,6 +29,7 @@ const MOBILE_DRAWER_LINKS = [
 ] as const;
 
 const LOGOUT: Record<string, string> = { ro: "Ieși din cont", en: "Sign out", hu: "Kijelentkezés" };
+const CART_LABEL: Record<string, string> = { ro: "Coș de cumpărături", en: "Shopping cart", hu: "Kosár" };
 
 function Avatar({ user }: { user: NonNullable<Session["user"]> }) {
   return user.image ? (
@@ -48,15 +49,30 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [user, setUser] = useState<Session["user"] | null>(null);
+  const [cartCount, setCartCount] = useState(0);
 
   useEffect(() => {
     setMobileOpen(false);
     setLangOpen(false);
   }, [pathname]);
 
-  // sesiunea se cere o singura data
   useEffect(() => {
     getSession().then((s) => setUser(s?.user ?? null));
+  }, []);
+
+  useEffect(() => {
+    const syncCart = () => {
+      const total = getCart().reduce((sum, item) => sum + item.quantity, 0);
+      setCartCount(total);
+    };
+
+    syncCart();
+    window.addEventListener("cart-updated", syncCart);
+    window.addEventListener("storage", syncCart);
+    return () => {
+      window.removeEventListener("cart-updated", syncCart);
+      window.removeEventListener("storage", syncCart);
+    };
   }, []);
 
   const logout = () => signOut({ callbackUrl: `/${locale}` });
@@ -100,7 +116,8 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="hidden items-center gap-2.5 md:flex">
+            {/* Selector limbă */}
             <div className="relative">
               <button
                 type="button"
@@ -133,6 +150,25 @@ export function Header() {
               </div>
             </div>
 
+            {/* Coș de cumpărături (Desktop) */}
+            <Link
+              href={`/${locale}/cart`}
+              aria-label={CART_LABEL[locale] || CART_LABEL.en}
+              title={CART_LABEL[locale] || CART_LABEL.en}
+              className={`relative flex h-9 w-9 items-center justify-center rounded-full border transition ${
+                isActive("/cart")
+                  ? "border-brand-500 bg-brand-50 text-brand-500"
+                  : "border-gray-200 bg-gray-50/70 text-gray-700 hover:bg-white hover:text-ink"
+              }`}
+            >
+              <ShoppingBag className="h-4 w-4" />
+              {cartCount > 0 && (
+                <span className="bg-brand-500 absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold text-white ring-2 ring-white">
+                  {cartCount > 99 ? "99+" : cartCount}
+                </span>
+              )}
+            </Link>
+
             {user ? (
               <>
                 <Link
@@ -158,7 +194,6 @@ export function Header() {
               </>
             )}
           </div>
-
           <div className="flex items-center gap-2 md:hidden">
             {user && <Avatar user={user} />}
             <button

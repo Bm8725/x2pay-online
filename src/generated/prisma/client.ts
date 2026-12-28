@@ -106,3 +106,13 @@ export type LegalDocument = Prisma.LegalDocumentModel
  * 
  */
 export type HardwareVersion = Prisma.HardwareVersionModel
+/**
+ * Model HardwareOrder
+ * 
+ */
+export type HardwareOrder = Prisma.HardwareOrderModel
+/**
+ * Model HardwareOrderItem
+ * 
+ */
+export type HardwareOrderItem = Prisma.HardwareOrderItemModel

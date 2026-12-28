@@ -225,6 +225,42 @@
   "ctaButton": "Get a quote",
   "perModule": "per module", "forTwoModules": "for 2 modules", "modules": "Modules", "bestValue": "Best value", "offerBadge": "Get 2 modules",
   "Conectivity":"Link 4G GSM, cover Ro, EU, Hu"
-}
+},
+  "Checkout": {
+    "back": "Back to cart",
+    "title": "Checkout",
+    "subtitle": "Enter your billing and shipping details for your x2qsmart hardware.",
+    "billingTitle": "1. Billing & Shipping Details",
+    "fullName": "Full name *",
+    "company": "Company name (optional)",
+    "vatNumber": "VAT / Tax ID (optional)",
+    "email": "Email address *",
+    "phone": "Phone number *",
+    "county": "County / State *",
+    "city": "City *",
+    "address": "Full shipping address *",
+    "notes": "Order notes (optional)",
+    "notesPlaceholder": "E.g., Required MDB cables, courier instructions...",
+    "paymentTitle": "2. Payment Method",
+    "cardTitle": "Online Card (Viva.com)",
+    "cardDesc": "3D-Secure encrypted payment, instant processing",
+    "bankTitle": "Bank Transfer (B2B Wire)",
+    "bankDesc": "Receive proforma invoice via email",
+    "summaryTitle": "Order Summary",
+    "subtotal": "Products subtotal",
+    "shipping": "Express courier shipping",
+    "shippingFree": "Free",
+    "totalDue": "Total due",
+    "vatNote": "VAT included",
+    "submit": "Confirm & Place Order",
+    "processing": "Processing order...",
+    "secureNote": "Encrypted checkout • PCI-DSS & PSD2 Compliant",
+    "successTitle": "Order successfully placed!",
+    "successOrder": "Reference number:",
+    "successDesc": "We have sent the order confirmation and invoice details to your email.",
+    "backHome": "Back to homepage",
+    "emptyCart": "Your cart is empty."
+  }
+
 
 }

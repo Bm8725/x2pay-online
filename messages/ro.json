@@ -247,6 +247,42 @@
 "bestValue": "Cea mai bună ofertă",
 "offerBadge": "Primești 2 module",
 "Conectivity":"Link 4G GSM, acoperire nationala"
-}
+},
+  "Checkout": {
+    "back": "Înapoi la coș",
+    "title": "Finalizare comandă",
+    "subtitle": "Completează datele de facturare și livrare pentru echipamentele x2qsmart.",
+    "billingTitle": "1. Date facturare & livrare",
+    "fullName": "Nume complet *",
+    "company": "Denumire firmă (opțional)",
+    "vatNumber": "CUI / CIF (opțional)",
+    "email": "Adresă email *",
+    "phone": "Telefon contact *",
+    "county": "Județ / Regiune *",
+    "city": "Localitate *",
+    "address": "Adresă completă livrare *",
+    "notes": "Mențiuni comandă (opțional)",
+    "notesPlaceholder": "Ex: Coduri MDB dorite, detalii curier, interval orar...",
+    "paymentTitle": "2. Metodă de plată",
+    "cardTitle": "Card online (Viva.com)",
+    "cardDesc": "Plată securizată 3D-Secure, procesare imediată",
+    "bankTitle": "Ordin de plată (Transfer B2B)",
+    "bankDesc": "Primești factura proformă pe email",
+    "summaryTitle": "Sumar comandă",
+    "subtotal": "Subtotal produse",
+    "shipping": "Livrare curier rapid",
+    "shippingFree": "Gratuită",
+    "totalDue": "Total de plată",
+    "vatNote": "Prețurile includ TVA",
+    "submit": "Confirmă și plasează comanda",
+    "processing": "Se procesează comanda...",
+    "secureNote": "Tranzacție protejată • Standard PCI-DSS & PSD2",
+    "successTitle": "Comandă înregistrată cu succes!",
+    "successOrder": "Număr referință:",
+    "successDesc": "Am trimis confirmarea și detaliile de facturare pe adresa ta de email.",
+    "backHome": "Înapoi la pagina principală",
+    "emptyCart": "Coșul tău este gol."
+  }
+
 }
 

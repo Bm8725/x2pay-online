@@ -292,3 +292,67 @@ model HardwareVersion {
 
   @@unique([version, locale])
 }
+
+// ==================== 8. COMENZI HARDWARE (MAGAZIN / COȘ) ====================
+
+enum OrderStatus {
+  PENDING_PAYMENT // Așteaptă plata (card Viva sau transfer OP)
+  PAID            // Plătită
+  PROCESSING      // În pregătire / configurare MQTT
+  SHIPPED         // Predată la curier
+  DELIVERED       // Livrată
+  CANCELLED       // Anulată
+}
+
+model HardwareOrder {
+  id              String      @id @default(cuid())
+  orderNumber     String      @unique // Ex: "ORD-2026-0001"
+  status          OrderStatus @default(PENDING_PAYMENT)
+  paymentMethod   String      @default("CARD") // "CARD" (Viva) sau "BANK_TRANSFER" (OP / Factură)
+
+  // Date facturare & livrare
+  customerName    String
+  companyName     String?
+  vatNumber       String?     // CUI / CIF
+  email           String
+  phone           String
+  county          String
+  city            String
+  shippingAddress String
+  notes           String?     @db.Text
+
+  // Sume
+  subtotal        Decimal     @db.Decimal(10, 2)
+  vatAmount       Decimal     @default(0.00) @db.Decimal(10, 2)
+  totalAmount     Decimal     @db.Decimal(10, 2)
+  currency        String      @default("RON")
+
+  // Integrare Viva.com (dacă plătește cu cardul)
+  vivaOrderCode   String?     @unique
+
+  // Legătură opțională cu contul existent
+  userId          String?
+  organizationId  String?
+
+  items           HardwareOrderItem[]
+
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@index([email])
+  @@index([status])
+    confirmToken     String?     @unique @default(cuid())
+  emailConfirmedAt DateTime?
+}
+
+model HardwareOrderItem {
+  id          String        @id @default(cuid())
+  orderId     String
+  order       HardwareOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  productSlug String        // Ex: "x2qsmart-terminal", "cable-mdb", etc.
+  productName String
+  unitPrice   Decimal       @db.Decimal(10, 2)
+  quantity    Int
+  totalPrice  Decimal       @db.Decimal(10, 2)
+}

@@ -229,5 +229,41 @@
 "bestValue": "Cea mai bună ofertă",
 "offerBadge": "Primești 2 module",
 "Conectivity":"Link 4G GSM, cover Ro, EU, Hu"
-}
+},
+  "Checkout": {
+    "back": "Vissza a kosárhoz",
+    "title": "Pénztár",
+    "subtitle": "Adja meg a számlázási és szállítási adatokat az x2qsmart eszközökhöz.",
+    "billingTitle": "1. Számlázási és szállítási adatok",
+    "fullName": "Teljes név *",
+    "company": "Cégnév (opcionális)",
+    "vatNumber": "Adószám / Közösségi adószám (opcionális)",
+    "email": "E-mail cím *",
+    "phone": "Telefonszám *",
+    "county": "Megye / Régió *",
+    "city": "Város *",
+    "address": "Teljes szállítási cím *",
+    "notes": "Megjegyzés a rendeléshez (opcionális)",
+    "notesPlaceholder": "Pl. kért MDB kábelek, futár megjegyzés...",
+    "paymentTitle": "2. Fizetési mód",
+    "cardTitle": "Online bankkártya (Viva.com)",
+    "cardDesc": "3D-Secure titkosított fizetés, azonnali feldolgozás",
+    "bankTitle": "Banki átutalás (B2B)",
+    "bankDesc": "Díjbekérő küldése e-mailben",
+    "summaryTitle": "Rendelés összesítése",
+    "subtotal": "Termékek részösszege",
+    "shipping": "Gyorsfutár szállítás",
+    "shippingFree": "Ingyenes",
+    "totalDue": "Fizetendő végösszeg",
+    "vatNote": "Az árak az ÁFÁ-t tartalmazzák",
+    "submit": "Rendelés megerősítése és leadása",
+    "processing": "Rendelés feldolgozása...",
+    "secureNote": "Titkosított fizetés • PCI-DSS & PSD2 szabvány",
+    "successTitle": "Rendelés sikeresen rögzítve!",
+    "successOrder": "Hivatkozási szám:",
+    "successDesc": "A visszaigazolást és a számlázási adatokat elküldtük az e-mail címére.",
+    "backHome": "Vissza a főoldalra",
+    "emptyCart": "A kosara üres."
+  }
+
 }

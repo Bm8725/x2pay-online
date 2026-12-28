@@ -63,7 +63,9 @@ export const ModelName = {
   Alert: 'Alert',
   ContactMessage: 'ContactMessage',
   LegalDocument: 'LegalDocument',
-  HardwareVersion: 'HardwareVersion'
+  HardwareVersion: 'HardwareVersion',
+  HardwareOrder: 'HardwareOrder',
+  HardwareOrderItem: 'HardwareOrderItem'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -289,6 +291,49 @@ export const HardwareVersionScalarFieldEnum = {
 } as const
 
 export type HardwareVersionScalarFieldEnum = (typeof HardwareVersionScalarFieldEnum)[keyof typeof HardwareVersionScalarFieldEnum]
+
+
+export const HardwareOrderScalarFieldEnum = {
+  id: 'id',
+  orderNumber: 'orderNumber',
+  status: 'status',
+  paymentMethod: 'paymentMethod',
+  customerName: 'customerName',
+  companyName: 'companyName',
+  vatNumber: 'vatNumber',
+  email: 'email',
+  phone: 'phone',
+  county: 'county',
+  city: 'city',
+  shippingAddress: 'shippingAddress',
+  notes: 'notes',
+  subtotal: 'subtotal',
+  vatAmount: 'vatAmount',
+  totalAmount: 'totalAmount',
+  currency: 'currency',
+  vivaOrderCode: 'vivaOrderCode',
+  userId: 'userId',
+  organizationId: 'organizationId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  confirmToken: 'confirmToken',
+  emailConfirmedAt: 'emailConfirmedAt'
+} as const
+
+export type HardwareOrderScalarFieldEnum = (typeof HardwareOrderScalarFieldEnum)[keyof typeof HardwareOrderScalarFieldEnum]
+
+
+export const HardwareOrderItemScalarFieldEnum = {
+  id: 'id',
+  orderId: 'orderId',
+  productSlug: 'productSlug',
+  productName: 'productName',
+  unitPrice: 'unitPrice',
+  quantity: 'quantity',
+  totalPrice: 'totalPrice'
+} as const
+
+export type HardwareOrderItemScalarFieldEnum = (typeof HardwareOrderItemScalarFieldEnum)[keyof typeof HardwareOrderItemScalarFieldEnum]
 
 
 export const SortOrder = {
