@@ -7,12 +7,12 @@ import { useLocale, useTranslations } from "next-intl";
 import { getSession } from "next-auth/react";
 import {
   ShieldCheck,
-  CreditCard,
   Building2,
   Banknote,
   ArrowLeft,
   Lock,
   Truck,
+  Check,
 } from "lucide-react";
 import { getCart, clearCart, type CartItem } from "@/lib/cart";
 
@@ -25,6 +25,7 @@ export default function CheckoutPage() {
   const [mounted, setMounted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [consent, setConsent] = useState(false);
 
   const [form, setForm] = useState({
     customerName: "",
@@ -36,7 +37,7 @@ export default function CheckoutPage() {
     city: "",
     shippingAddress: "",
     notes: "",
-    paymentMethod: "CARD",
+    paymentMethod: "BANK_TRANSFER",
   });
 
   useEffect(() => {
@@ -63,7 +64,7 @@ export default function CheckoutPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (items.length === 0) return;
+    if (items.length === 0 || !consent) return;
 
     setLoading(true);
     setError(null);
@@ -215,82 +216,84 @@ export default function CheckoutPage() {
                 </div>
               </div>
             </div>
-            {/* Metodă de plată */}
+            {/* Metodă de plată (2 opțiuni rafinate) */}
             <div className="rounded-2xl border border-gray-200/90 bg-white p-6 shadow-xs sm:p-7">
               <h2 className="text-base font-extrabold text-gray-900">{t("paymentTitle")}</h2>
-              <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
-                {/* 1. Card online */}
-                <button
-                  type="button"
-                  onClick={() => setForm({ ...form, paymentMethod: "CARD" })}
-                  className={`flex items-start gap-3 rounded-2xl border p-4 text-left transition ${
-                    form.paymentMethod === "CARD"
-                      ? "border-orange-500 bg-orange-50/40 ring-2 ring-orange-500/20"
-                      : "border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50/50"
-                  }`}
-                >
-                  <div
-                    className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
-                      form.paymentMethod === "CARD"
-                        ? "bg-orange-600 text-white"
-                        : "bg-gray-100 text-gray-600"
-                    }`}
-                  >
-                    <CreditCard className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-gray-900">{t("cardTitle")}</p>
-                    <p className="mt-0.5 text-[11px] leading-snug text-gray-500">{t("cardDesc")}</p>
-                  </div>
-                </button>
 
-                {/* 2. Ordin de plată (B2B) */}
+              <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {/* 1. Ordin de plată (B2B) */}
                 <button
                   type="button"
                   onClick={() => setForm({ ...form, paymentMethod: "BANK_TRANSFER" })}
-                  className={`flex items-start gap-3 rounded-2xl border p-4 text-left transition ${
+                  className={`group relative flex flex-col justify-between rounded-2xl border p-5 text-left transition-all duration-200 ${
                     form.paymentMethod === "BANK_TRANSFER"
-                      ? "border-orange-500 bg-orange-50/40 ring-2 ring-orange-500/20"
-                      : "border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50/50"
+                      ? "border-orange-500 bg-gradient-to-br from-orange-50/70 via-white to-orange-50/30 shadow-md shadow-orange-500/10 ring-2 ring-orange-500/20"
+                      : "border-gray-200 bg-white hover:border-orange-200 hover:bg-gray-50/60"
                   }`}
                 >
-                  <div
-                    className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
-                      form.paymentMethod === "BANK_TRANSFER"
-                        ? "bg-orange-600 text-white"
-                        : "bg-gray-100 text-gray-600"
-                    }`}
-                  >
-                    <Building2 className="h-4 w-4" />
+                  <div className="flex w-full items-center justify-between">
+                    <div
+                      className={`flex h-11 w-11 items-center justify-center rounded-xl transition-colors ${
+                        form.paymentMethod === "BANK_TRANSFER"
+                          ? "bg-orange-600 text-white shadow-sm"
+                          : "bg-gray-100 text-gray-600 group-hover:bg-orange-100 group-hover:text-orange-600"
+                      }`}
+                    >
+                      <Building2 className="h-5 w-5" />
+                    </div>
+
+                    <span
+                      className={`flex h-5 w-5 items-center justify-center rounded-full border transition-all ${
+                        form.paymentMethod === "BANK_TRANSFER"
+                          ? "border-orange-600 bg-orange-600 text-white"
+                          : "border-gray-300 bg-white"
+                      }`}
+                    >
+                      {form.paymentMethod === "BANK_TRANSFER" && <Check className="h-3 w-3 stroke-[3]" />}
+                    </span>
                   </div>
-                  <div>
-                    <p className="text-xs font-bold text-gray-900">{t("bankTitle")}</p>
-                    <p className="mt-0.5 text-[11px] leading-snug text-gray-500">{t("bankDesc")}</p>
+
+                  <div className="mt-4">
+                    <p className="text-sm font-bold text-gray-900">{t("bankTitle")}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-gray-500">{t("bankDesc")}</p>
                   </div>
                 </button>
 
-                {/* 3. Plată la livrare (Ramburs) */}
+                {/* 2. Plată la livrare (Ramburs) */}
                 <button
                   type="button"
                   onClick={() => setForm({ ...form, paymentMethod: "CASH_ON_DELIVERY" })}
-                  className={`flex items-start gap-3 rounded-2xl border p-4 text-left transition ${
+                  className={`group relative flex flex-col justify-between rounded-2xl border p-5 text-left transition-all duration-200 ${
                     form.paymentMethod === "CASH_ON_DELIVERY"
-                      ? "border-orange-500 bg-orange-50/40 ring-2 ring-orange-500/20"
-                      : "border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50/50"
+                      ? "border-orange-500 bg-gradient-to-br from-orange-50/70 via-white to-orange-50/30 shadow-md shadow-orange-500/10 ring-2 ring-orange-500/20"
+                      : "border-gray-200 bg-white hover:border-orange-200 hover:bg-gray-50/60"
                   }`}
                 >
-                  <div
-                    className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
-                      form.paymentMethod === "CASH_ON_DELIVERY"
-                        ? "bg-orange-600 text-white"
-                        : "bg-gray-100 text-gray-600"
-                    }`}
-                  >
-                    <Banknote className="h-4 w-4" />
+                  <div className="flex w-full items-center justify-between">
+                    <div
+                      className={`flex h-11 w-11 items-center justify-center rounded-xl transition-colors ${
+                        form.paymentMethod === "CASH_ON_DELIVERY"
+                          ? "bg-orange-600 text-white shadow-sm"
+                          : "bg-gray-100 text-gray-600 group-hover:bg-orange-100 group-hover:text-orange-600"
+                      }`}
+                    >
+                      <Banknote className="h-5 w-5" />
+                    </div>
+
+                    <span
+                      className={`flex h-5 w-5 items-center justify-center rounded-full border transition-all ${
+                        form.paymentMethod === "CASH_ON_DELIVERY"
+                          ? "border-orange-600 bg-orange-600 text-white"
+                          : "border-gray-300 bg-white"
+                      }`}
+                    >
+                      {form.paymentMethod === "CASH_ON_DELIVERY" && <Check className="h-3 w-3 stroke-[3]" />}
+                    </span>
                   </div>
-                  <div>
-                    <p className="text-xs font-bold text-gray-900">{t("codTitle")}</p>
-                    <p className="mt-0.5 text-[11px] leading-snug text-gray-500">{t("codDesc")}</p>
+
+                  <div className="mt-4">
+                    <p className="text-sm font-bold text-gray-900">{t("codTitle")}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-gray-500">{t("codDesc")}</p>
                   </div>
                 </button>
               </div>
@@ -367,10 +370,40 @@ export default function CheckoutPage() {
                 </div>
               )}
 
+              {/* Consimțământ GDPR & Termeni */}
+              <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-xl border border-gray-200/80 bg-gray-50/70 p-3.5 transition hover:border-orange-200">
+                <input
+                  type="checkbox"
+                  required
+                  checked={consent}
+                  onChange={(e) => setConsent(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-300 text-orange-600 focus:ring-orange-500"
+                />
+                <span className="text-xs leading-relaxed text-gray-600">
+                  {t("consentPrefix")}{" "}
+                  <Link
+                    href={`/${locale}/terms`}
+                    target="_blank"
+                    className="font-semibold text-orange-600 underline hover:text-orange-700"
+                  >
+                    {t("termsLink")}
+                  </Link>{" "}
+                  {t("and")}{" "}
+                  <Link
+                    href={`/${locale}/privacy`}
+                    target="_blank"
+                    className="font-semibold text-orange-600 underline hover:text-orange-700"
+                  >
+                    {t("privacyLink")}
+                  </Link>{" "}
+                  {t("consentSuffix")}
+                </span>
+              </label>
+
               <button
                 type="submit"
-                disabled={loading || items.length === 0}
-                className="bg-brand-gradient mt-6 flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:opacity-95 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+                disabled={loading || items.length === 0 || !consent}
+                className="bg-brand-gradient mt-5 flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:opacity-95 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <ShieldCheck className="h-4 w-4" />
                 <span>{loading ? t("processing") : t("submit")}</span>

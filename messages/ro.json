@@ -220,6 +220,7 @@
   "p2f4": "Până la 30 produse",
   "p2f5": "Dashboard avansat",
   "cta": "Contactează-ne",
+  "buy": "cumpara ",
   "note": "Comisionul de 8% se aplică per tranzacție procesată. Fără costuri ascunse.",
   "ctaTitle": "Gata să începi?",
   "ctaText": "Contactează-ne pentru ofertă personalizată.",
@@ -266,7 +267,13 @@
     "backHome": "Înapoi la pagina principală",
     "emptyCart": "Coșul tău este gol.",
         "codTitle": "Plată la livrare (Ramburs)",
-    "codDesc": "Plătești cash sau cu cardul la curier la primirea coletului"
+    "codDesc": "Plătești cash sau cu cardul la curier la primirea coletului",
+        "consentPrefix": "Am citit și sunt de acord cu",
+    "termsLink": "Termenii și Condițiile",
+    "and": "și",
+    "privacyLink": "Politica de Confidențialitate (GDPR)",
+    "consentSuffix": "pentru procesarea comenzii."
+
   }
 
 }

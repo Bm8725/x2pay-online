@@ -219,6 +219,7 @@
   "p2f4": "Akár 30 termék",
   "p2f5": "Haladó dashboard",
   "cta": "Kapcsolat",
+  "buy": "buy",
   "note": "A 8% jutalék feldolgozott tranzakciónként érvényes. Nincsenek rejtett költségek.",
   "ctaTitle": "Készen állsz?",
   "ctaText": "Lépj kapcsolatba velünk személyre szabott ajánlatért.",
@@ -265,7 +266,13 @@
     "backHome": "Vissza a főoldalra",
     "emptyCart": "A kosara üres.",
         "codTitle": "Utánvétes fizetés",
-    "codDesc": "Fizetés készpénzzel vagy kártyával a futárnál átvételkor"
+    "codDesc": "Fizetés készpénzzel vagy kártyával a futárnál átvételkor",
+         "consentPrefix": "Elolvastam és elfogadom az",
+    "termsLink": "Általános Szerződési Feltételeket",
+    "and": "és az",
+    "privacyLink": "Adatvédelmi tájékoztatót (GDPR)",
+    "consentSuffix": "a rendelés feldolgozásához."
+
   }
 
 }

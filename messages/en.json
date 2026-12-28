@@ -219,6 +219,7 @@
   "p2f4": "Up to 30 products",
   "p2f5": "Advanced dashboard",
   "cta": "Contact us",
+  "buy": "buy",
   "note": "The 8% commission applies per processed transaction. No hidden costs.",
   "ctaTitle": "Ready to start?",
   "ctaText": "Contact us for a personalized offer.",
@@ -261,7 +262,13 @@
     "backHome": "Back to homepage",
     "emptyCart": "Your cart is empty.",
         "codTitle": "Cash on Delivery (COD)",
-    "codDesc": "Pay cash or by card to the courier upon delivery"
+    "codDesc": "Pay cash or by card to the courier upon delivery",
+         "consentPrefix": "I have read and agree to the",
+    "termsLink": "Terms & Conditions",
+    "and": "and",
+    "privacyLink": "Privacy Policy (GDPR)",
+    "consentSuffix": "for processing my order."
+
 
   }
 

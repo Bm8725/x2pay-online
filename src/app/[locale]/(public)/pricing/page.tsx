@@ -80,10 +80,10 @@ export default async function PricingPage({
             </ul>
 
             <Link
-              href={`/${locale}/contact`}
+              href={`/${locale}/x2qsmart`}
               className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full border border-orange-200 px-6 py-3.5 text-sm font-semibold text-orange-600 transition hover:bg-orange-50"
             >
-              {t("cta")}
+              {t("buy")}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -142,10 +142,10 @@ export default async function PricingPage({
             </ul>
 
             <Link
-              href={`/${locale}/contact`}
+              href={`/${locale}/x2qsmart`}
               className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-orange-600 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-orange-700"
             >
-              {t("cta")}
+              {t("buy")}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

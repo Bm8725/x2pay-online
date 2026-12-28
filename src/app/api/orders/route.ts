@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { Resend } from "resend";
+import { generateProformaPdf } from "@/lib/proforma-pdf";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 const PAYMENT_LABELS: Record<string, Record<string, string>> = {
-  CARD: { ro: "Card online (Viva.com)", en: "Online Card (Viva.com)", hu: "Online bankkártya (Viva.com)" },
   BANK_TRANSFER: { ro: "Ordin de plată (Transfer B2B)", en: "Bank Transfer (B2B)", hu: "Banki átutalás (B2B)" },
   CASH_ON_DELIVERY: { ro: "Plată la livrare (Ramburs)", en: "Cash on Delivery", hu: "Utánvétes fizetés" },
 };
@@ -32,8 +32,8 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Date incomplete." }, { status: 400 });
     }
 
-    const allowedMethods = ["CARD", "BANK_TRANSFER", "CASH_ON_DELIVERY"];
-    const safeMethod = allowedMethods.includes(paymentMethod) ? paymentMethod : "CARD";
+    const allowedMethods = ["BANK_TRANSFER", "CASH_ON_DELIVERY"];
+    const safeMethod = allowedMethods.includes(paymentMethod) ? paymentMethod : "BANK_TRANSFER";
 
     const subtotal = items.reduce(
       (sum: number, item: { price: number; quantity: number }) =>
@@ -73,6 +73,15 @@ export async function POST(req: Request) {
       include: { items: true },
     });
 
+    // Generează factura proformă PDF atașată la email
+    const pdfBuffer = await generateProformaPdf(order);
+    const attachments = [
+      {
+        filename: `Proforma-${order.orderNumber}.pdf`,
+        content: pdfBuffer,
+      },
+    ];
+
     const paymentLabel = PAYMENT_LABELS[safeMethod]?.[locale] || PAYMENT_LABELS[safeMethod]?.en || safeMethod;
 
     const itemsRowsHtml = order.items
@@ -91,10 +100,10 @@ export async function POST(req: Request) {
 
     const subjectClient =
       locale === "ro"
-        ? `Confirmare comandă ${orderNumber} - x2pay`
+        ? `Confirmare comandă & Proformă ${orderNumber} - x2pay`
         : locale === "hu"
-          ? `Rendelés visszaigazolás ${orderNumber} - x2pay`
-          : `Order confirmation ${orderNumber} - x2pay`;
+          ? `Rendelés visszaigazolás & Díjbekérő ${orderNumber} - x2pay`
+          : `Order confirmation & Proforma ${orderNumber} - x2pay`;
 
     const greeting =
       locale === "ro"
@@ -105,16 +114,17 @@ export async function POST(req: Request) {
 
     const introText =
       locale === "ro"
-        ? "Am primit comanda ta și echipa x2pay o va procesa în cel mai scurt timp. Mai jos găsești sumarul comenzii:"
+        ? "Am primit comanda ta. Găsești atașată factura proformă în format PDF, iar mai jos ai sumarul comenzii:"
         : locale === "hu"
-          ? "Megkaptuk rendelését, az x2pay csapata hamarosan feldolgozza. Az alábbiakban találja a rendelés részleteit:"
-          : "We've received your order and the x2pay team will process it shortly. Here is your order summary:";
+          ? "Megkaptuk rendelését. A díjbekérőt PDF formátumban csatolva találja, alább pedig a rendelés részleteit:"
+          : "We've received your order. Please find the proforma invoice attached as a PDF, and your order summary below:";
 
-    // 1. Email către CLIENT
+    // 1. Email către CLIENT (cu PDF atașat)
     await resend.emails.send({
       from: "x2pay <noreply@x2pay.online>",
       to: email,
       subject: subjectClient,
+      attachments,
       html: `
         <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 540px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #fed7aa;">
           <div style="background: linear-gradient(135deg, #ea580c, #f97316); padding: 32px 24px; text-align: center;">
@@ -149,12 +159,13 @@ export async function POST(req: Request) {
       `,
     });
 
-    // 2. Email către ADMIN
+    // 2. Email către ADMIN (cu PDF atașat)
     if (process.env.CONTACT_EMAIL) {
       await resend.emails.send({
         from: "x2pay <noreply@x2pay.online>",
         to: process.env.CONTACT_EMAIL,
         subject: `🛒 Comandă nouă ${orderNumber}: ${subtotal} ${currency} — ${customerName}`,
+        attachments,
         html: `
           <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 560px; margin: 0 auto; background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #e5e7eb;">
             <div style="background: #1f2937; padding: 24px; text-align: center;">
