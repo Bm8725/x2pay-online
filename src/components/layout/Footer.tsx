@@ -151,7 +151,7 @@ export function Footer() {
             <ul className="flex flex-wrap items-center gap-y-1.5 text-xs font-medium text-white/85">
               <li>
                 <Link
-                  href={`/${locale}/https://europa.eu/youreurope/business/selling-in-eu/solving-disputes-with-customers/alternative-dispute-resolution/`}
+                  href="https://europa.eu/youreurope/business/selling-in-eu/solving-disputes-with-customers/alternative-dispute-resolution/"
                   className="transition hover:text-white hover:underline"
                 >
                   {t("disputes")}

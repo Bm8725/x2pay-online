@@ -1,10 +1,8 @@
 import Link from "next/link";
 import { setRequestLocale, getTranslations } from "next-intl/server";
-import { prisma } from "@/lib/prisma";
-import { ArrowLeft, Cpu, Wifi, Shield, Zap, Check } from "lucide-react";
+import { ArrowLeft, Cpu, Wifi, Shield, Zap, Check, Plus, Cloud } from "lucide-react";
 import { AddToCartButton } from "@/components/shop/AddToCartButton";
-
-export const dynamic = "force-dynamic";
+import { ShareProductButton } from "@/components/shop/ShareProductButton";
 
 interface HardwarePackage {
   id: string;
@@ -13,6 +11,7 @@ interface HardwarePackage {
   currency: "EUR";
   badge?: string;
   description: string;
+  plusFeatures?: string[];
   features: string[];
   featured?: boolean;
 }
@@ -26,7 +25,12 @@ function getHardwarePackages(locale: string): HardwarePackage[] {
         price: 250,
         currency: "EUR",
         description: "Hardver modul kizárólag fizetésekhez. MDB / SSP / PULSE támogatás.",
-        features: ["Azonnali QR fizetések", "MDB / SSP / PULSE", "Viva integráció"],
+        features: [
+          "Cloud Dashboard mellékelve (0 EUR havidíj)",
+          "Azonnali QR fizetések",
+          "MDB / SSP / PULSE",
+          "Viva integráció",
+        ],
       },
       {
         id: "x2qsmart-full",
@@ -36,10 +40,14 @@ function getHardwarePackages(locale: string): HardwarePackage[] {
         badge: "Ajánlott",
         featured: true,
         description: "Teljes modul: fizetések + telemetria + valós idejű riasztások.",
+        plusFeatures: [
+          "Hőmérséklet-figyelés és nyitott ajtó érzékelő",
+          "Valós idejű riasztások és értesítések",
+          "3 digitális bemenet + 1 hőmérséklet-érzékelő tartozék",
+        ],
         features: [
-          "Minden, ami a Payments verzióban van",
-          "Hőmérséklet, készlet, ajtófigyelés",
-          "Valós idejű riasztások",
+          "Haladó Cloud Dashboard mellékelve (0 EUR havidíj)",
+          "Minden, ami a Payments verzióban van (akár 30 termék)",
         ],
       },
     ];
@@ -53,7 +61,12 @@ function getHardwarePackages(locale: string): HardwarePackage[] {
         price: 250,
         currency: "EUR",
         description: "Hardware module for payments only. MDB / SSP / PULSE support.",
-        features: ["Instant QR payments", "MDB / SSP / PULSE", "Viva integration"],
+        features: [
+          "Cloud Dashboard included (0 EUR monthly fee)",
+          "Instant QR payments",
+          "MDB / SSP / PULSE",
+          "Viva integration",
+        ],
       },
       {
         id: "x2qsmart-full",
@@ -63,10 +76,14 @@ function getHardwarePackages(locale: string): HardwarePackage[] {
         badge: "Most popular",
         featured: true,
         description: "Complete module: payments + telemetry + live field alerts.",
+        plusFeatures: [
+          "Temperature monitoring & open door sensor",
+          "Real-time alarms & notifications",
+          "3 digital inputs + 1 temperature sensor included",
+        ],
         features: [
-          "Everything in Payments",
-          "Temperature, stock & door sensors",
-          "Real-time alerts",
+          "Advanced Cloud Dashboard included (0 EUR monthly fee)",
+          "Everything included in Payments (up to 30 products)",
         ],
       },
     ];
@@ -79,7 +96,12 @@ function getHardwarePackages(locale: string): HardwarePackage[] {
       price: 250,
       currency: "EUR",
       description: "Modul hardware doar pentru plăți. Suport MDB / SSP / PULSE.",
-      features: ["Plăți QR instant", "MDB / SSP / PULSE", "Integrare Viva"],
+      features: [
+        "Dashboard Cloud inclus (0 EUR abonament lunar)",
+        "Plăți QR instant",
+        "MDB / SSP / PULSE",
+        "Integrare Viva",
+      ],
     },
     {
       id: "x2qsmart-full",
@@ -89,10 +111,14 @@ function getHardwarePackages(locale: string): HardwarePackage[] {
       badge: "Recomandat",
       featured: true,
       description: "Modul complet: plăți + telemetrie + alerte din teren.",
+      plusFeatures: [
+        "Monitorizare temperatură & senzor ușă deschisă",
+        "Alarme și notificări în timp real",
+        "3 intrări digitale + 1 senzor temperatură inclus",
+      ],
       features: [
-        "Tot ce are varianta Payments",
-        "Temperatură, stoc, ușă",
-        "Alerte în timp real",
+        "Dashboard Cloud Avansat inclus (0 EUR abonament lunar)",
+        "Tot ce include varianta Payments (până la 30 de produse)",
       ],
     },
   ];
@@ -107,12 +133,6 @@ export default async function X2qsmartPage({
   setRequestLocale(locale);
   const t = await getTranslations("X2qsmart");
 
-  const versions = await prisma.hardwareVersion.findMany({
-    where: { locale },
-    orderBy: { releasedAt: "desc" },
-  });
-
-  const latest = versions.find((v) => v.isLatest) || versions[0];
   const packages = getHardwarePackages(locale);
 
   const sectionHeading =
@@ -121,17 +141,30 @@ export default async function X2qsmartPage({
       : locale === "hu"
         ? "Válassza ki a megfelelő verziót"
         : "Choose your version";
+
+  const thumbLabels =
+    locale === "ro"
+      ? { from: "De la", cloud: "Dashboard Cloud Inclus", sub: "0 EUR / lună" }
+      : locale === "hu"
+        ? { from: "Ár", cloud: "Cloud Dashboard Mellékelve", sub: "0 EUR / hó" }
+        : { from: "Starting at", cloud: "Cloud Dashboard Included", sub: "0 EUR / mo" };
+
   return (
     <div className="bg-white">
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-orange-100 bg-gradient-to-br from-orange-50 via-white to-orange-50/40 pt-16 pb-14 sm:pt-24 sm:pb-20">
+      <section className="relative overflow-hidden border-b border-orange-100 bg-gradient-to-br from-orange-50 via-white to-orange-50/40 pt-14 pb-16 sm:pt-20 sm:pb-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <Link
-            href={`/${locale}`}
-            className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-orange-600"
-          >
-            <ArrowLeft className="h-4 w-4" /> {t("back")}
-          </Link>
+          {/* Bară sus: Înapoi + Buton Share */}
+          <div className="flex items-center justify-between gap-4">
+            <Link
+              href={`/${locale}`}
+              className="inline-flex items-center gap-2 text-sm font-medium text-gray-500 transition hover:text-orange-600"
+            >
+              <ArrowLeft className="h-4 w-4" /> {t("back")}
+            </Link>
+
+            <ShareProductButton locale={locale} />
+          </div>
 
           <div className="mt-8 grid items-center gap-12 lg:grid-cols-2">
             <div>
@@ -143,13 +176,7 @@ export default async function X2qsmartPage({
               </h1>
               <p className="mt-5 text-lg text-gray-600">{t("heroText")}</p>
 
-              {latest && (
-                <p className="mt-4 text-sm font-medium text-orange-600">
-                  {t("latestVersion")}: {latest.version}
-                </p>
-              )}
-
-              <div className="mt-7">
+              <div className="mt-7 flex flex-wrap items-center gap-3">
                 <a
                   href="#packages"
                   className="inline-flex items-center rounded-full bg-orange-600 px-7 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-orange-700"
@@ -159,15 +186,44 @@ export default async function X2qsmartPage({
               </div>
             </div>
 
-            <img
-              src="/x2qsmart.jpg"
-              alt="x2qsmart"
-              className="w-full rounded-3xl border border-orange-100 shadow-xl"
-            />
+            {/* Imagine + Thumbnail de preț plutitor */}
+            <div className="relative">
+              <img
+                src="/x2qsmart.jpg"
+                alt="x2qsmart"
+                className="w-full rounded-3xl border border-orange-100 shadow-xl"
+              />
+
+              {/* Thumbnail Card cu preț & Cloud inclus */}
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-orange-100 bg-white/95 p-4 shadow-lg backdrop-blur-md sm:absolute sm:right-5 sm:bottom-5 sm:left-5 sm:mt-0">
+                <div className="flex items-center gap-3">
+                  <img
+                    src="/x2qsmart.jpg"
+                    alt="x2qsmart thumb"
+                    className="h-12 w-12 rounded-xl border border-orange-100 object-cover"
+                  />
+                  <div>
+                    <p className="text-xs font-extrabold text-gray-900">x2qsmart IoT</p>
+                    <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600">
+                      <Cloud className="h-3 w-3" />
+                      {thumbLabels.cloud} ({thumbLabels.sub})
+                    </p>
+                  </div>
+                </div>
+
+                <div className="text-right">
+                  <span className="block text-[10px] font-bold tracking-wider text-gray-400 uppercase">
+                    {thumbLabels.from}
+                  </span>
+                  <span className="text-lg font-extrabold text-gray-900">
+                    250 <span className="text-xs font-bold text-orange-600">– 450 EUR</span>
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
-
       {/* Variante Hardware: Payments (250 EUR) & Full (450 EUR) */}
       <section id="packages" className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="text-center">
@@ -200,9 +256,17 @@ export default async function X2qsmartPage({
                 <p className="mt-2 text-sm leading-relaxed text-gray-600">{pkg.description}</p>
 
                 <ul className="mt-6 space-y-3 border-t border-gray-100 pt-6">
+                  {pkg.plusFeatures?.map((feat) => (
+                    <li key={feat} className="flex items-start gap-2.5 text-sm font-semibold text-gray-900">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-orange-100 text-orange-600">
+                        <Plus className="h-3.5 w-3.5 stroke-[3]" />
+                      </span>
+                      <span>{feat}</span>
+                    </li>
+                  ))}
                   {pkg.features.map((feat) => (
                     <li key={feat} className="flex items-start gap-2.5 text-sm font-medium text-gray-700">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-orange-100 text-orange-600">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
                         <Check className="h-3.5 w-3.5" />
                       </span>
                       <span>{feat}</span>
@@ -245,36 +309,6 @@ export default async function X2qsmartPage({
           ))}
         </div>
       </section>
-
-      {/* Versions */}
-      {versions.length > 0 && (
-        <section className="border-y border-orange-100 bg-orange-50/30 py-16">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6">
-            <h2 className="text-3xl font-bold">{t("versionsTitle")}</h2>
-            <div className="mt-8 space-y-6">
-              {versions.map((v) => (
-                <div key={v.id} className="rounded-2xl border border-orange-100 bg-white p-6">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-xl font-bold">{v.title}</h3>
-                    <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-bold text-orange-600">
-                      v{v.version}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-sm text-gray-500">
-                    {v.releasedAt.toLocaleDateString(locale)}
-                  </p>
-                  <p className="mt-4 whitespace-pre-line text-gray-700">{v.description}</p>
-                  {v.changelog && (
-                    <div className="mt-4 whitespace-pre-line border-t pt-4 text-sm text-gray-600">
-                      {v.changelog}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* CTA */}
       <section className="mx-auto max-w-4xl px-4 py-16 text-center">

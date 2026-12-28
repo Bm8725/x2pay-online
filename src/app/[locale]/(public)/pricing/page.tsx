@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { setRequestLocale, getTranslations } from "next-intl/server";
-import { Check, ArrowRight, Zap, Cpu, Gift } from "lucide-react";
+import { Check, ArrowRight, Zap, Cpu } from "lucide-react";
 
 export default async function PricingPage({
   params,
@@ -14,7 +14,7 @@ export default async function PricingPage({
   return (
     <div className="bg-white">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-orange-50 via-white to-orange-50/40 border-b border-orange-100 pt-16 pb-14 sm:pt-24 sm:pb-20">
+      <section className="relative overflow-hidden border-b border-orange-100 bg-gradient-to-br from-orange-50 via-white to-orange-50/40 pt-16 pb-14 sm:pt-24 sm:pb-20">
         <div className="absolute -top-32 -right-32 h-96 w-96 rounded-full bg-orange-200/30 blur-3xl" />
         <div className="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-orange-100/50 blur-3xl" />
 
@@ -34,50 +34,50 @@ export default async function PricingPage({
       {/* Plans */}
       <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:py-24">
         <div className="grid gap-8 md:grid-cols-2">
-          
-          {/* Plan 1 - 250 EUR */}
-          <div className="relative rounded-3xl border border-gray-200 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-            <div className="flex items-center gap-3">
-              <Cpu className="h-6 w-6 text-orange-500" />
-              <h2 className="text-xl font-bold text-gray-900">{t("plan1Name")}</h2>
+          {/* Plan 1 - 250 EUR (x2qsmart Payments) */}
+          <div className="relative flex flex-col justify-between rounded-3xl border border-gray-200 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <div>
+              <div className="flex items-center gap-3">
+                <Cpu className="h-6 w-6 text-orange-500" />
+                <h2 className="text-xl font-bold text-gray-900">{t("plan1Name")}</h2>
+              </div>
+
+              <div className="mt-6">
+                <div className="flex items-baseline gap-1">
+                  <span className="text-5xl font-extrabold text-gray-900">250</span>
+                  <span className="text-xl font-medium text-gray-500">EUR</span>
+                </div>
+                <p className="mt-1 text-sm font-medium text-orange-600">{t("perModule")}</p>
+              </div>
+
+              <div className="mt-6 space-y-3 rounded-2xl bg-gray-50 p-4">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-gray-600">{t("modules")}</span>
+                  <span className="font-bold text-gray-900">1</span>
+                </div>
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-gray-600">{t("subscription")}</span>
+                  <span className="font-bold text-emerald-600">0 EUR</span>
+                </div>
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-gray-600">{t("products")}</span>
+                  <span className="font-bold text-gray-900">10</span>
+                </div>
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-gray-600">{t("commission")}</span>
+                  <span className="font-bold text-gray-900">8%</span>
+                </div>
+              </div>
+
+              <ul className="mt-6 space-y-3">
+                {[t("p1f1"), t("p1f2"), t("p1f3"), t("p1f4"), t("p2f5"), t("Conectivity")].map((f) => (
+                  <li key={f} className="flex items-center gap-3 text-sm text-gray-700">
+                    <Check className="h-4 w-4 shrink-0 text-emerald-500" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
             </div>
-
-            <div className="mt-6">
-              <div className="flex items-baseline gap-1">
-                <span className="text-5xl font-extrabold text-gray-900">250</span>
-                <span className="text-xl font-medium text-gray-500">EUR</span>
-              </div>
-              <p className="mt-1 text-sm text-orange-600 font-medium">{t("perModule")}</p>
-            </div>
-
-            <div className="mt-6 rounded-2xl bg-gray-50 p-4 space-y-3">
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-gray-600">{t("modules")}</span>
-                <span className="font-bold text-gray-900">1</span>
-              </div>
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-gray-600">{t("subscription")}</span>
-                <span className="font-bold text-emerald-600">0 EUR</span>
-              </div>
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-gray-600">{t("products")}</span>
-                <span className="font-bold text-gray-900">10</span>
-              </div>
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-gray-600">{t("commission")}</span>
-                <span className="font-bold text-gray-900">8%</span>
-              </div>
-
-            </div>
-
-            <ul className="mt-6 space-y-3">
-              {[t("p1f1"), t("p1f2"), t("p1f3"), t("p1f4"),  t("p2f5"),t("Conectivity")].map((f) => (
-                <li key={f} className="flex items-center gap-3 text-sm text-gray-700">
-                  <Check className="h-4 w-4 shrink-0 text-emerald-500" />
-                  {f}
-                </li>
-              ))}
-            </ul>
 
             <Link
               href={`/${locale}/x2qsmart`}
@@ -88,58 +88,54 @@ export default async function PricingPage({
             </Link>
           </div>
 
-          {/* Plan 2 - 450 EUR (2 module) */}
-          <div className="relative rounded-3xl border border-orange-300 bg-gradient-to-b from-orange-50 to-white p-8 shadow-lg shadow-orange-500/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+          {/* Plan 2 - 450 EUR (x2qsmart Full - 1 modul) */}
+          <div className="relative flex flex-col justify-between rounded-3xl border border-orange-300 bg-gradient-to-b from-orange-50 to-white p-8 shadow-lg shadow-orange-500/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
             <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-orange-600 px-4 py-1 text-xs font-bold text-white">
               {t("bestValue")}
             </span>
 
-            <div className="flex items-center gap-3">
-              <Zap className="h-6 w-6 text-orange-600" />
-              <h2 className="text-xl font-bold text-gray-900">{t("plan2Name")}</h2>
-            </div>
+            <div>
+              <div className="flex items-center gap-3">
+                <Zap className="h-6 w-6 text-orange-600" />
+                <h2 className="text-xl font-bold text-gray-900">{t("plan2Name")}</h2>
+              </div>
 
-            <div className="mt-6">
-              <div className="flex items-baseline gap-1">
-                <span className="text-5xl font-extrabold text-gray-900">450</span>
-                <span className="text-xl font-medium text-gray-500">EUR</span>
+              <div className="mt-6">
+                <div className="flex items-baseline gap-1">
+                  <span className="text-5xl font-extrabold text-gray-900">450</span>
+                  <span className="text-xl font-medium text-gray-500">EUR</span>
+                </div>
+                <p className="mt-1 text-sm font-medium text-orange-600">{t("perModule")}</p>
               </div>
-              <p className="mt-1 text-sm text-orange-600 font-medium">{t("forTwoModules")}</p>
-            </div>
 
-            {/* Offer badge */}
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1.5 text-xs font-bold text-emerald-700">
-              <Gift className="h-3.5 w-3.5" />
-              {t("offerBadge")}
-            </div>
+              <div className="mt-6 space-y-3 rounded-2xl bg-orange-100/60 p-4">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-gray-600">{t("modules")}</span>
+                  <span className="font-bold text-orange-600">1</span>
+                </div>
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-gray-600">{t("subscription")}</span>
+                  <span className="font-bold text-emerald-600">0 EUR</span>
+                </div>
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-gray-600">{t("products")}</span>
+                  <span className="font-bold text-gray-900">30</span>
+                </div>
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-gray-600">{t("commission")}</span>
+                  <span className="font-bold text-gray-900">8%</span>
+                </div>
+              </div>
 
-            <div className="mt-6 rounded-2xl bg-orange-100/60 p-4 space-y-3">
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-gray-600">{t("modules")}</span>
-                <span className="font-bold text-orange-600">2</span>
-              </div>
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-gray-600">{t("subscription")}</span>
-                <span className="font-bold text-emerald-600">0 EUR</span>
-              </div>
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-gray-600">{t("products")}</span>
-                <span className="font-bold text-gray-900">30 / modul</span>
-              </div>
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-gray-600">{t("commission")}</span>
-                <span className="font-bold text-gray-900">8%</span>
-              </div>
+              <ul className="mt-6 space-y-3">
+                {[t("p2f1"), t("p2f2"), t("p2f3"), t("p2f4"), t("p2f5"), t("Conectivity")].map((f) => (
+                  <li key={f} className="flex items-center gap-3 text-sm text-gray-700">
+                    <Check className="h-4 w-4 shrink-0 text-emerald-500" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
             </div>
-
-            <ul className="mt-6 space-y-3">
-              {[t("p2f1"), t("p2f2"), t("p2f3"), t("p2f4"), t("p2f5"), t("Conectivity")].map((f) => (
-                <li key={f} className="flex items-center gap-3 text-sm text-gray-700">
-                  <Check className="h-4 w-4 shrink-0 text-emerald-500" />
-                  {f}
-                </li>
-              ))}
-            </ul>
 
             <Link
               href={`/${locale}/x2qsmart`}
