@@ -26,11 +26,12 @@ export async function generateMetadata({
   };
 
   const current = metaByLocale[locale] || metaByLocale.en;
-  const pageUrl = `https://x2pay.online{locale}/x2qsmart`;
-  const imageUrl = "https://x2pay.online";
+  const domain = "https://x2pay.online";
+  const pageUrl = `${domain}/${locale}/x2qsmart`;
+  const imageUrl = `${domain}/x2qsmart.jpg`;
 
   return {
-    metadataBase: new URL("https://x2pay.online"),
+    metadataBase: new URL(domain),
     title: current.title,
     description: current.description,
     openGraph: {
