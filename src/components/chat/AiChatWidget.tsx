@@ -263,13 +263,19 @@ export function AiChatWidget() {
   const cost = machines * (tele ? 450 : 250);
   const payback = monthly > 0 ? Math.ceil((cost * rate * 30) / monthly) : null;
 
-  if (!open)
-    return (
-      <button type="button" onClick={() => setOpen(true)} aria-label={t.tabs[0]}
-        className="fixed bottom-24 right-5 z-40 flex h-14 items-center gap-2 rounded-full bg-slate-950 px-5 font-semibold text-white shadow-2xl ring-2 ring-orange-500 md:bottom-6 md:right-6">
-        <MessageCircle className="h-5 w-5 text-orange-400" /> x2pay AI
-      </button>
-    );
+  /**update 28.12.26 */
+if (!open)
+  return (
+    <button
+      type="button"
+      onClick={() => setOpen(true)}
+      aria-label={t.tabs[0]}
+      className="fixed bottom-24 right-4 z-40 flex h-11 items-center gap-1.5 rounded-full bg-slate-950 px-3.5 text-sm font-semibold text-white shadow-2xl ring-2 ring-orange-500 md:bottom-6 md:right-6 md:h-14 md:gap-2 md:px-5 md:text-base"
+    >
+      <MessageCircle className="h-4 w-4 text-orange-400 md:h-5 md:w-5" />
+      x2pay AI
+    </button>
+  );
 
   return (
     <div role="dialog" aria-label="x2pay AI" onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
@@ -453,7 +459,20 @@ export function AiChatWidget() {
           )}
           </div>
         </form>
-      )}
+                )}
+<footer className="px-4 py-1.5 text-center text-[10px] leading-tight text-gray-400">
+ Messages are not stored on the server.{" "}
+  <br className="sm:hidden" />
+  Designed by{" "}
+  <a
+    href="https://x2pay.online"
+    target="_blank"
+    rel="noreferrer"
+    className="font-medium text-[#F05A28] underline-offset-2 transition hover:text-[#ff6d3d] hover:underline"
+  >
+    x2pay chat
+  </a>
+</footer>
     </div>
   );
 }

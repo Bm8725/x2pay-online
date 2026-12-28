@@ -11,20 +11,23 @@
     "scanQr": "Plătește QR",
     "account": "Cont"
   },
-  "Footer": {
-    "description": "Infrastructură completă de plăți contactless prin QR și telemetrie IoT în timp real pentru automate inteligente și dozatoare.",
-    "platformTitle": "Platformă",
-    "companyTitle": "Companie",
-    "hardwareTitle": "Hardware IoT",
-    "hardwareDesc": "Modul universal MDB / Pulse / GPRS / GPS plug-and-play pentru orice automat comercial.",
-    "terms": "Termeni și condiții",
-    "gdpr": "GDPR",
-    "privacy": "Politica de confidențialitate",
-    "legal": "Cadrul legal",
-    "status": "Toate sistemele funcționează normal",
-    "poweredBy": "Plăți procesate securizat prin Viva Wallet"
-
-  },
+"Footer": {
+  "description": "Infrastructură completă de plăți contactless prin QR și telemetrie IoT în timp real pentru automate inteligente și dozatoare.",
+  "platformTitle": "Platformă",
+  "companyTitle": "Companie",
+  "hardwareTitle": "Hardware IoT",
+  "hardwareDesc": "Modul universal MDB / Pulse / GPRS / GPS plug-and-play pentru orice automat comercial.",
+  "legalTitle": "Legal",
+  "disputesTitle": "Soluționarea litigiilor",
+  "terms": "Termeni și condiții",
+  "gdpr": "GDPR",
+  "privacy": "Politica de confidențialitate",
+  "legal": "Cadrul legal",
+  "disputes": "Soluționarea alternativă a litigiilor",
+  "anpc": "ANPC",
+  "odr": "Platforma ODR",
+  "poweredBy": "Plăți procesate securizat prin Viva Wallet"
+},
 
   "HomePage": {
   "eyebrow": "PLĂȚI QR & TELEMETRIE IOT",

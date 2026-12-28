@@ -11,19 +11,23 @@
     "scanQr": "Scan QR",
     "account": "Account"
   },
-  "Footer": {
-    "description": "Complete contactless QR payment infrastructure and real-time IoT telemetry for smart vending and automated dispensers.",
-    "platformTitle": "Platform",
-    "companyTitle": "Company",
-    "hardwareTitle": "IoT Hardware",
-    "hardwareDesc": "Universal plug-and-play MDB /pulse / GPRS / GPS module for any commercial vending machine.",
-    "terms": "Terms of Service",
-    "gdpr": "GDPR",
-    "privacy": "Privacy Policy",
-    "legal": "Legal Information",
-    "status": "All systems operational",
-    "poweredBy": "Payments securely processed via Viva Wallet"
-  },
+"Footer": {
+  "description": "Complete contactless QR payment and real-time IoT telemetry infrastructure for smart vending machines and dispensers.",
+  "platformTitle": "Platform",
+  "companyTitle": "Company",
+  "hardwareTitle": "IoT Hardware",
+  "hardwareDesc": "Universal plug-and-play MDB / Pulse / GPRS / GPS module for any commercial vending machine.",
+  "legalTitle": "Legal",
+  "disputesTitle": "Dispute resolution",
+  "terms": "Terms and conditions",
+  "gdpr": "GDPR",
+  "privacy": "Privacy policy",
+  "legal": "Legal notice",
+  "disputes": "Alternative dispute resolution",
+  "anpc": "ANPC",
+  "odr": "ODR Platform",
+  "poweredBy": "Payments securely processed by Viva Wallet"
+},
 
   "HomePage": {
   "eyebrow": "QR PAYMENTS & IOT TELEMETRY",
