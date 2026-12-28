@@ -1,14 +1,19 @@
-"use client";
-
-import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { useLocale } from "next-intl";
+import { setRequestLocale } from "next-intl/server";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 
-export default function OrderConfirmPage() {
-  const locale = useLocale();
-  const searchParams = useSearchParams();
-  const orderNumber = searchParams.get("order");
+export const dynamic = "force-dynamic";
+
+export default async function OrderConfirmPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ order?: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const { order: orderNumber } = await searchParams;
 
   return (
     <div className="flex min-h-[80vh] items-center justify-center bg-gradient-to-br from-orange-50 via-white to-orange-50/30 px-4 py-12">
