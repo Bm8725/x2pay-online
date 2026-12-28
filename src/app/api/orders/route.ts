@@ -73,8 +73,6 @@ export async function POST(req: Request) {
       include: { items: true },
     });
 
-    const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://x2pay.online";
-    const verifyUrl = `${baseUrl}/${locale}/checkout/verify?token=${order.confirmToken}`;
     const paymentLabel = PAYMENT_LABELS[safeMethod]?.[locale] || PAYMENT_LABELS[safeMethod]?.en || safeMethod;
 
     const itemsRowsHtml = order.items
@@ -93,10 +91,10 @@ export async function POST(req: Request) {
 
     const subjectClient =
       locale === "ro"
-        ? `Confirmă comanda ${orderNumber} - x2pay`
+        ? `Confirmare comandă ${orderNumber} - x2pay`
         : locale === "hu"
-          ? `Rendelés megerősítése ${orderNumber} - x2pay`
-          : `Confirm your order ${orderNumber} - x2pay`;
+          ? `Rendelés visszaigazolás ${orderNumber} - x2pay`
+          : `Order confirmation ${orderNumber} - x2pay`;
 
     const greeting =
       locale === "ro"
@@ -107,18 +105,12 @@ export async function POST(req: Request) {
 
     const introText =
       locale === "ro"
-        ? "Am înregistrat comanda ta. Te rugăm să confirmi adresa de email apăsând butonul de mai jos pentru a valida și procesa livrarea:"
+        ? "Am primit comanda ta și echipa x2pay o va procesa în cel mai scurt timp. Mai jos găsești sumarul comenzii:"
         : locale === "hu"
-          ? "Rögzítettük rendelését. Kérjük, erősítse meg e-mail címét az alábbi gombra kattintva a feldolgozás megkezdéséhez:"
-          : "We've received your order. Please confirm your email address using the button below to validate and process delivery:";
+          ? "Megkaptuk rendelését, az x2pay csapata hamarosan feldolgozza. Az alábbiakban találja a rendelés részleteit:"
+          : "We've received your order and the x2pay team will process it shortly. Here is your order summary:";
 
-    const btnText =
-      locale === "ro"
-        ? "Confirmă comanda"
-        : locale === "hu"
-          ? "Rendelés megerősítése"
-          : "Confirm Order";
-
+    // 1. Email către CLIENT
     await resend.emails.send({
       from: "x2pay <noreply@x2pay.online>",
       to: email,
@@ -132,11 +124,7 @@ export async function POST(req: Request) {
           <div style="padding: 32px 24px;">
             <h2 style="color: #1f2937; margin: 0 0 14px; font-size: 20px;">${greeting}</h2>
             <p style="color: #4b5563; line-height: 1.6; margin: 0 0 24px; font-size: 15px;">${introText}</p>
-            <div style="text-align: center; margin: 28px 0;">
-              <a href="${verifyUrl}" style="display: inline-block; background: linear-gradient(135deg, #ea580c, #f97316); color: #ffffff; text-decoration: none; font-weight: 700; font-size: 15px; padding: 14px 32px; border-radius: 999px;">
-                ${btnText}
-              </a>
-            </div>
+
             <div style="background: #fff7ed; border-radius: 12px; padding: 16px; margin: 24px 0;">
               <table style="width: 100%; border-collapse: collapse;">
                 ${itemsRowsHtml}
@@ -149,6 +137,7 @@ export async function POST(req: Request) {
                 <strong>${paymentLabel}</strong> • ${city}, ${shippingAddress}
               </p>
             </div>
+
             <p style="color: #6b7280; font-size: 13px; margin: 24px 0 0;">
               ${locale === "ro" ? "Echipa x2pay" : locale === "hu" ? "Az x2pay csapata" : "The x2pay team"}
             </p>
@@ -159,6 +148,8 @@ export async function POST(req: Request) {
         </div>
       `,
     });
+
+    // 2. Email către ADMIN
     if (process.env.CONTACT_EMAIL) {
       await resend.emails.send({
         from: "x2pay <noreply@x2pay.online>",
@@ -178,6 +169,7 @@ export async function POST(req: Request) {
                 <tr><td style="padding: 6px 0; color: #6b7280;">Adresă livrare</td><td style="padding: 6px 0;">${county}, ${city}, ${shippingAddress}</td></tr>
                 <tr><td style="padding: 6px 0; color: #6b7280;">Plată</td><td style="padding: 6px 0;"><span style="background: #fff7ed; color: #ea580c; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;">${paymentLabel}</span></td></tr>
               </table>
+
               <div style="margin-top: 18px; padding: 14px; background: #f9fafb; border-radius: 12px;">
                 <table style="width: 100%; border-collapse: collapse;">
                   ${itemsRowsHtml}
@@ -187,6 +179,7 @@ export async function POST(req: Request) {
                   </tr>
                 </table>
               </div>
+
               ${
                 notes
                   ? `<div style="margin-top: 16px; padding: 12px; background: #fffbeb; border-radius: 10px; border-left: 3px solid #f59e0b; font-size: 13px; color: #78350f;"><strong>Mențiuni:</strong> ${notes}</div>`

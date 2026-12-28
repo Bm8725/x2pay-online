@@ -263,7 +263,9 @@
     "successOrder": "Hivatkozási szám:",
     "successDesc": "A visszaigazolást és a számlázási adatokat elküldtük az e-mail címére.",
     "backHome": "Vissza a főoldalra",
-    "emptyCart": "A kosara üres."
+    "emptyCart": "A kosara üres.",
+        "codTitle": "Utánvétes fizetés",
+    "codDesc": "Fizetés készpénzzel vagy kártyával a futárnál átvételkor"
   }
 
 }

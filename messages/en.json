@@ -259,7 +259,10 @@
     "successOrder": "Reference number:",
     "successDesc": "We have sent the order confirmation and invoice details to your email.",
     "backHome": "Back to homepage",
-    "emptyCart": "Your cart is empty."
+    "emptyCart": "Your cart is empty.",
+        "codTitle": "Cash on Delivery (COD)",
+    "codDesc": "Pay cash or by card to the courier upon delivery"
+
   }
 
 

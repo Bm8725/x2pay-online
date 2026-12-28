@@ -170,24 +170,7 @@
   "ctaText": "Contactează-ne pentru ofertă personalizată.",
   "ctaButton": "Contactează-ne"
 },
-"X2qsmart": {
-  "back": "Înapoi",
-  "eyebrow": "Hardware",
-  "heroText": "Modul hardware inteligent pentru plăți QR și telemetrie pe automate comerciale.",
-  "latestVersion": "Ultima versiune",
-  "f1Title": "MDB / SSP / PULSE",
-  "f1Desc": "Compatibil cu majoritatea automatelor",
-  "f2Title": "Conectivitate",
-  "f2Desc": "4G / ",
-  "f3Title": "Securizat",
-  "f3Desc": "Comunicare criptată",
-  "f4Title": "Instant",
-  "f4Desc": "Plată și confirmare rapidă",
-  "versionsTitle": "Versiuni",
-  "ctaTitle": "Vrei să comanzi?",
-  "ctaText": "Contactează-ne pentru ofertă personalizată.",
-  "ctaButton": "Contactează-ne"
-},
+
 "Contact": {
   "title": "Contactează-ne",
   "subtitle": "Completează în câțiva pași simpli.",
@@ -281,7 +264,9 @@
     "successOrder": "Număr referință:",
     "successDesc": "Am trimis confirmarea și detaliile de facturare pe adresa ta de email.",
     "backHome": "Înapoi la pagina principală",
-    "emptyCart": "Coșul tău este gol."
+    "emptyCart": "Coșul tău este gol.",
+        "codTitle": "Plată la livrare (Ramburs)",
+    "codDesc": "Plătești cash sau cu cardul la curier la primirea coletului"
   }
 
 }
