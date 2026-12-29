@@ -447,72 +447,55 @@ export default function HomePage({ params }: { params: Promise<{ locale: string 
         </div>
       </section>
 
-      {/* PENTRU CINE ESTE */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <div className="max-w-2xl">
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-            {x.forTitle}
-          </h2>
-        </div>
+{/* PENTRU CINE ESTE */}
+<section className="relative overflow-hidden py-28 sm:py-36">
+  {/* Fundal animat cu blob-uri */}
+  <div className="absolute inset-0 -z-10">
+    <div className="absolute -left-32 top-20 h-[420px] w-[420px] animate-pulse rounded-full bg-orange-500/15 blur-3xl" />
+    <div className="absolute -right-40 bottom-10 h-[380px] w-[380px] animate-pulse rounded-full bg-red-500/10 blur-3xl [animation-delay:1s]" />
+    <div className="absolute left-1/2 top-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 animate-pulse rounded-full bg-orange-400/10 blur-3xl [animation-delay:2s]" />
+  </div>
 
-        <div className="mt-10 grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {x.audience.map(([title, desc], i) => {
-            const Icon = AUDIENCE_ICONS[i];
-            return (
-              <div
-                key={title}
-                className="rounded-3xl border border-orange-200/70 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg hover:shadow-orange-500/10"
-              >
-                <div className="bg-brand-gradient flex h-12 w-12 items-center justify-center rounded-2xl text-white">
-                  <Icon className="h-6 w-6" />
-                </div>
-                <h3 className="mt-5 text-lg font-bold text-ink">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-gray-500">{desc}</p>
-                {i < 2 && (
-                  <details className="mt-4 border-t border-orange-100 pt-3">
-                    <summary className="cursor-pointer py-1 text-sm font-semibold text-orange-700">
-                      {x.legalTitle}
-                    </summary>
-                    <ul className="mt-2 space-y-2 text-xs leading-relaxed text-gray-600">
-                      {(i === 0 ? x.legalSnack : x.legalCoffee).map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                    <p className="mt-3 rounded-lg bg-orange-50 p-2 text-xs text-gray-700">
-                      {x.legalNote}
-                    </p>
-                    <div className="mt-2 flex flex-wrap gap-x-3 text-xs font-semibold underline">
-                      <a
-                        href="https://legislatie.just.ro/Public/DetaliiDocument/305208"
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        Legea 239/2025
-                      </a>
-                      <a
-                        href="https://legislatie.just.ro/Public/DetaliiDocument/17431"
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        OUG 28/1999
-                      </a>
-                      <a
-                        href="https://eur-lex.europa.eu/eli/reg/2004/852/oj"
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        Reg. 852/2004
-                      </a>
-                    </div>
-                  </details>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </section>
+  <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <div className="max-w-xl">
+      <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+        {x.forTitle}
+      </h2>
+    </div>
 
-      {/* 2. SECȚIUNEA CU POZA TA REALĂ */}
+    <div className="mt-20 grid grid-cols-1 gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+      {x.audience.map(([title, desc], i) => {
+        const Icon = AUDIENCE_ICONS[i];
+
+        return (
+          <div key={title} className="group relative">
+            {/* Glow din spate care apare la hover */}
+            <div className="absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-br from-orange-500/0 to-red-500/0 opacity-0 blur-2xl transition-all duration-700 group-hover:from-orange-500/20 group-hover:to-red-500/10 group-hover:opacity-100" />
+
+            {/* Iconiță flotantă */}
+            <div className="relative mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-white/70 text-orange-600 shadow-xl shadow-orange-500/10 ring-1 ring-white/60 backdrop-blur-md transition-all duration-500 group-hover:scale-110 group-hover:rotate-12 group-hover:bg-gradient-to-br group-hover:from-orange-500 group-hover:to-red-500 group-hover:text-white group-hover:shadow-orange-500/40">
+              <Icon className="h-7 w-7 transition-transform duration-500 group-hover:scale-110" />
+              {/* Punct de lumină */}
+              <div className="absolute -right-1 -top-1 h-3 w-3 rounded-full bg-orange-400 opacity-0 shadow-lg shadow-orange-400 transition-opacity duration-500 group-hover:opacity-100" />
+            </div>
+
+            <h3 className="text-base font-semibold tracking-tight text-ink">
+              {title}
+            </h3>
+            <p className="mt-2.5 text-sm leading-relaxed text-gray-500">
+              {desc}
+            </p>
+
+            {/* Linie care crește */}
+            <div className="mt-5 h-0.5 w-10 origin-left scale-x-0 rounded-full bg-gradient-to-r from-orange-500 to-transparent transition-transform duration-500 group-hover:scale-x-100" />
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+      {/* 2. SECȚIUNEA  */}
       <section className="bg-section-warm border-y border-orange-100/80 py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
@@ -537,31 +520,48 @@ export default function HomePage({ params }: { params: Promise<{ locale: string 
         </div>
       </section>
 
-      {/* 3. CARDURI */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <div className="max-w-2xl">
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
-            {t("cardsTitle")}
-          </h2>
-        </div>
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {cards.map((card) => {
-            const Icon = card.icon;
-            return (
-              <div
-                key={card.title}
-                className="rounded-3xl border border-gray-200/90 bg-white p-7 transition hover:border-brand-500/40 hover:bg-orange-50/30 hover:shadow-lg hover:shadow-orange-500/5"
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-500">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <h3 className="mt-5 text-lg font-bold text-ink">{card.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-gray-500">{card.desc}</p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+{/* 3. CARDURI */}
+<section className="relative overflow-hidden py-24 sm:py-32">
+  {/* Fundal subtil */}
+  <div className="absolute inset-0 -z-10">
+    <div className="absolute left-1/3 top-0 h-[400px] w-[400px] rounded-full bg-orange-500/8 blur-3xl" />
+    <div className="absolute right-0 bottom-0 h-[320px] w-[320px] rounded-full bg-red-500/6 blur-3xl" />
+  </div>
+
+  <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <div className="max-w-xl">
+      <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+        {t("cardsTitle")}
+      </h2>
+    </div>
+
+    <div className="mt-16 grid grid-cols-1 gap-x-10 gap-y-14 md:grid-cols-3">
+      {cards.map((card) => {
+        const Icon = card.icon;
+
+        return (
+          <div key={card.title} className="group relative">
+            {/* Glow la hover */}
+            <div className="absolute -inset-6 -z-10 rounded-3xl bg-gradient-to-br from-orange-500/0 to-red-500/0 opacity-0 blur-2xl transition-all duration-700 group-hover:from-orange-500/15 group-hover:to-red-500/8 group-hover:opacity-100" />
+
+            <div className="relative mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-white/70 text-orange-600 shadow-lg shadow-orange-500/10 ring-1 ring-white/60 backdrop-blur-md transition-all duration-500 group-hover:scale-110 group-hover:rotate-6 group-hover:bg-gradient-to-br group-hover:from-orange-500 group-hover:to-red-500 group-hover:text-white group-hover:shadow-orange-500/30">
+              <Icon className="h-6 w-6 transition-transform duration-500 group-hover:scale-110" />
+            </div>
+
+            <h3 className="text-lg font-semibold tracking-tight text-ink">
+              {card.title}
+            </h3>
+            <p className="mt-2.5 text-sm leading-relaxed text-gray-500">
+              {card.desc}
+            </p>
+
+            <div className="mt-5 h-0.5 w-10 origin-left scale-x-0 rounded-full bg-gradient-to-r from-orange-500 to-transparent transition-transform duration-500 group-hover:scale-x-100" />
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
 
       {/* OFERTE HARDWARE */}
       <section className="bg-section-warm border-y border-orange-100/80 py-16 lg:py-24">
