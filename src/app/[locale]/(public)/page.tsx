@@ -13,7 +13,6 @@ import {
   QrCode,
   Smartphone,
   PackageCheck,
-  PlayCircle,
   Cookie,
   Coffee,
   Milk,
@@ -43,6 +42,20 @@ const EXTRA = {
     ],
     snackButton: "Vezi modulele",
     snackAlt: "Automat de snacks",
+    legalTitle: "Cadrul legal (România și UE)",
+    legalSnack: [
+      "Plată electronică: din 1 ianuarie 2026, firmele și PFA-urile înregistrate la Registrul Comerțului trebuie să accepte și mijloace moderne de plată (OUG 193/2002, modificată prin Legea 239/2025). Excepție: cei care încasează și plătesc exclusiv prin conturi bancare.",
+      "Casa de marcat: dacă automatul primește și numerar, obligația de aparat fiscal rămâne, chiar dacă adaugi plata QR. Nu este obligatoriu doar la automatele care funcționează exclusiv cu cardul (OUG 28/1999).",
+      "Igienă: Regulamentul (CE) 852/2004 se aplică și automatelor cu alimente. Verifică înregistrarea la DSVSA.",
+    ],
+    legalCoffee: [
+      "Plată electronică: din 1 ianuarie 2026, firmele și PFA-urile înregistrate la Registrul Comerțului trebuie să accepte și mijloace moderne de plată (OUG 193/2002, modificată prin Legea 239/2025). Excepție: cei care încasează și plătesc exclusiv prin conturi bancare.",
+      "Casa de marcat: dacă automatul primește și numerar, obligația de aparat fiscal rămâne, chiar dacă adaugi plata QR. Nu este obligatoriu doar la automatele care funcționează exclusiv cu cardul (OUG 28/1999).",
+      "Igienă: Regulamentul (CE) 852/2004 se aplică și automatelor cu alimente. Verifică înregistrarea la DSVSA.",
+      "Alergeni: pentru băuturile preparate (de exemplu cu lapte), clientul trebuie informat (Regulamentul (UE) 1169/2011).",
+    ],
+    legalNote:
+      "Informare generală, verificată în decembrie 2026. Nu este consultanță juridică; confirmă cu contabilul sau avocatul tău.",
     forTitle: "Un singur sistem, pentru automatul tău",
     audience: [
       [
@@ -61,7 +74,6 @@ const EXTRA = {
     ],
     demo: "Vezi demo video (5 secunde)",
     video: "ro",
-    close: "Închide",
     steps: [
       ["Scanează", "Clientul scanează codul QR de pe automat."],
       ["Plătește", "Cu Apple Pay, Google Pay sau cardul, fără aplicație."],
@@ -94,6 +106,20 @@ const EXTRA = {
     ],
     snackButton: "See the modules",
     snackAlt: "Snack vending machine",
+    legalTitle: "Legal framework (Romania and EU)",
+    legalSnack: [
+      "Electronic payment: since 1 January 2026, companies and sole traders registered with the Romanian Trade Register must also accept modern payment methods (GEO 193/2002, amended by Law 239/2025). Exception: those who receive and make payments only through bank accounts.",
+      "Fiscal device: if the machine also takes cash, the fiscal device obligation remains, even with QR payment added. It is not mandatory only for machines that work exclusively with card payments (GEO 28/1999).",
+      "Hygiene: Regulation (EC) 852/2004 also applies to food vending machines. Check your registration with the Romanian food safety authority (DSVSA).",
+    ],
+    legalCoffee: [
+      "Electronic payment: since 1 January 2026, companies and sole traders registered with the Romanian Trade Register must also accept modern payment methods (GEO 193/2002, amended by Law 239/2025). Exception: those who receive and make payments only through bank accounts.",
+      "Fiscal device: if the machine also takes cash, the fiscal device obligation remains, even with QR payment added. It is not mandatory only for machines that work exclusively with card payments (GEO 28/1999).",
+      "Hygiene: Regulation (EC) 852/2004 also applies to food vending machines. Check your registration with the Romanian food safety authority (DSVSA).",
+      "Allergens: for prepared drinks (for example with milk), customers must be informed (Regulation (EU) 1169/2011).",
+    ],
+    legalNote:
+      "General information, checked in December 2026. Not legal advice; confirm with your accountant or lawyer.",
     forTitle: "One system for your machine",
     audience: [
       [
@@ -109,7 +135,6 @@ const EXTRA = {
     ],
     demo: "Watch the demo video (5 seconds)",
     video: "en",
-    close: "Close",
     steps: [
       ["Scan", "The customer scans the QR code on the machine."],
       ["Pay", "With Apple Pay, Google Pay or card, no app needed."],
@@ -142,6 +167,20 @@ const EXTRA = {
     ],
     snackButton: "Modulok megtekintése",
     snackAlt: "Snackautomata",
+    legalTitle: "Jogi keretek (Románia és EU)",
+    legalSnack: [
+      "Elektronikus fizetés: 2026. január 1-jétől a romániai cégjegyzékbe bejegyzett cégeknek és egyéni vállalkozóknak modern fizetési módot is el kell fogadniuk (193/2002. sz. sürgősségi kormányrendelet, a 239/2025. törvénnyel módosítva). Kivétel: aki kizárólag bankszámlán keresztül fogad és teljesít fizetést.",
+      "Pénztárgép: ha az automata készpénzt is elfogad, a pénztárgép-kötelezettség a QR-fizetés mellett is megmarad. Csak a kizárólag kártyás fizetéssel működő automatáknál nem kötelező (28/1999. sz. sürgősségi kormányrendelet).",
+      "Higiénia: a 852/2004/EK rendelet az élelmiszer-automatákra is vonatkozik. Ellenőrizze a román élelmiszer-biztonsági hatóságnál (DSVSA) a bejegyzést.",
+    ],
+    legalCoffee: [
+      "Elektronikus fizetés: 2026. január 1-jétől a romániai cégjegyzékbe bejegyzett cégeknek és egyéni vállalkozóknak modern fizetési módot is el kell fogadniuk (193/2002. sz. sürgősségi kormányrendelet, a 239/2025. törvénnyel módosítva). Kivétel: aki kizárólag bankszámlán keresztül fogad és teljesít fizetést.",
+      "Pénztárgép: ha az automata készpénzt is elfogad, a pénztárgép-kötelezettség a QR-fizetés mellett is megmarad. Csak a kizárólag kártyás fizetéssel működő automatáknál nem kötelező (28/1999. sz. sürgősségi kormányrendelet).",
+      "Higiénia: a 852/2004/EK rendelet az élelmiszer-automatákra is vonatkozik. Ellenőrizze a román élelmiszer-biztonsági hatóságnál (DSVSA) a bejegyzést.",
+      "Allergének: a helyben készített italoknál (például tejjel) tájékoztatni kell a vásárlót (1169/2011/EU rendelet).",
+    ],
+    legalNote:
+      "Általános tájékoztatás, 2026 decemberében ellenőrizve. Nem jogi tanácsadás; egyeztessen könyvelőjével vagy ügyvédjével.",
     forTitle: "Egy rendszer az Ön automatájához",
     audience: [
       [
@@ -157,7 +196,6 @@ const EXTRA = {
     ],
     demo: "Demóvideó megtekintése (5 másodperc)",
     video: "hu",
-    close: "Bezárás",
     steps: [
       ["Beolvasás", "A vásárló beolvassa az automatán lévő QR-kódot."],
       ["Fizetés", "Apple Pay, Google Pay vagy kártya, alkalmazás nélkül."],
@@ -313,14 +351,16 @@ export default function HomePage({ params }: { params: Promise<{ locale: string 
       {/* 1. HERO */}
       <section className="relative isolate overflow-hidden bg-ink text-white">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-          <img
-            src="/x2pay.jpg"
-            alt=""
-            className="h-full w-full object-cover object-center opacity-40"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-gray-950/95 via-gray-950/80 to-gray-950/95 lg:bg-gradient-to-r lg:to-gray-950/40" />
+          <div className="absolute inset-x-0 top-0 h-[440px] lg:h-full">
+            <img
+              src="/x2pay.jpg"
+              alt=""
+              className="h-full w-full object-cover object-center lg:opacity-40"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-gray-950/20 via-gray-950/60 to-ink lg:bg-gradient-to-r lg:from-gray-950/95 lg:via-gray-950/80 lg:to-gray-950/40" />
+          </div>
           <div
-            className="absolute inset-0"
+            className="absolute inset-0 hidden lg:block"
             style={{
               backgroundImage:
                 "radial-gradient(50% 55% at 80% 35%, rgba(255,85,0,0.40) 0%, transparent 100%), radial-gradient(40% 50% at 0% 100%, rgba(230,30,30,0.22) 0%, transparent 100%)",
@@ -328,68 +368,34 @@ export default function HomePage({ params }: { params: Promise<{ locale: string 
           />
         </div>
 
-        <div className="mx-auto max-w-7xl px-4 pt-10 pb-10 sm:px-6 lg:px-8 lg:pt-20">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="text-center lg:col-span-7 lg:text-left">
-              <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl lg:leading-[1.05]">
+        <div className="mx-auto max-w-7xl px-4 pt-44 pb-8 sm:pt-52 sm:px-6 lg:px-8 lg:pt-20">
+          <div className="grid grid-cols-1 items-center gap-8 lg:gap-12 lg:grid-cols-12">
+            <div className="text-left lg:col-span-7">
+              <h1 className="border-l-4 border-brand-500 pl-4 text-[30px] leading-[1.15] font-extrabold tracking-tight text-balance sm:text-5xl lg:text-5xl xl:text-6xl">
                 {t("title")}
               </h1>
 
-              <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-gray-300 sm:text-lg lg:mx-0">
+              <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-gray-300 sm:text-lg">
                 {t("text")}
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
+              <div className="mt-6 grid grid-cols-2 gap-3 sm:flex">
                 <Link
                   href={`/${locale}/register`}
-                  className="bg-brand-gradient inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 text-sm font-semibold shadow-lg shadow-brand-500/40 transition hover:-translate-y-0.5"
+                  className="bg-brand-gradient inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-3 py-2 text-center text-[13px] leading-tight font-semibold shadow-lg shadow-brand-500/30 transition active:scale-[0.98] sm:px-7 sm:text-sm"
                 >
                   {t("primaryCta")}
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="hidden h-4 w-4 sm:block" />
                 </Link>
                 <Link
                   href={`/${locale}/pricing`}
-                  className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/10 px-7 py-4 text-sm font-semibold transition hover:bg-white/20"
+                  className="inline-flex min-h-12 items-center justify-center rounded-lg bg-white px-3 py-2 text-center text-[13px] leading-tight font-semibold text-ink transition hover:bg-orange-50 active:scale-[0.98] sm:px-7 sm:text-sm"
                 >
                   {t("secondaryCta")}
                 </Link>
               </div>
 
-              <button
-                type="button"
-                popoverTarget="demo-video"
-                className="mt-4 inline-flex cursor-pointer items-center gap-2 py-2 text-sm font-semibold text-orange-300 hover:text-orange-200"
-              >
-                <PlayCircle className="h-5 w-5" />
-                {x.demo}
-              </button>
-              {/* Video demo de 5 secunde, fără JavaScript */}
-              <div
-                id="demo-video"
-                popover="auto"
-                className="m-auto w-[min(92vw,520px,80dvh)] rounded-3xl bg-white p-3 shadow-2xl backdrop:bg-black/75"
-              >
-                <video
-                  src={`/demo-${x.video}.mp4`}
-                  className="aspect-square w-full rounded-2xl"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  controls
-                  preload="metadata"
-                />
-                <button
-                  type="button"
-                  popoverTarget="demo-video"
-                  popoverTargetAction="hide"
-                  className="mt-3 w-full cursor-pointer rounded-full bg-ink py-3 text-sm font-semibold text-white"
-                >
-                  {x.close}
-                </button>
-              </div>
-
-              <div className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-medium text-gray-300 lg:justify-start">
+              <div className="mt-6 grid gap-2.5 border-t border-white/15 pt-5 text-[13px] font-medium text-gray-200 sm:flex sm:flex-wrap sm:gap-x-6">
                 {[t("trust1"), t("trust2"), t("trust3")].map((item) => (
                   <span key={item} className="inline-flex items-center gap-1.5">
                     <Check className="h-4 w-4 text-brand-500" />
@@ -400,20 +406,34 @@ export default function HomePage({ params }: { params: Promise<{ locale: string 
             </div>
 
             <div className="flex justify-center lg:col-span-5 lg:justify-end">
+              {/* Video demo de 5 secunde, pornește singur */}
+              <video
+                key={x.video}
+                src={`/demo-${x.video}.mp4`}
+                aria-label={x.demo}
+                className="mx-auto mt-6 aspect-square w-full max-w-[360px] rounded-2xl border border-white/20 bg-white shadow-2xl"
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls
+                preload="auto"
+              />
+            </div>
+
+            {/* Cardul QR, ascuns. Scoate "hidden" ca să-l afișezi din nou */}
+            <div className="hidden">
               <DemoQrCard locale={locale} x={x} />
             </div>
           </div>
 
           {/* Cum funcționează, în 3 pași */}
-          <ol className="mt-12 grid grid-cols-1 gap-3 md:grid-cols-3 lg:mt-16">
+          <ol className="mt-8 grid grid-cols-1 divide-y divide-white/10 overflow-hidden rounded-2xl border border-white/15 bg-white/5 backdrop-blur-sm md:grid-cols-3 md:divide-x md:divide-y-0 lg:mt-16">
             {x.steps.map(([title, desc], i) => {
               const Icon = STEP_ICONS[i];
               return (
-                <li
-                  key={title}
-                  className="flex items-start gap-4 rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur-sm sm:p-5"
-                >
-                  <span className="bg-brand-gradient flex h-11 w-11 shrink-0 items-center justify-center rounded-xl">
+                <li key={title} className="flex items-start gap-4 p-4 sm:p-5">
+                  <span className="bg-brand-gradient flex h-10 w-10 shrink-0 items-center justify-center rounded-lg">
                     <Icon className="h-5 w-5" />
                   </span>
                   <div>
@@ -435,7 +455,7 @@ export default function HomePage({ params }: { params: Promise<{ locale: string 
           </h2>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {x.audience.map(([title, desc], i) => {
             const Icon = AUDIENCE_ICONS[i];
             return (
@@ -448,6 +468,44 @@ export default function HomePage({ params }: { params: Promise<{ locale: string 
                 </div>
                 <h3 className="mt-5 text-lg font-bold text-ink">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-gray-500">{desc}</p>
+                {i < 2 && (
+                  <details className="mt-4 border-t border-orange-100 pt-3">
+                    <summary className="cursor-pointer py-1 text-sm font-semibold text-orange-700">
+                      {x.legalTitle}
+                    </summary>
+                    <ul className="mt-2 space-y-2 text-xs leading-relaxed text-gray-600">
+                      {(i === 0 ? x.legalSnack : x.legalCoffee).map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                    <p className="mt-3 rounded-lg bg-orange-50 p-2 text-xs text-gray-700">
+                      {x.legalNote}
+                    </p>
+                    <div className="mt-2 flex flex-wrap gap-x-3 text-xs font-semibold underline">
+                      <a
+                        href="https://legislatie.just.ro/Public/DetaliiDocument/305208"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Legea 239/2025
+                      </a>
+                      <a
+                        href="https://legislatie.just.ro/Public/DetaliiDocument/17431"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        OUG 28/1999
+                      </a>
+                      <a
+                        href="https://eur-lex.europa.eu/eli/reg/2004/852/oj"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Reg. 852/2004
+                      </a>
+                    </div>
+                  </details>
+                )}
               </div>
             );
           })}
