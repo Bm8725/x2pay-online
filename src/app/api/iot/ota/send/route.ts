@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const { serialNumber, version } = await req.json();
-    const { pkgCrc32Hex } = await packageFor(serialNumber, Number(version));
+    const { crc32Hex: pkgCrc32Hex } = await packageFor(serialNumber, Number(version));
 
     const url = `${process.env.APP_URL}/api/fw/${serialNumber}/${version}` +
                 `?t=${fwToken(serialNumber, Number(version))}`;
