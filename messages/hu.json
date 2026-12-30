@@ -274,6 +274,8 @@
     "privacyLink": "Adatvédelmi tájékoztatót (GDPR)",
     "consentSuffix": "a rendelés feldolgozásához."
 
-  }
+  },
+  "firmware": "Firmware & EMQX"
+
 
 }

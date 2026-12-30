@@ -11,6 +11,13 @@ const ALL: Role[] = ["SUPER_ADMIN", "ORG_ADMIN", "OPERATOR", "USER"];
 export const MODULES: Module[] = [
   { href: "/dashboard", key: "overview", icon: Home, roles: ALL },
   { href: "/dashboard/devices", key: "devices", icon: Cpu, roles: ["SUPER_ADMIN", "ORG_ADMIN", "OPERATOR"] },
+  {
+  href: "/dashboard/firmware",
+  key: "firmware",
+  icon: Cpu,
+  roles: ["SUPER_ADMIN"],
+},
+
   { href: "/dashboard/alerts", key: "alerts", icon: Bell, roles: ["SUPER_ADMIN", "ORG_ADMIN", "OPERATOR"] },
   { href: "/dashboard/billing", key: "billing", icon: Wallet, roles: ["SUPER_ADMIN", "ORG_ADMIN"] },
   { href: "/dashboard/users", key: "users", icon: Users, roles: ["SUPER_ADMIN"] },

@@ -86,7 +86,7 @@ export function DashboardShell({ locale, role, name, children }: Props) {
               }`}
             >
               <m.icon className="h-5 w-5 shrink-0" />
-              {t(m.key)}
+              {m.key === "firmware" ? "Firmware" : t(m.key)}
             </Link>
           ))}
         </nav>

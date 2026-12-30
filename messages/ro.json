@@ -274,7 +274,9 @@
     "privacyLink": "Politica de Confidențialitate (GDPR)",
     "consentSuffix": "pentru procesarea comenzii."
 
-  }
+  },
+  "firmware": "Firmware & EMQX"
+
 
 }
 

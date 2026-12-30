@@ -1,3 +1,8 @@
+/**
+ * author: BM27
+ *../lib/ota-crypto.ts
+ */
+
 import crypto from "crypto";
 
 const GLOBAL_MASTER_KEY = Buffer.from(

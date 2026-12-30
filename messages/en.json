@@ -270,7 +270,9 @@
     "consentSuffix": "for processing my order."
 
 
-  }
+  },
+  "firmware": "Firmware & EMQX"
+
 
 
 }
