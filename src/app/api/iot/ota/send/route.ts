@@ -1,6 +1,6 @@
 // PUNE IN: src/app/api/iot/ota/send/route.ts
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/auth";
+import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { fwToken, packageFor } from "@/lib/fw";
 import { triggerDeviceOta } from "@/lib/emqx-api";
