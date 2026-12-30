@@ -121,19 +121,19 @@
     "catMarketingDesc": "Az x2pay.online kampányainak hatékonyságmérése."
   },
 "Dashboard": {
-  "overview": "Overview",
-  "devices": "Devices",
-  "alerts": "Alerts",
-  "billing": "Billing",
-  "users": "Users",
-  "settings": "Settings",
-  "profile": "Profile",
-  "legal": "Legal documents",
-  "openMenu": "Open menu",
-  "closeMenu": "Close menu",
-  "light": "Light mode",
-  "dark": "Dark mode",
-  "signOut": "Sign out"
+  "overview": "Áttekintés",
+  "devices": "Eszközök",
+  "alerts": "Riasztások",
+  "billing": "Számlázás",
+  "users": "Felhasználók",
+  "settings": "Beállítások",
+  "profile": "Profil",
+  "legal": "Jogi dokumentumok",
+  "openMenu": "Menü megnyitása",
+  "closeMenu": "Menü bezárása",
+  "light": "Világos mód",
+  "dark": "Sötét mód",
+  "signOut": "Kijelentkezés"
 },
   "Company": {
     "myAccount": "Fiókom", "sellQuestion": "Vannak gépei, és az x2pay-en keresztül szeretne értékesíteni?", "become": "Legyen kereskedő",
