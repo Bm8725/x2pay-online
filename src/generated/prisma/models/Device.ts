@@ -27,6 +27,8 @@ export type AggregateDevice = {
 }
 
 export type DeviceAvgAggregateOutputType = {
+  firmwareVersion: number | null
+  targetVersion: number | null
   pricePerUnit: runtime.Decimal | null
   minQuantity: runtime.Decimal | null
   maxQuantity: runtime.Decimal | null
@@ -35,6 +37,8 @@ export type DeviceAvgAggregateOutputType = {
 }
 
 export type DeviceSumAggregateOutputType = {
+  firmwareVersion: number | null
+  targetVersion: number | null
   pricePerUnit: runtime.Decimal | null
   minQuantity: runtime.Decimal | null
   maxQuantity: runtime.Decimal | null
@@ -45,6 +49,9 @@ export type DeviceSumAggregateOutputType = {
 export type DeviceMinAggregateOutputType = {
   id: string | null
   serialNumber: string | null
+  uid: string | null
+  firmwareVersion: number | null
+  targetVersion: number | null
   mqttSecret: string | null
   name: string | null
   location: string | null
@@ -67,6 +74,9 @@ export type DeviceMinAggregateOutputType = {
 export type DeviceMaxAggregateOutputType = {
   id: string | null
   serialNumber: string | null
+  uid: string | null
+  firmwareVersion: number | null
+  targetVersion: number | null
   mqttSecret: string | null
   name: string | null
   location: string | null
@@ -89,6 +99,9 @@ export type DeviceMaxAggregateOutputType = {
 export type DeviceCountAggregateOutputType = {
   id: number
   serialNumber: number
+  uid: number
+  firmwareVersion: number
+  targetVersion: number
   mqttSecret: number
   name: number
   location: number
@@ -111,6 +124,8 @@ export type DeviceCountAggregateOutputType = {
 
 
 export type DeviceAvgAggregateInputType = {
+  firmwareVersion?: true
+  targetVersion?: true
   pricePerUnit?: true
   minQuantity?: true
   maxQuantity?: true
@@ -119,6 +134,8 @@ export type DeviceAvgAggregateInputType = {
 }
 
 export type DeviceSumAggregateInputType = {
+  firmwareVersion?: true
+  targetVersion?: true
   pricePerUnit?: true
   minQuantity?: true
   maxQuantity?: true
@@ -129,6 +146,9 @@ export type DeviceSumAggregateInputType = {
 export type DeviceMinAggregateInputType = {
   id?: true
   serialNumber?: true
+  uid?: true
+  firmwareVersion?: true
+  targetVersion?: true
   mqttSecret?: true
   name?: true
   location?: true
@@ -151,6 +171,9 @@ export type DeviceMinAggregateInputType = {
 export type DeviceMaxAggregateInputType = {
   id?: true
   serialNumber?: true
+  uid?: true
+  firmwareVersion?: true
+  targetVersion?: true
   mqttSecret?: true
   name?: true
   location?: true
@@ -173,6 +196,9 @@ export type DeviceMaxAggregateInputType = {
 export type DeviceCountAggregateInputType = {
   id?: true
   serialNumber?: true
+  uid?: true
+  firmwareVersion?: true
+  targetVersion?: true
   mqttSecret?: true
   name?: true
   location?: true
@@ -282,6 +308,9 @@ export type DeviceGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 export type DeviceGroupByOutputType = {
   id: string
   serialNumber: string
+  uid: string | null
+  firmwareVersion: number | null
+  targetVersion: number | null
   mqttSecret: string
   name: string
   location: string | null
@@ -327,6 +356,9 @@ export type DeviceWhereInput = {
   NOT?: Prisma.DeviceWhereInput | Prisma.DeviceWhereInput[]
   id?: Prisma.StringFilter<"Device"> | string
   serialNumber?: Prisma.StringFilter<"Device"> | string
+  uid?: Prisma.StringNullableFilter<"Device"> | string | null
+  firmwareVersion?: Prisma.IntNullableFilter<"Device"> | number | null
+  targetVersion?: Prisma.IntNullableFilter<"Device"> | number | null
   mqttSecret?: Prisma.StringFilter<"Device"> | string
   name?: Prisma.StringFilter<"Device"> | string
   location?: Prisma.StringNullableFilter<"Device"> | string | null
@@ -354,6 +386,9 @@ export type DeviceWhereInput = {
 export type DeviceOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   serialNumber?: Prisma.SortOrder
+  uid?: Prisma.SortOrderInput | Prisma.SortOrder
+  firmwareVersion?: Prisma.SortOrderInput | Prisma.SortOrder
+  targetVersion?: Prisma.SortOrderInput | Prisma.SortOrder
   mqttSecret?: Prisma.SortOrder
   name?: Prisma.SortOrder
   location?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -381,9 +416,12 @@ export type DeviceOrderByWithRelationInput = {
 export type DeviceWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   serialNumber?: string
+  uid?: string
   AND?: Prisma.DeviceWhereInput | Prisma.DeviceWhereInput[]
   OR?: Prisma.DeviceWhereInput[]
   NOT?: Prisma.DeviceWhereInput | Prisma.DeviceWhereInput[]
+  firmwareVersion?: Prisma.IntNullableFilter<"Device"> | number | null
+  targetVersion?: Prisma.IntNullableFilter<"Device"> | number | null
   mqttSecret?: Prisma.StringFilter<"Device"> | string
   name?: Prisma.StringFilter<"Device"> | string
   location?: Prisma.StringNullableFilter<"Device"> | string | null
@@ -406,11 +444,14 @@ export type DeviceWhereUniqueInput = Prisma.AtLeast<{
   payments?: Prisma.PaymentListRelationFilter
   telemetry?: Prisma.TelemetryLogListRelationFilter
   alerts?: Prisma.AlertListRelationFilter
-}, "id" | "serialNumber">
+}, "id" | "serialNumber" | "uid">
 
 export type DeviceOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   serialNumber?: Prisma.SortOrder
+  uid?: Prisma.SortOrderInput | Prisma.SortOrder
+  firmwareVersion?: Prisma.SortOrderInput | Prisma.SortOrder
+  targetVersion?: Prisma.SortOrderInput | Prisma.SortOrder
   mqttSecret?: Prisma.SortOrder
   name?: Prisma.SortOrder
   location?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -441,6 +482,9 @@ export type DeviceScalarWhereWithAggregatesInput = {
   NOT?: Prisma.DeviceScalarWhereWithAggregatesInput | Prisma.DeviceScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Device"> | string
   serialNumber?: Prisma.StringWithAggregatesFilter<"Device"> | string
+  uid?: Prisma.StringNullableWithAggregatesFilter<"Device"> | string | null
+  firmwareVersion?: Prisma.IntNullableWithAggregatesFilter<"Device"> | number | null
+  targetVersion?: Prisma.IntNullableWithAggregatesFilter<"Device"> | number | null
   mqttSecret?: Prisma.StringWithAggregatesFilter<"Device"> | string
   name?: Prisma.StringWithAggregatesFilter<"Device"> | string
   location?: Prisma.StringNullableWithAggregatesFilter<"Device"> | string | null
@@ -463,6 +507,9 @@ export type DeviceScalarWhereWithAggregatesInput = {
 export type DeviceCreateInput = {
   id?: string
   serialNumber: string
+  uid?: string | null
+  firmwareVersion?: number | null
+  targetVersion?: number | null
   mqttSecret: string
   name: string
   location?: string | null
@@ -489,6 +536,9 @@ export type DeviceCreateInput = {
 export type DeviceUncheckedCreateInput = {
   id?: string
   serialNumber: string
+  uid?: string | null
+  firmwareVersion?: number | null
+  targetVersion?: number | null
   mqttSecret: string
   name: string
   location?: string | null
@@ -515,6 +565,9 @@ export type DeviceUncheckedCreateInput = {
 export type DeviceUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serialNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  uid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firmwareVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  targetVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   mqttSecret?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -541,6 +594,9 @@ export type DeviceUpdateInput = {
 export type DeviceUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serialNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  uid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firmwareVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  targetVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   mqttSecret?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -567,6 +623,9 @@ export type DeviceUncheckedUpdateInput = {
 export type DeviceCreateManyInput = {
   id?: string
   serialNumber: string
+  uid?: string | null
+  firmwareVersion?: number | null
+  targetVersion?: number | null
   mqttSecret: string
   name: string
   location?: string | null
@@ -589,6 +648,9 @@ export type DeviceCreateManyInput = {
 export type DeviceUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serialNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  uid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firmwareVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  targetVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   mqttSecret?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -610,6 +672,9 @@ export type DeviceUpdateManyMutationInput = {
 export type DeviceUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serialNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  uid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firmwareVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  targetVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   mqttSecret?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -642,6 +707,9 @@ export type DeviceOrderByRelationAggregateInput = {
 export type DeviceCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   serialNumber?: Prisma.SortOrder
+  uid?: Prisma.SortOrder
+  firmwareVersion?: Prisma.SortOrder
+  targetVersion?: Prisma.SortOrder
   mqttSecret?: Prisma.SortOrder
   name?: Prisma.SortOrder
   location?: Prisma.SortOrder
@@ -662,6 +730,8 @@ export type DeviceCountOrderByAggregateInput = {
 }
 
 export type DeviceAvgOrderByAggregateInput = {
+  firmwareVersion?: Prisma.SortOrder
+  targetVersion?: Prisma.SortOrder
   pricePerUnit?: Prisma.SortOrder
   minQuantity?: Prisma.SortOrder
   maxQuantity?: Prisma.SortOrder
@@ -672,6 +742,9 @@ export type DeviceAvgOrderByAggregateInput = {
 export type DeviceMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   serialNumber?: Prisma.SortOrder
+  uid?: Prisma.SortOrder
+  firmwareVersion?: Prisma.SortOrder
+  targetVersion?: Prisma.SortOrder
   mqttSecret?: Prisma.SortOrder
   name?: Prisma.SortOrder
   location?: Prisma.SortOrder
@@ -694,6 +767,9 @@ export type DeviceMaxOrderByAggregateInput = {
 export type DeviceMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   serialNumber?: Prisma.SortOrder
+  uid?: Prisma.SortOrder
+  firmwareVersion?: Prisma.SortOrder
+  targetVersion?: Prisma.SortOrder
   mqttSecret?: Prisma.SortOrder
   name?: Prisma.SortOrder
   location?: Prisma.SortOrder
@@ -714,6 +790,8 @@ export type DeviceMinOrderByAggregateInput = {
 }
 
 export type DeviceSumOrderByAggregateInput = {
+  firmwareVersion?: Prisma.SortOrder
+  targetVersion?: Prisma.SortOrder
   pricePerUnit?: Prisma.SortOrder
   minQuantity?: Prisma.SortOrder
   maxQuantity?: Prisma.SortOrder
@@ -859,6 +937,9 @@ export type DeviceUpdateOneRequiredWithoutAlertsNestedInput = {
 export type DeviceCreateWithoutOrganizationInput = {
   id?: string
   serialNumber: string
+  uid?: string | null
+  firmwareVersion?: number | null
+  targetVersion?: number | null
   mqttSecret: string
   name: string
   location?: string | null
@@ -884,6 +965,9 @@ export type DeviceCreateWithoutOrganizationInput = {
 export type DeviceUncheckedCreateWithoutOrganizationInput = {
   id?: string
   serialNumber: string
+  uid?: string | null
+  firmwareVersion?: number | null
+  targetVersion?: number | null
   mqttSecret: string
   name: string
   location?: string | null
@@ -938,6 +1022,9 @@ export type DeviceScalarWhereInput = {
   NOT?: Prisma.DeviceScalarWhereInput | Prisma.DeviceScalarWhereInput[]
   id?: Prisma.StringFilter<"Device"> | string
   serialNumber?: Prisma.StringFilter<"Device"> | string
+  uid?: Prisma.StringNullableFilter<"Device"> | string | null
+  firmwareVersion?: Prisma.IntNullableFilter<"Device"> | number | null
+  targetVersion?: Prisma.IntNullableFilter<"Device"> | number | null
   mqttSecret?: Prisma.StringFilter<"Device"> | string
   name?: Prisma.StringFilter<"Device"> | string
   location?: Prisma.StringNullableFilter<"Device"> | string | null
@@ -960,6 +1047,9 @@ export type DeviceScalarWhereInput = {
 export type DeviceCreateWithoutOperatorsInput = {
   id?: string
   serialNumber: string
+  uid?: string | null
+  firmwareVersion?: number | null
+  targetVersion?: number | null
   mqttSecret: string
   name: string
   location?: string | null
@@ -985,6 +1075,9 @@ export type DeviceCreateWithoutOperatorsInput = {
 export type DeviceUncheckedCreateWithoutOperatorsInput = {
   id?: string
   serialNumber: string
+  uid?: string | null
+  firmwareVersion?: number | null
+  targetVersion?: number | null
   mqttSecret: string
   name: string
   location?: string | null
@@ -1031,6 +1124,9 @@ export type DeviceUpdateManyWithWhereWithoutOperatorsInput = {
 export type DeviceCreateWithoutTelemetryInput = {
   id?: string
   serialNumber: string
+  uid?: string | null
+  firmwareVersion?: number | null
+  targetVersion?: number | null
   mqttSecret: string
   name: string
   location?: string | null
@@ -1056,6 +1152,9 @@ export type DeviceCreateWithoutTelemetryInput = {
 export type DeviceUncheckedCreateWithoutTelemetryInput = {
   id?: string
   serialNumber: string
+  uid?: string | null
+  firmwareVersion?: number | null
+  targetVersion?: number | null
   mqttSecret: string
   name: string
   location?: string | null
@@ -1097,6 +1196,9 @@ export type DeviceUpdateToOneWithWhereWithoutTelemetryInput = {
 export type DeviceUpdateWithoutTelemetryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serialNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  uid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firmwareVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  targetVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   mqttSecret?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1122,6 +1224,9 @@ export type DeviceUpdateWithoutTelemetryInput = {
 export type DeviceUncheckedUpdateWithoutTelemetryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serialNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  uid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firmwareVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  targetVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   mqttSecret?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1147,6 +1252,9 @@ export type DeviceUncheckedUpdateWithoutTelemetryInput = {
 export type DeviceCreateWithoutPaymentsInput = {
   id?: string
   serialNumber: string
+  uid?: string | null
+  firmwareVersion?: number | null
+  targetVersion?: number | null
   mqttSecret: string
   name: string
   location?: string | null
@@ -1172,6 +1280,9 @@ export type DeviceCreateWithoutPaymentsInput = {
 export type DeviceUncheckedCreateWithoutPaymentsInput = {
   id?: string
   serialNumber: string
+  uid?: string | null
+  firmwareVersion?: number | null
+  targetVersion?: number | null
   mqttSecret: string
   name: string
   location?: string | null
@@ -1213,6 +1324,9 @@ export type DeviceUpdateToOneWithWhereWithoutPaymentsInput = {
 export type DeviceUpdateWithoutPaymentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serialNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  uid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firmwareVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  targetVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   mqttSecret?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1238,6 +1352,9 @@ export type DeviceUpdateWithoutPaymentsInput = {
 export type DeviceUncheckedUpdateWithoutPaymentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serialNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  uid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firmwareVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  targetVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   mqttSecret?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1263,6 +1380,9 @@ export type DeviceUncheckedUpdateWithoutPaymentsInput = {
 export type DeviceCreateWithoutAlertsInput = {
   id?: string
   serialNumber: string
+  uid?: string | null
+  firmwareVersion?: number | null
+  targetVersion?: number | null
   mqttSecret: string
   name: string
   location?: string | null
@@ -1288,6 +1408,9 @@ export type DeviceCreateWithoutAlertsInput = {
 export type DeviceUncheckedCreateWithoutAlertsInput = {
   id?: string
   serialNumber: string
+  uid?: string | null
+  firmwareVersion?: number | null
+  targetVersion?: number | null
   mqttSecret: string
   name: string
   location?: string | null
@@ -1329,6 +1452,9 @@ export type DeviceUpdateToOneWithWhereWithoutAlertsInput = {
 export type DeviceUpdateWithoutAlertsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serialNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  uid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firmwareVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  targetVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   mqttSecret?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1354,6 +1480,9 @@ export type DeviceUpdateWithoutAlertsInput = {
 export type DeviceUncheckedUpdateWithoutAlertsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serialNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  uid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firmwareVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  targetVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   mqttSecret?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1379,6 +1508,9 @@ export type DeviceUncheckedUpdateWithoutAlertsInput = {
 export type DeviceCreateManyOrganizationInput = {
   id?: string
   serialNumber: string
+  uid?: string | null
+  firmwareVersion?: number | null
+  targetVersion?: number | null
   mqttSecret: string
   name: string
   location?: string | null
@@ -1400,6 +1532,9 @@ export type DeviceCreateManyOrganizationInput = {
 export type DeviceUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serialNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  uid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firmwareVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  targetVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   mqttSecret?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1425,6 +1560,9 @@ export type DeviceUpdateWithoutOrganizationInput = {
 export type DeviceUncheckedUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serialNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  uid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firmwareVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  targetVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   mqttSecret?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1450,6 +1588,9 @@ export type DeviceUncheckedUpdateWithoutOrganizationInput = {
 export type DeviceUncheckedUpdateManyWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serialNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  uid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firmwareVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  targetVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   mqttSecret?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1471,6 +1612,9 @@ export type DeviceUncheckedUpdateManyWithoutOrganizationInput = {
 export type DeviceUpdateWithoutOperatorsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serialNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  uid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firmwareVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  targetVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   mqttSecret?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1496,6 +1640,9 @@ export type DeviceUpdateWithoutOperatorsInput = {
 export type DeviceUncheckedUpdateWithoutOperatorsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serialNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  uid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firmwareVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  targetVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   mqttSecret?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1521,6 +1668,9 @@ export type DeviceUncheckedUpdateWithoutOperatorsInput = {
 export type DeviceUncheckedUpdateManyWithoutOperatorsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   serialNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  uid?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  firmwareVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  targetVersion?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   mqttSecret?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1601,6 +1751,9 @@ export type DeviceCountOutputTypeCountAlertsArgs<ExtArgs extends runtime.Types.E
 export type DeviceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   serialNumber?: boolean
+  uid?: boolean
+  firmwareVersion?: boolean
+  targetVersion?: boolean
   mqttSecret?: boolean
   name?: boolean
   location?: boolean
@@ -1629,6 +1782,9 @@ export type DeviceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
 export type DeviceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   serialNumber?: boolean
+  uid?: boolean
+  firmwareVersion?: boolean
+  targetVersion?: boolean
   mqttSecret?: boolean
   name?: boolean
   location?: boolean
@@ -1652,6 +1808,9 @@ export type DeviceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
 export type DeviceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   serialNumber?: boolean
+  uid?: boolean
+  firmwareVersion?: boolean
+  targetVersion?: boolean
   mqttSecret?: boolean
   name?: boolean
   location?: boolean
@@ -1675,6 +1834,9 @@ export type DeviceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
 export type DeviceSelectScalar = {
   id?: boolean
   serialNumber?: boolean
+  uid?: boolean
+  firmwareVersion?: boolean
+  targetVersion?: boolean
   mqttSecret?: boolean
   name?: boolean
   location?: boolean
@@ -1694,7 +1856,7 @@ export type DeviceSelectScalar = {
   updatedAt?: boolean
 }
 
-export type DeviceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "serialNumber" | "mqttSecret" | "name" | "location" | "isActive" | "pricePerUnit" | "currency" | "unitLabel" | "minQuantity" | "maxQuantity" | "isOnline" | "lastSeenAt" | "currentTemp" | "stockLevel" | "isDoorOpen" | "organizationId" | "createdAt" | "updatedAt", ExtArgs["result"]["device"]>
+export type DeviceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "serialNumber" | "uid" | "firmwareVersion" | "targetVersion" | "mqttSecret" | "name" | "location" | "isActive" | "pricePerUnit" | "currency" | "unitLabel" | "minQuantity" | "maxQuantity" | "isOnline" | "lastSeenAt" | "currentTemp" | "stockLevel" | "isDoorOpen" | "organizationId" | "createdAt" | "updatedAt", ExtArgs["result"]["device"]>
 export type DeviceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   operators?: boolean | Prisma.Device$operatorsArgs<ExtArgs>
@@ -1722,6 +1884,9 @@ export type $DevicePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     serialNumber: string
+    uid: string | null
+    firmwareVersion: number | null
+    targetVersion: number | null
     mqttSecret: string
     name: string
     location: string | null
@@ -2169,6 +2334,9 @@ export interface Prisma__DeviceClient<T, Null = never, ExtArgs extends runtime.T
 export interface DeviceFieldRefs {
   readonly id: Prisma.FieldRef<"Device", 'String'>
   readonly serialNumber: Prisma.FieldRef<"Device", 'String'>
+  readonly uid: Prisma.FieldRef<"Device", 'String'>
+  readonly firmwareVersion: Prisma.FieldRef<"Device", 'Int'>
+  readonly targetVersion: Prisma.FieldRef<"Device", 'Int'>
   readonly mqttSecret: Prisma.FieldRef<"Device", 'String'>
   readonly name: Prisma.FieldRef<"Device", 'String'>
   readonly location: Prisma.FieldRef<"Device", 'String'>

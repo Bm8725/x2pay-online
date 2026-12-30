@@ -65,7 +65,8 @@ export const ModelName = {
   LegalDocument: 'LegalDocument',
   HardwareVersion: 'HardwareVersion',
   HardwareOrder: 'HardwareOrder',
-  HardwareOrderItem: 'HardwareOrderItem'
+  HardwareOrderItem: 'HardwareOrderItem',
+  FirmwareRelease: 'FirmwareRelease'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -176,6 +177,9 @@ export type VivaAccountScalarFieldEnum = (typeof VivaAccountScalarFieldEnum)[key
 export const DeviceScalarFieldEnum = {
   id: 'id',
   serialNumber: 'serialNumber',
+  uid: 'uid',
+  firmwareVersion: 'firmwareVersion',
+  targetVersion: 'targetVersion',
   mqttSecret: 'mqttSecret',
   name: 'name',
   location: 'location',
@@ -334,6 +338,21 @@ export const HardwareOrderItemScalarFieldEnum = {
 } as const
 
 export type HardwareOrderItemScalarFieldEnum = (typeof HardwareOrderItemScalarFieldEnum)[keyof typeof HardwareOrderItemScalarFieldEnum]
+
+
+export const FirmwareReleaseScalarFieldEnum = {
+  id: 'id',
+  version: 'version',
+  versionName: 'versionName',
+  filePath: 'filePath',
+  fileSize: 'fileSize',
+  crc32: 'crc32',
+  notes: 'notes',
+  isLatest: 'isLatest',
+  createdAt: 'createdAt'
+} as const
+
+export type FirmwareReleaseScalarFieldEnum = (typeof FirmwareReleaseScalarFieldEnum)[keyof typeof FirmwareReleaseScalarFieldEnum]
 
 
 export const SortOrder = {

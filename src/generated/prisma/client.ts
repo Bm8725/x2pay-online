@@ -116,3 +116,8 @@ export type HardwareOrder = Prisma.HardwareOrderModel
  * 
  */
 export type HardwareOrderItem = Prisma.HardwareOrderItemModel
+/**
+ * Model FirmwareRelease
+ * 
+ */
+export type FirmwareRelease = Prisma.FirmwareReleaseModel

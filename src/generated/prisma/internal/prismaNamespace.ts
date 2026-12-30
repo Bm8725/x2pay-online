@@ -411,7 +411,8 @@ export const ModelName = {
   LegalDocument: 'LegalDocument',
   HardwareVersion: 'HardwareVersion',
   HardwareOrder: 'HardwareOrder',
-  HardwareOrderItem: 'HardwareOrderItem'
+  HardwareOrderItem: 'HardwareOrderItem',
+  FirmwareRelease: 'FirmwareRelease'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -427,7 +428,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "organization" | "user" | "account" | "session" | "verificationToken" | "vivaAccount" | "device" | "telemetryLog" | "payment" | "alert" | "contactMessage" | "legalDocument" | "hardwareVersion" | "hardwareOrder" | "hardwareOrderItem"
+    modelProps: "organization" | "user" | "account" | "session" | "verificationToken" | "vivaAccount" | "device" | "telemetryLog" | "payment" | "alert" | "contactMessage" | "legalDocument" | "hardwareVersion" | "hardwareOrder" | "hardwareOrderItem" | "firmwareRelease"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1541,6 +1542,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    FirmwareRelease: {
+      payload: Prisma.$FirmwareReleasePayload<ExtArgs>
+      fields: Prisma.FirmwareReleaseFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FirmwareReleaseFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FirmwareReleasePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FirmwareReleaseFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FirmwareReleasePayload>
+        }
+        findFirst: {
+          args: Prisma.FirmwareReleaseFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FirmwareReleasePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FirmwareReleaseFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FirmwareReleasePayload>
+        }
+        findMany: {
+          args: Prisma.FirmwareReleaseFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FirmwareReleasePayload>[]
+        }
+        create: {
+          args: Prisma.FirmwareReleaseCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FirmwareReleasePayload>
+        }
+        createMany: {
+          args: Prisma.FirmwareReleaseCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FirmwareReleaseCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FirmwareReleasePayload>[]
+        }
+        delete: {
+          args: Prisma.FirmwareReleaseDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FirmwareReleasePayload>
+        }
+        update: {
+          args: Prisma.FirmwareReleaseUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FirmwareReleasePayload>
+        }
+        deleteMany: {
+          args: Prisma.FirmwareReleaseDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FirmwareReleaseUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FirmwareReleaseUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FirmwareReleasePayload>[]
+        }
+        upsert: {
+          args: Prisma.FirmwareReleaseUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FirmwareReleasePayload>
+        }
+        aggregate: {
+          args: Prisma.FirmwareReleaseAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFirmwareRelease>
+        }
+        groupBy: {
+          args: Prisma.FirmwareReleaseGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FirmwareReleaseGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FirmwareReleaseCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FirmwareReleaseCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1672,6 +1747,9 @@ export type VivaAccountScalarFieldEnum = (typeof VivaAccountScalarFieldEnum)[key
 export const DeviceScalarFieldEnum = {
   id: 'id',
   serialNumber: 'serialNumber',
+  uid: 'uid',
+  firmwareVersion: 'firmwareVersion',
+  targetVersion: 'targetVersion',
   mqttSecret: 'mqttSecret',
   name: 'name',
   location: 'location',
@@ -1830,6 +1908,21 @@ export const HardwareOrderItemScalarFieldEnum = {
 } as const
 
 export type HardwareOrderItemScalarFieldEnum = (typeof HardwareOrderItemScalarFieldEnum)[keyof typeof HardwareOrderItemScalarFieldEnum]
+
+
+export const FirmwareReleaseScalarFieldEnum = {
+  id: 'id',
+  version: 'version',
+  versionName: 'versionName',
+  filePath: 'filePath',
+  fileSize: 'fileSize',
+  crc32: 'crc32',
+  notes: 'notes',
+  isLatest: 'isLatest',
+  createdAt: 'createdAt'
+} as const
+
+export type FirmwareReleaseScalarFieldEnum = (typeof FirmwareReleaseScalarFieldEnum)[keyof typeof FirmwareReleaseScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -2205,6 +2298,7 @@ export type GlobalOmitConfig = {
   hardwareVersion?: Prisma.HardwareVersionOmit
   hardwareOrder?: Prisma.HardwareOrderOmit
   hardwareOrderItem?: Prisma.HardwareOrderItemOmit
+  firmwareRelease?: Prisma.FirmwareReleaseOmit
 }
 
 /* Types for Logging */

@@ -146,42 +146,47 @@ model VivaAccount {
 // ==================== 3. APARATE IOT & TELEMETRIE ====================
 
 model Device {
-  id             String   @id @default(cuid())
-  serialNumber   String   @unique // Username-ul MQTT în EMQX (ex: "x2p-001")
-  mqttSecret     String   // Parola MQTT verificată de /api/iot/auth
-  name           String   // Ex: "Dozator Piața Mare"
-  location       String?
-  isActive       Boolean  @default(true)
+  id              String    @id @default(cuid())
+  serialNumber    String    @unique // Seria aparatului (ex: "x2q013")
+  uid             String?   @unique // UID cip STM32 (ex: "51FF72067280485117171167")
+  firmwareVersion Int?      // Versiunea curenta raportata de aparat (ex: 13)
+  targetVersion   Int?      // Optional: versiune tinta pentru update fortat pe acest aparat
+  mqttSecret      String    // Parola MQTT verificată de /api/iot/auth
+  name            String    // Ex: "Dozator Piața Mare"
+  location        String?
+  isActive        Boolean   @default(true)
 
   // Configurare produs & preț
-  pricePerUnit   Decimal  @db.Decimal(10, 2) // Ex: 6.50
-  currency       String   @default("RON")    // RON, EUR, HUF
-  unitLabel      String   @default("Litru")  // Litru, Porție, etc.
-  minQuantity    Decimal  @default(0.5) @db.Decimal(10, 2)
-  maxQuantity    Decimal  @default(5.0) @db.Decimal(10, 2)
+  pricePerUnit    Decimal   @db.Decimal(10, 2) // Ex: 6.50
+  currency        String    @default("RON")    // RON, EUR, HUF
+  unitLabel       String    @default("Litru")  // Litru, Porție, etc.
+  minQuantity     Decimal   @default(0.5) @db.Decimal(10, 2)
+  maxQuantity     Decimal   @default(5.0) @db.Decimal(10, 2)
 
   // Stare live (actualizată din webhook-ul EMQX)
-  isOnline       Boolean   @default(false)
-  lastSeenAt     DateTime?
-  currentTemp    Decimal?  @db.Decimal(5, 2)  // Ex: 3.80 °C
-  stockLevel     Int?      // Procent (0-100) sau litri rămași
-  isDoorOpen     Boolean   @default(false)
+  isOnline        Boolean   @default(false)
+  lastSeenAt      DateTime?
+  currentTemp     Decimal?  @db.Decimal(5, 2)  // Ex: 3.80 °C
+  stockLevel      Int?      // Procent (0-100) sau litri rămași
+  isDoorOpen      Boolean   @default(false)
 
-  organizationId String
-  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  organizationId  String
+  organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
 
   // Operatorii care au acces la acest aparat
-  operators      User[]   @relation("DeviceOperators")
+  operators       User[]    @relation("DeviceOperators")
 
-  payments       Payment[]
-  telemetry      TelemetryLog[]
-  alerts         Alert[]
+  payments        Payment[]
+  telemetry       TelemetryLog[]
+  alerts          Alert[]
 
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
 
   @@index([organizationId])
 }
+
+
 
 model TelemetryLog {
   id          String   @id @default(cuid())
@@ -344,7 +349,7 @@ model HardwareOrder {
     confirmToken     String?     @unique @default(cuid())
   emailConfirmedAt DateTime?
 }
-
+// ==================== hardware ====================
 model HardwareOrderItem {
   id          String        @id @default(cuid())
   orderId     String
@@ -355,4 +360,18 @@ model HardwareOrderItem {
   unitPrice   Decimal       @db.Decimal(10, 2)
   quantity    Int
   totalPrice  Decimal       @db.Decimal(10, 2)
+}
+
+
+
+model FirmwareRelease {
+  id          String   @id @default(cuid())
+  version     Int      @unique // ex: 14 (corespunde cu FW_VERSION)
+  versionName String   // ex: "v0.14 (build 20261230)"
+  filePath    String   // ex: "firmware/x2qsmart_v14.bin"
+  fileSize    Int      // dimensiunea in octeti a .bin-ului brut
+  crc32       String   // CRC32 hex al binarului brut
+  notes       String?  // descriere modificari
+  isLatest    Boolean  @default(false)
+  createdAt   DateTime @default(now())
 }
