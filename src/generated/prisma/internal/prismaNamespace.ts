@@ -1915,6 +1915,7 @@ export const FirmwareReleaseScalarFieldEnum = {
   version: 'version',
   versionName: 'versionName',
   filePath: 'filePath',
+  binaryData: 'binaryData',
   fileSize: 'fileSize',
   crc32: 'crc32',
   notes: 'notes',
@@ -2116,6 +2117,20 @@ export type EnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pris
  * Reference to a field of type 'OrderStatus[]'
  */
 export type ListEnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Bytes'
+ */
+export type BytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes'>
+    
+
+
+/**
+ * Reference to a field of type 'Bytes[]'
+ */
+export type ListBytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes[]'>
     
 
 

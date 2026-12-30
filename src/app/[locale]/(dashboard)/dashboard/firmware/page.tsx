@@ -28,6 +28,17 @@ export default async function FirmwareAdminPage({
       orderBy: { serialNumber: "asc" },
     }),
     prisma.firmwareRelease.findMany({
+      select: {
+        id: true,
+        version: true,
+        versionName: true,
+        filePath: true,
+        fileSize: true,
+        crc32: true,
+        notes: true,
+        isLatest: true,
+        createdAt: true,
+      },
       orderBy: { version: "desc" },
       take: 10,
     }),

@@ -1,7 +1,5 @@
 // PUNE IN: src/lib/fw.ts
 import crypto from "crypto";
-import { readFile } from "fs/promises";
-import path from "path";
 import { prisma } from "@/lib/prisma";
 import { buildOtaPackage } from "@/lib/ota-crypto";
 
@@ -21,12 +19,15 @@ export async function packageFor(serial: string, version: number) {
   if (!release) throw new Error("Versiune inexistenta");
 
   let bin: Buffer;
-  if (release.filePath.startsWith("https://")) {
+  if (release.binaryData) {
+    bin = Buffer.from(release.binaryData);
+  } else if (release.filePath?.startsWith("https://")) {
     const res = await fetch(release.filePath, { cache: "no-store" });
     if (!res.ok) throw new Error(`Nu pot citi binarul (${res.status})`);
     bin = Buffer.from(await res.arrayBuffer());
   } else {
-    bin = await readFile(path.join(process.cwd(), release.filePath));
+    throw new Error("Această versiune nu are fișierul binar salvat în baza de date.");
   }
+
   return buildOtaPackage(bin, version, device.uid);
 }

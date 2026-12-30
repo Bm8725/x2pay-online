@@ -41,6 +41,7 @@ export type FirmwareReleaseMinAggregateOutputType = {
   version: number | null
   versionName: string | null
   filePath: string | null
+  binaryData: runtime.Bytes | null
   fileSize: number | null
   crc32: string | null
   notes: string | null
@@ -53,6 +54,7 @@ export type FirmwareReleaseMaxAggregateOutputType = {
   version: number | null
   versionName: string | null
   filePath: string | null
+  binaryData: runtime.Bytes | null
   fileSize: number | null
   crc32: string | null
   notes: string | null
@@ -65,6 +67,7 @@ export type FirmwareReleaseCountAggregateOutputType = {
   version: number
   versionName: number
   filePath: number
+  binaryData: number
   fileSize: number
   crc32: number
   notes: number
@@ -89,6 +92,7 @@ export type FirmwareReleaseMinAggregateInputType = {
   version?: true
   versionName?: true
   filePath?: true
+  binaryData?: true
   fileSize?: true
   crc32?: true
   notes?: true
@@ -101,6 +105,7 @@ export type FirmwareReleaseMaxAggregateInputType = {
   version?: true
   versionName?: true
   filePath?: true
+  binaryData?: true
   fileSize?: true
   crc32?: true
   notes?: true
@@ -113,6 +118,7 @@ export type FirmwareReleaseCountAggregateInputType = {
   version?: true
   versionName?: true
   filePath?: true
+  binaryData?: true
   fileSize?: true
   crc32?: true
   notes?: true
@@ -212,6 +218,7 @@ export type FirmwareReleaseGroupByOutputType = {
   version: number
   versionName: string
   filePath: string
+  binaryData: runtime.Bytes | null
   fileSize: number
   crc32: string
   notes: string | null
@@ -247,6 +254,7 @@ export type FirmwareReleaseWhereInput = {
   version?: Prisma.IntFilter<"FirmwareRelease"> | number
   versionName?: Prisma.StringFilter<"FirmwareRelease"> | string
   filePath?: Prisma.StringFilter<"FirmwareRelease"> | string
+  binaryData?: Prisma.BytesNullableFilter<"FirmwareRelease"> | runtime.Bytes | null
   fileSize?: Prisma.IntFilter<"FirmwareRelease"> | number
   crc32?: Prisma.StringFilter<"FirmwareRelease"> | string
   notes?: Prisma.StringNullableFilter<"FirmwareRelease"> | string | null
@@ -259,6 +267,7 @@ export type FirmwareReleaseOrderByWithRelationInput = {
   version?: Prisma.SortOrder
   versionName?: Prisma.SortOrder
   filePath?: Prisma.SortOrder
+  binaryData?: Prisma.SortOrderInput | Prisma.SortOrder
   fileSize?: Prisma.SortOrder
   crc32?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -274,6 +283,7 @@ export type FirmwareReleaseWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.FirmwareReleaseWhereInput | Prisma.FirmwareReleaseWhereInput[]
   versionName?: Prisma.StringFilter<"FirmwareRelease"> | string
   filePath?: Prisma.StringFilter<"FirmwareRelease"> | string
+  binaryData?: Prisma.BytesNullableFilter<"FirmwareRelease"> | runtime.Bytes | null
   fileSize?: Prisma.IntFilter<"FirmwareRelease"> | number
   crc32?: Prisma.StringFilter<"FirmwareRelease"> | string
   notes?: Prisma.StringNullableFilter<"FirmwareRelease"> | string | null
@@ -286,6 +296,7 @@ export type FirmwareReleaseOrderByWithAggregationInput = {
   version?: Prisma.SortOrder
   versionName?: Prisma.SortOrder
   filePath?: Prisma.SortOrder
+  binaryData?: Prisma.SortOrderInput | Prisma.SortOrder
   fileSize?: Prisma.SortOrder
   crc32?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -306,6 +317,7 @@ export type FirmwareReleaseScalarWhereWithAggregatesInput = {
   version?: Prisma.IntWithAggregatesFilter<"FirmwareRelease"> | number
   versionName?: Prisma.StringWithAggregatesFilter<"FirmwareRelease"> | string
   filePath?: Prisma.StringWithAggregatesFilter<"FirmwareRelease"> | string
+  binaryData?: Prisma.BytesNullableWithAggregatesFilter<"FirmwareRelease"> | runtime.Bytes | null
   fileSize?: Prisma.IntWithAggregatesFilter<"FirmwareRelease"> | number
   crc32?: Prisma.StringWithAggregatesFilter<"FirmwareRelease"> | string
   notes?: Prisma.StringNullableWithAggregatesFilter<"FirmwareRelease"> | string | null
@@ -318,6 +330,7 @@ export type FirmwareReleaseCreateInput = {
   version: number
   versionName: string
   filePath: string
+  binaryData?: runtime.Bytes | null
   fileSize: number
   crc32: string
   notes?: string | null
@@ -330,6 +343,7 @@ export type FirmwareReleaseUncheckedCreateInput = {
   version: number
   versionName: string
   filePath: string
+  binaryData?: runtime.Bytes | null
   fileSize: number
   crc32: string
   notes?: string | null
@@ -342,6 +356,7 @@ export type FirmwareReleaseUpdateInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   versionName?: Prisma.StringFieldUpdateOperationsInput | string
   filePath?: Prisma.StringFieldUpdateOperationsInput | string
+  binaryData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   fileSize?: Prisma.IntFieldUpdateOperationsInput | number
   crc32?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -354,6 +369,7 @@ export type FirmwareReleaseUncheckedUpdateInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   versionName?: Prisma.StringFieldUpdateOperationsInput | string
   filePath?: Prisma.StringFieldUpdateOperationsInput | string
+  binaryData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   fileSize?: Prisma.IntFieldUpdateOperationsInput | number
   crc32?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -366,6 +382,7 @@ export type FirmwareReleaseCreateManyInput = {
   version: number
   versionName: string
   filePath: string
+  binaryData?: runtime.Bytes | null
   fileSize: number
   crc32: string
   notes?: string | null
@@ -378,6 +395,7 @@ export type FirmwareReleaseUpdateManyMutationInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   versionName?: Prisma.StringFieldUpdateOperationsInput | string
   filePath?: Prisma.StringFieldUpdateOperationsInput | string
+  binaryData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   fileSize?: Prisma.IntFieldUpdateOperationsInput | number
   crc32?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -390,6 +408,7 @@ export type FirmwareReleaseUncheckedUpdateManyInput = {
   version?: Prisma.IntFieldUpdateOperationsInput | number
   versionName?: Prisma.StringFieldUpdateOperationsInput | string
   filePath?: Prisma.StringFieldUpdateOperationsInput | string
+  binaryData?: Prisma.NullableBytesFieldUpdateOperationsInput | runtime.Bytes | null
   fileSize?: Prisma.IntFieldUpdateOperationsInput | number
   crc32?: Prisma.StringFieldUpdateOperationsInput | string
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -402,6 +421,7 @@ export type FirmwareReleaseCountOrderByAggregateInput = {
   version?: Prisma.SortOrder
   versionName?: Prisma.SortOrder
   filePath?: Prisma.SortOrder
+  binaryData?: Prisma.SortOrder
   fileSize?: Prisma.SortOrder
   crc32?: Prisma.SortOrder
   notes?: Prisma.SortOrder
@@ -419,6 +439,7 @@ export type FirmwareReleaseMaxOrderByAggregateInput = {
   version?: Prisma.SortOrder
   versionName?: Prisma.SortOrder
   filePath?: Prisma.SortOrder
+  binaryData?: Prisma.SortOrder
   fileSize?: Prisma.SortOrder
   crc32?: Prisma.SortOrder
   notes?: Prisma.SortOrder
@@ -431,6 +452,7 @@ export type FirmwareReleaseMinOrderByAggregateInput = {
   version?: Prisma.SortOrder
   versionName?: Prisma.SortOrder
   filePath?: Prisma.SortOrder
+  binaryData?: Prisma.SortOrder
   fileSize?: Prisma.SortOrder
   crc32?: Prisma.SortOrder
   notes?: Prisma.SortOrder
@@ -443,6 +465,10 @@ export type FirmwareReleaseSumOrderByAggregateInput = {
   fileSize?: Prisma.SortOrder
 }
 
+export type NullableBytesFieldUpdateOperationsInput = {
+  set?: runtime.Bytes | null
+}
+
 
 
 export type FirmwareReleaseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -450,6 +476,7 @@ export type FirmwareReleaseSelect<ExtArgs extends runtime.Types.Extensions.Inter
   version?: boolean
   versionName?: boolean
   filePath?: boolean
+  binaryData?: boolean
   fileSize?: boolean
   crc32?: boolean
   notes?: boolean
@@ -462,6 +489,7 @@ export type FirmwareReleaseSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   version?: boolean
   versionName?: boolean
   filePath?: boolean
+  binaryData?: boolean
   fileSize?: boolean
   crc32?: boolean
   notes?: boolean
@@ -474,6 +502,7 @@ export type FirmwareReleaseSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   version?: boolean
   versionName?: boolean
   filePath?: boolean
+  binaryData?: boolean
   fileSize?: boolean
   crc32?: boolean
   notes?: boolean
@@ -486,6 +515,7 @@ export type FirmwareReleaseSelectScalar = {
   version?: boolean
   versionName?: boolean
   filePath?: boolean
+  binaryData?: boolean
   fileSize?: boolean
   crc32?: boolean
   notes?: boolean
@@ -493,7 +523,7 @@ export type FirmwareReleaseSelectScalar = {
   createdAt?: boolean
 }
 
-export type FirmwareReleaseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "version" | "versionName" | "filePath" | "fileSize" | "crc32" | "notes" | "isLatest" | "createdAt", ExtArgs["result"]["firmwareRelease"]>
+export type FirmwareReleaseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "version" | "versionName" | "filePath" | "binaryData" | "fileSize" | "crc32" | "notes" | "isLatest" | "createdAt", ExtArgs["result"]["firmwareRelease"]>
 
 export type $FirmwareReleasePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "FirmwareRelease"
@@ -503,6 +533,7 @@ export type $FirmwareReleasePayload<ExtArgs extends runtime.Types.Extensions.Int
     version: number
     versionName: string
     filePath: string
+    binaryData: runtime.Bytes | null
     fileSize: number
     crc32: string
     notes: string | null
@@ -935,6 +966,7 @@ export interface FirmwareReleaseFieldRefs {
   readonly version: Prisma.FieldRef<"FirmwareRelease", 'Int'>
   readonly versionName: Prisma.FieldRef<"FirmwareRelease", 'String'>
   readonly filePath: Prisma.FieldRef<"FirmwareRelease", 'String'>
+  readonly binaryData: Prisma.FieldRef<"FirmwareRelease", 'Bytes'>
   readonly fileSize: Prisma.FieldRef<"FirmwareRelease", 'Int'>
   readonly crc32: Prisma.FieldRef<"FirmwareRelease", 'String'>
   readonly notes: Prisma.FieldRef<"FirmwareRelease", 'String'>

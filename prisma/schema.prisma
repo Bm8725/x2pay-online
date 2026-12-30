@@ -369,9 +369,11 @@ model FirmwareRelease {
   version     Int      @unique // ex: 14 (corespunde cu FW_VERSION)
   versionName String   // ex: "v0.14 (build 20261230)"
   filePath    String   // ex: "firmware/x2qsmart_v14.bin"
+   binaryData  Bytes?  
   fileSize    Int      // dimensiunea in octeti a .bin-ului brut
   crc32       String   // CRC32 hex al binarului brut
   notes       String?  // descriere modificari
   isLatest    Boolean  @default(false)
   createdAt   DateTime @default(now())
 }
+

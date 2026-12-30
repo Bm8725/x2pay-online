@@ -345,6 +345,7 @@ export const FirmwareReleaseScalarFieldEnum = {
   version: 'version',
   versionName: 'versionName',
   filePath: 'filePath',
+  binaryData: 'binaryData',
   fileSize: 'fileSize',
   crc32: 'crc32',
   notes: 'notes',
