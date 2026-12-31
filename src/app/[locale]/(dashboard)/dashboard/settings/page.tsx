@@ -19,7 +19,6 @@ const FIELDS = [
 
 const ROLE = { SUPER_ADMIN: "Super Admin", ORG_ADMIN: "Admin", OPERATOR: "Operator", USER: "User" } as const;
 const PER_PAGE = 10;
-const card = "rounded-2xl border border-[var(--line)] bg-[var(--card)] p-5";
 
 async function getUser() {
   const email = (await auth())?.user?.email;
@@ -108,7 +107,7 @@ export default async function SettingsPage({
     });
 
     revalidatePath(`/${locale}/dashboard`, "layout");
-    redirect(`/${locale}/dashboard/settings?saved=1&org=${orgId}`);
+    redirect(`/${locale}/dashboard/settings?saved=${Date.now()}&org=${orgId}`);
   }
 
   async function save(form: FormData) {
@@ -141,126 +140,173 @@ export default async function SettingsPage({
     });
 
     revalidatePath(`/${locale}/dashboard`, "layout");
-    redirect(`/${locale}/dashboard/settings?saved=1&org=${orgId}`);
+    redirect(`/${locale}/dashboard/settings?saved=${Date.now()}&org=${orgId}`);
   }
 
+  const stats = org
+    ? [
+        ["Sales, last 30 days", sales.map((r) => `${Number(r._sum.amount).toFixed(2)} ${r.currency}`).join(" + ") || "0"],
+        ["Devices online", `${org.devices.filter((d) => d.isOnline).length} / ${org.devices.length}`],
+        ["Team members", org.users.length],
+        ["Viva payments", org.vivaAccount?.isConnected ? "Connected" : "Not connected"],
+      ]
+    : [];
+  const complete = Math.round(((FIELDS.length - missing.length) / FIELDS.length) * 100);
+  const head = "border-b border-[var(--line)] px-5 py-3 font-semibold";
+
   return (
-    <div className="max-w-4xl space-y-4">
-      {saved && <p role="status" className="font-semibold text-green-600">Changes saved.</p>}
-
-      {!org && <h1 className="text-2xl font-bold">Settings</h1>}
-      {org && (
-        <>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <h1 className="text-2xl font-bold">{org.name}</h1>
-            <span className={`rounded-full px-3 py-1 text-sm font-medium text-white ${org.isActive ? "bg-green-700" : "bg-orange-700"}`}>
-              {org.isActive ? "Active company" : "Pending approval"}
+    <div className="w-full space-y-6">
+      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--line)] pb-4">
+        <div className="min-w-0">
+          <h1 className="truncate text-2xl font-bold">{org?.name ?? "Settings"}</h1>
+          <p className="text-sm text-[var(--muted)]">Company profile, team and account status</p>
+        </div>
+        {org && (
+          <div className="flex items-center gap-3">
+            <span className={`rounded-md px-3 py-1.5 text-sm font-semibold text-white ${org.isActive ? "bg-green-700" : "bg-orange-700"}`}>
+              {org.isActive ? "Active" : "Pending approval"}
             </span>
+            {isSuper && needsApproval && (
+              <form action={approve}>
+                <button type="submit" title="If there is no admin, the first user becomes Admin" className="rounded-md bg-green-700 px-4 py-1.5 text-sm font-bold text-white">
+                  Approve company
+                </button>
+              </form>
+            )}
           </div>
+        )}
+      </header>
 
-          {isSuper && needsApproval && (
-            <form action={approve} className={card}>
-              <p className="mb-3 text-sm">Approving activates the company. If it has no admin, its first user becomes Admin.</p>
-              <button type="submit" className="rounded-lg bg-green-700 px-5 py-2 font-bold text-white">Approve company</button>
-            </form>
-          )}
+      {saved && (
+        <div key={saved} role="status" className="toast fixed right-4 bottom-4 z-50 flex items-center gap-3 rounded-lg bg-green-700 px-5 py-3 font-semibold text-white shadow-xl">
+          <style>{`
+            .toast{animation:toast-in .4s ease-out,toast-out .4s ease-in 3.5s forwards}
+            .toast path{stroke-dasharray:24;stroke-dashoffset:24;animation:toast-check .5s ease-out .3s forwards}
+            @keyframes toast-in{from{opacity:0;transform:translateY(24px) scale(.95)}}
+            @keyframes toast-out{to{opacity:0;transform:translateY(24px);visibility:hidden}}
+            @keyframes toast-check{to{stroke-dashoffset:0}}
+            @media (prefers-reduced-motion:reduce){.toast{animation:toast-out 0s 4s forwards}.toast path{animation:none;stroke-dashoffset:0}}
+          `}</style>
+          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
+            <path d="M5 13l4 4L19 7" />
+          </svg>
+          Changes saved
+        </div>
+      )}
+      {isSuper && needsApproval && (
+        <p className="text-sm text-[var(--muted)]">Approving activates the company. If it has no admin, its first user becomes Admin.</p>
+      )}
 
-          {canEdit && (
-            <div className="grid gap-4 sm:grid-cols-3">
-              <div className={card}>
-                <p className="text-sm text-[var(--muted)]">Sales, last 30 days</p>
-                <p className="text-xl font-extrabold">
-                  {sales.map((r) => `${Number(r._sum.amount).toFixed(2)} ${r.currency}`).join(" + ") || "0"}
-                </p>
-              </div>
-              <div className={card}>
-                <p className="text-sm text-[var(--muted)]">Devices online</p>
-                <p className="text-xl font-extrabold">{org.devices.filter((d) => d.isOnline).length} / {org.devices.length}</p>
-              </div>
-              <div className={card}>
-                <p className="text-sm text-[var(--muted)]">Viva payments</p>
-                <p className="text-xl font-extrabold">{org.vivaAccount?.isConnected ? "Connected" : "Not connected"}</p>
-                {org.id === user.organizationId && !org.vivaAccount?.isConnected && (
-                  <Link href={"/dashboard/billing/viva-setup" as any} className="text-sm font-semibold text-[var(--accent)]">Connect Viva</Link>
-                )}
-              </div>
+      {canEdit && (
+        <dl className="grid gap-px overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 xl:grid-cols-4">
+          {stats.map(([label, value]) => (
+            <div key={label} className="bg-[var(--card)] px-5 py-4">
+              <dt className="text-sm text-[var(--muted)]">{label}</dt>
+              <dd className="mt-1 text-2xl font-bold">{value}</dd>
             </div>
-          )}
-
-          {canEdit && missing.length > 0 && (
-            <p className="rounded-xl border-2 border-[var(--accent)] p-4 text-sm">
-              Profile {Math.round(((FIELDS.length - missing.length) / FIELDS.length) * 100)}% complete. Missing: {missing.join(", ")}.
-            </p>
-          )}
-
-      <form key={org.id} action={save} className="rounded-2xl border border-[var(--line)] bg-[var(--card)] p-6 shadow-sm">
-        <fieldset disabled={!canEdit} className="grid gap-4 sm:grid-cols-2">
-          {FIELDS.map(([key, label]) => (
-            <label key={key} className="text-sm">
-              <span className="text-[var(--muted)]">{label}</span>
-              <input
-                name={key}
-                defaultValue={org[key] ?? ""}
-                required={key === "name"}
-                maxLength={200}
-                className="mt-1 w-full rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3 py-2 disabled:opacity-70"
-              />
-            </label>
           ))}
+        </dl>
+      )}
 
-          {isSuper && (
-            <label className="flex items-center gap-2 text-sm sm:col-span-2">
-              <input type="checkbox" name="isActive" defaultChecked={org.isActive} />
-              Company is active
-            </label>
-          )}
-
-          {canEdit && (
-            <button type="submit" className="rounded-lg bg-orange-700 px-5 py-2 font-bold text-white sm:col-span-2 sm:justify-self-start">
-              Save changes
-            </button>
-          )}
-        </fieldset>
-
-        {!canEdit && <p className="mt-4 text-sm text-[var(--muted)]">Only an admin can edit these details.</p>}
-      </form>
-
-          {canEdit && (
-            <section className={card}>
-              <h2 className="mb-2 font-bold">Team ({org.users.length})</h2>
-              <ul className="space-y-2 text-sm">
-                {org.users.map((u) => (
-                  <li key={u.id} className="flex flex-wrap justify-between gap-2">
-                    <span className="font-semibold">{u.name || u.email}</span>
-                    <span className="text-[var(--muted)]">{u.email}</span>
-                    <span>{ROLE[u.role]}</span>
-                  </li>
+      {org && (
+        <div className="grid items-start gap-6 xl:grid-cols-3">
+          <section className="rounded-lg border border-[var(--line)] bg-[var(--card)] xl:col-span-2">
+            <h2 className={head}>Company details</h2>
+            <form key={org.id} action={save} className="p-5">
+              <fieldset disabled={!canEdit} className="grid gap-4 md:grid-cols-2">
+                {FIELDS.map(([key, label]) => (
+                  <label key={key} className="text-sm font-medium">
+                    {label}
+                    <input
+                      name={key}
+                      defaultValue={org[key] ?? ""}
+                      required={key === "name"}
+                      maxLength={200}
+                      className="mt-1 w-full rounded-md border border-[var(--line)] bg-[var(--bg)] px-3 py-2 font-normal disabled:opacity-70"
+                    />
+                  </label>
                 ))}
-              </ul>
-            </section>
+                {isSuper && (
+                  <label className="flex items-center gap-2 text-sm md:col-span-2">
+                    <input type="checkbox" name="isActive" defaultChecked={org.isActive} />
+                    Company is active
+                  </label>
+                )}
+                {canEdit && (
+                  <div className="flex justify-end border-t border-[var(--line)] pt-4 md:col-span-2">
+                    <button type="submit" className="rounded-md bg-orange-700 px-6 py-2 text-sm font-bold text-white transition hover:bg-orange-800 active:scale-95">Save changes</button>
+                  </div>
+                )}
+              </fieldset>
+              {!canEdit && <p className="mt-4 text-sm text-[var(--muted)]">Only an admin can edit these details.</p>}
+            </form>
+          </section>
+
+          {canEdit && (
+            <aside className="space-y-6">
+              <section className="rounded-lg border border-[var(--line)] bg-[var(--card)]">
+                <h2 className={head}>Profile completion</h2>
+                <div className="space-y-3 p-5 text-sm">
+                  <p className="text-2xl font-bold">{complete}%</p>
+                  <progress value={complete} max={100} aria-label="Profile completion" className="h-2 w-full accent-orange-700" />
+                  <p className="text-[var(--muted)]">{missing.length ? `Missing: ${missing.join(", ")}` : "All details are filled in."}</p>
+                  {org.id === user.organizationId && !org.vivaAccount?.isConnected && (
+                    <Link href={"/dashboard/billing/viva-setup" as any} className="inline-block font-semibold text-[var(--accent)]">Connect Viva</Link>
+                  )}
+                </div>
+              </section>
+
+              <section className="rounded-lg border border-[var(--line)] bg-[var(--card)]">
+                <h2 className={head}>Team</h2>
+                <ul className="divide-y divide-[var(--line)] text-sm">
+                  {org.users.map((u) => (
+                    <li key={u.id} className="flex items-center justify-between gap-3 px-5 py-3">
+                      <div className="min-w-0">
+                        <p className="truncate font-semibold">{u.name || u.email}</p>
+                        <p className="truncate text-[var(--muted)]">{u.email}</p>
+                      </div>
+                      <span className="shrink-0 rounded-md border border-[var(--line)] px-2 py-1 text-xs font-semibold">{ROLE[u.role]}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </aside>
           )}
-        </>
+        </div>
       )}
 
       {isSuper && (
-        <section className={card}>
-          <h2 className="mb-3 font-bold">All companies ({count})</h2>
-          <form className="mb-3 flex gap-2">
-            <input name="q" defaultValue={q} placeholder="Search by name" aria-label="Search by name" className="min-w-0 flex-1 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-sm" />
-            <button type="submit" className="rounded-lg border border-[var(--line)] px-4 font-semibold">Search</button>
-          </form>
-          <ul className="divide-y divide-[var(--line)] text-sm">
-            {orgs.map((o) => (
-              <li key={o.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                <span className="font-semibold">{o.name}</span>
-                <span className={o.isActive ? "text-green-600" : "font-bold text-[var(--accent)]"}>{o.isActive ? "Active" : "Pending"}</span>
-                <Link href={`/dashboard/settings?org=${o.id}` as any} className="font-semibold text-[var(--accent)]">Manage</Link>
-              </li>
-            ))}
-          </ul>
-          <nav className="mt-3 flex justify-between text-sm">
+        <section className="rounded-lg border border-[var(--line)] bg-[var(--card)]">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] px-5 py-3">
+            <h2 className="font-semibold">All companies ({count})</h2>
+            <form className="flex gap-2">
+              <input name="q" defaultValue={q} placeholder="Search by name" aria-label="Search by name" className="min-w-0 rounded-md border border-[var(--line)] bg-[var(--bg)] px-3 py-1.5 text-sm" />
+              <button type="submit" className="rounded-md border border-[var(--line)] px-4 text-sm font-semibold">Search</button>
+            </form>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm whitespace-nowrap">
+              <thead className="text-[var(--muted)]">
+                <tr>{["Company", "VAT number", "City", "Status", ""].map((h, i) => <th key={i} className="px-5 py-2 font-medium">{h}</th>)}</tr>
+              </thead>
+              <tbody>
+                {orgs.map((o) => (
+                  <tr key={o.id} className={`border-t border-[var(--line)] ${o.id === org?.id ? "bg-[var(--bg)]" : ""}`}>
+                    <td className="px-5 py-3 font-semibold">{o.name}</td>
+                    <td className="px-5">{o.vatNumber || "-"}</td>
+                    <td className="px-5">{o.city || "-"}</td>
+                    <td className={`px-5 font-semibold ${o.isActive ? "text-green-600" : "text-[var(--accent)]"}`}>{o.isActive ? "Active" : "Pending"}</td>
+                    <td className="px-5 text-right">
+                      <Link href={`/dashboard/settings?org=${o.id}` as any} className="font-semibold text-[var(--accent)]">Manage</Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <nav className="flex items-center justify-between border-t border-[var(--line)] px-5 py-3 text-sm">
             {page > 1 ? <Link href={listUrl(page - 1) as any}>Previous</Link> : <span />}
-            <span>Page {page} of {pages}</span>
+            <span className="text-[var(--muted)]">Page {page} of {pages}</span>
             {page < pages ? <Link href={listUrl(page + 1) as any}>Next</Link> : <span />}
           </nav>
         </section>
