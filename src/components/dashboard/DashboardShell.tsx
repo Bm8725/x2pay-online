@@ -19,13 +19,21 @@ const ROLE_LABEL: Record<Role, string> = {
   USER: "User",
 };
 
-type Props = { locale: string; role: Role; name: string; children: React.ReactNode };
+type Props = {
+  locale: string;
+  role: Role;
+  name: string;
+  email?: string | null;
+  image?: string | null;
+  children: React.ReactNode;
+};
 
-export function DashboardShell({ locale, role, name, children }: Props) {
+export function DashboardShell({ locale, role, name, email, image, children }: Props) {
   const pathname = usePathname();
   const t = useTranslations("Dashboard");
   const [dark, setDark] = useState(false);
   const [open, setOpen] = useState(false);
+  const [imgError, setImgError] = useState(false);
   const items = MODULES.filter((m) => m.roles.includes(role));
 
   useEffect(() => {
@@ -34,6 +42,8 @@ export function DashboardShell({ locale, role, name, children }: Props) {
   }, []);
 
   useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => setImgError(false), [image]);
 
   const toggle = () => {
     localStorage.setItem("x2pay-theme", dark ? "light" : "dark");
@@ -137,18 +147,38 @@ export function DashboardShell({ locale, role, name, children }: Props) {
       </aside>
 
       <div className="min-w-0 flex-1">
-        <header className="flex h-16 items-center gap-3 border-b border-[var(--line)] bg-[var(--card)] px-4 md:px-8">
+        <header className="flex min-h-24 items-center gap-3 border-b border-[var(--line)] bg-[var(--card)] px-4 py-3 md:px-8">
           <button
             type="button"
             onClick={() => setOpen(true)}
             aria-label={t("openMenu")}
-            className="rounded-lg border border-[var(--line)] p-2 md:hidden"
+            className="shrink-0 rounded-lg border border-[var(--line)] p-2 md:hidden"
           >
             <Menu className="h-5 w-5" />
           </button>
-          <div className="min-w-0">
-            <p className="truncate font-semibold">{name}</p>
-            <p className="text-xs text-[var(--muted)]">{ROLE_LABEL[role]}</p>
+
+          <div className="ml-auto flex min-w-0 items-center gap-3 md:gap-4">
+            <div className="min-w-0 text-right">
+              <p className="truncate text-lg font-bold md:text-2xl">{name}</p>
+              {email && <p className="truncate text-sm text-[var(--muted)] md:text-base">{email}</p>}
+              <span className="mt-1 inline-block rounded-md bg-orange-700 px-3 py-1 text-base font-extrabold text-white md:text-lg">
+                {ROLE_LABEL[role]}
+              </span>
+            </div>
+
+            {image && !imgError ? (
+              <img
+                src={image}
+                alt=""
+                referrerPolicy="no-referrer"
+                onError={() => setImgError(true)}
+                className="h-14 w-14 shrink-0 rounded-full border-2 border-[var(--accent)] object-cover md:h-16 md:w-16"
+              />
+            ) : (
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-orange-600 text-2xl font-bold text-white md:h-16 md:w-16">
+                {(name || email || "?").charAt(0).toUpperCase()}
+              </div>
+            )}
           </div>
         </header>
         <main className="p-4 md:p-8">{children}</main>
