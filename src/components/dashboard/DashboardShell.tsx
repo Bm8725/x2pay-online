@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Link, usePathname } from "@/i18n/routing";
-import { signOut } from "next-auth/react";
+import { getSession, signOut } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import { LogOut, Menu, Moon, Sun, X, Globe, ExternalLink } from "lucide-react";
 import { MODULES, type Role } from "./modules";
@@ -28,12 +28,15 @@ type Props = {
   children: React.ReactNode;
 };
 
-export function DashboardShell({ locale, role, name, email, image, children }: Props) {
+export function DashboardShell({ locale, role, name, email: emailProp, image: imageProp, children }: Props) {
   const pathname = usePathname();
   const t = useTranslations("Dashboard");
   const [dark, setDark] = useState(false);
   const [open, setOpen] = useState(false);
   const [imgError, setImgError] = useState(false);
+  const [user, setUser] = useState<{ email?: string | null; image?: string | null } | null>(null);
+  const email = user?.email ?? emailProp;
+  const image = user?.image ?? imageProp;
   const items = MODULES.filter((m) => m.roles.includes(role));
 
   useEffect(() => {
@@ -44,6 +47,10 @@ export function DashboardShell({ locale, role, name, email, image, children }: P
   useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => setImgError(false), [image]);
+
+  useEffect(() => {
+    getSession().then((s) => setUser(s?.user ?? null));
+  }, []);
 
   const toggle = () => {
     localStorage.setItem("x2pay-theme", dark ? "light" : "dark");
