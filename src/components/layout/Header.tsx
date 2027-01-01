@@ -1,12 +1,15 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getSession, signOut } from "next-auth/react";
 import type { Session } from "next-auth";
 import { useLocale, useTranslations } from "next-intl";
-import { Menu, X, ChevronDown, Info, Mail, ArrowRight, LogOut, ShoppingBag } from "lucide-react";
+import {
+  Menu, X, ChevronDown, Info, Mail, ArrowRight, LogOut, ShoppingBag,
+  Banknote, Building2, Coffee, Car, Milk, QrCode, ShoppingBasket, Zap, type LucideIcon,
+} from "lucide-react";
 import { LocaleFlag } from "@/components/ui/LocaleFlag";
 import { getCart } from "@/lib/cart";
 
@@ -16,14 +19,9 @@ const LOCALES = [
   { code: "hu", label: "Magyar" },
 ] as const;
 
-const DESKTOP_LINKS = [
-  { key: "home", href: "" },
-  { key: "about", href: "/about" },
-  { key: "pricing", href: "/pricing" },
-  { key: "contact", href: "/contact" },
-] as const;
-
 const MOBILE_DRAWER_LINKS = [
+  { key: "home", href: "", icon: Building2 },
+  { key: "pricing", href: "/pricing", icon: Banknote },
   { key: "about", href: "/about", icon: Info },
   { key: "contact", href: "/contact", icon: Mail },
 ] as const;
@@ -41,6 +39,138 @@ function Avatar({ user }: { user: NonNullable<Session["user"]> }) {
   );
 }
 
+/* ===== Meniu desktop cu panouri la hover ===== */
+type L = { ro: string; en: string; hu: string };
+type Item = { icon: LucideIcon; href: string; title: L; text: L };
+type Menu = { id: string; label: L; href?: string; items?: Item[]; promo?: { title: L; cta: L; href: string } };
+
+const MENUS: Menu[] = [
+  {
+    id: "product",
+    label: { ro: "Produs", en: "Product", hu: "Termék" },
+    items: [
+      { icon: QrCode, href: "/about", title: { ro: "Plată prin QR", en: "QR payments", hu: "QR fizetés" },
+        text: { ro: "Clientul scanează și plătește", en: "Customers scan and pay", hu: "Beolvas és fizet" } },
+      { icon: ShoppingBasket, href: "/about", title: { ro: "MDB cashless", en: "MDB cashless", hu: "MDB cashless" },
+        text: { ro: "Pentru automate de vânzare", en: "For vending machines", hu: "Árusító automatákhoz" } },
+      { icon: Banknote, href: "/about", title: { ro: "Acceptor SSP", en: "SSP acceptor", hu: "SSP elfogadó" },
+        text: { ro: "În locul cititorului de bancnote", en: "Replaces the note reader", hu: "A bankjegyolvasó helyett" } },
+      { icon: Zap, href: "/about", title: { ro: "Impulsuri", en: "Pulse", hu: "Impulzus" },
+        text: { ro: "Pentru aparate mai vechi", en: "For older machines", hu: "Régebbi gépekhez" } },
+    ],
+    promo: { title: { ro: "Modulul x2qsmart", en: "The x2qsmart module", hu: "Az x2qsmart modul" },
+             cta: { ro: "Vezi prețurile", en: "See pricing", hu: "Árak" }, href: "/pricing" },
+  },
+  {
+    id: "solutions",
+    label: { ro: "Soluții", en: "Solutions", hu: "Megoldások" },
+    items: [
+      { icon: Coffee, href: "/contact", title: { ro: "Cafea", en: "Coffee", hu: "Kávé" },
+        text: { ro: "Automate de cafea", en: "Coffee machines", hu: "Kávéautomaták" } },
+      { icon: Milk, href: "/contact", title: { ro: "Lapte", en: "Milk", hu: "Tej" },
+        text: { ro: "Dozatoare de lapte", en: "Milk dispensers", hu: "Tejautomaták" } },
+      { icon: ShoppingBasket, href: "/contact", title: { ro: "Vending", en: "Vending", hu: "Vending" },
+        text: { ro: "Snack și băuturi", en: "Snacks and drinks", hu: "Snack és ital" } },
+      { icon: Car, href: "/contact", title: { ro: "Spălătorii", en: "Car wash", hu: "Autómosó" },
+        text: { ro: "Spălătorii self-service", en: "Self-service car wash", hu: "Önkiszolgáló mosó" } },
+    ],
+    promo: { title: { ro: "Ai alt tip de aparat?", en: "A different machine?", hu: "Más típusú gép?" },
+             cta: { ro: "Scrie-ne", en: "Talk to us", hu: "Írj nekünk" }, href: "/contact" },
+  },
+  { id: "pricing", label: { ro: "Prețuri", en: "Pricing", hu: "Árak" }, href: "/pricing" },
+  {
+    id: "company",
+    label: { ro: "Companie", en: "Company", hu: "Cég" },
+    items: [
+      { icon: Building2, href: "/about", title: { ro: "Despre noi", en: "About us", hu: "Rólunk" },
+        text: { ro: "Cine este x2pay", en: "Who we are", hu: "Kik vagyunk" } },
+      { icon: Mail, href: "/contact", title: { ro: "Contact", en: "Contact", hu: "Kapcsolat" },
+        text: { ro: "Vânzări și suport", en: "Sales and support", hu: "Értékesítés és támogatás" } },
+    ],
+  },
+];
+
+function DesktopNav() {
+  const locale = useLocale() as keyof L;
+  const pathname = usePathname();
+  const [open, setOpen] = useState<string | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  const show = (id: string | null) => { clearTimeout(timer.current); setOpen(id); };
+  const hideSoon = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(null), 150); };
+
+  useEffect(() => { setOpen(null); }, [pathname]);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const active = MENUS.find((m) => m.id === open && m.items);
+  const pill = "flex items-center gap-1 rounded-full px-4 py-1.5 text-sm font-medium transition";
+
+  return (
+    <nav
+      className="hidden items-center gap-1 lg:flex"
+      onMouseLeave={hideSoon}
+      onKeyDown={(e) => e.key === "Escape" && setOpen(null)}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && hideSoon()}
+    >
+      {MENUS.map((m) =>
+        m.href ? (
+          <Link key={m.id} href={`/${locale}${m.href}`} onMouseEnter={() => show(null)} onFocus={() => show(null)}
+            className={`${pill} text-gray-700 hover:bg-gray-100`}>
+            {m.label[locale]}
+          </Link>
+        ) : (
+          <button key={m.id} type="button" aria-expanded={open === m.id}
+            onMouseEnter={() => show(m.id)} onFocus={() => show(m.id)} onClick={() => show(m.id)}
+            className={`${pill} ${open === m.id ? "bg-gray-100 text-ink" : "text-gray-700"}`}>
+            {m.label[locale]}
+            <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open === m.id ? "rotate-180" : ""}`} />
+          </button>
+        )
+      )}
+
+      {active && (
+        <>
+          <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-20 bg-gray-900/15 transition-opacity duration-300 starting:opacity-0" />
+          <div className="absolute top-full right-0 left-0 z-50 pt-3" onMouseEnter={() => show(active.id)}>
+            <div key={active.id} className="relative overflow-hidden rounded-[2rem] border border-white/70 bg-white/70 p-4 shadow-2xl ring-1 shadow-gray-900/20 ring-gray-900/5 backdrop-blur-2xl backdrop-saturate-200 transition duration-300 ease-out motion-reduce:transition-none starting:-translate-y-3 starting:scale-[0.98] starting:opacity-0">
+              <div aria-hidden="true" className="bg-brand-gradient pointer-events-none absolute -top-24 -left-16 h-56 w-56 rounded-full opacity-20 blur-3xl" />
+              <div aria-hidden="true" className="bg-brand-red pointer-events-none absolute right-40 -bottom-28 h-56 w-56 rounded-full opacity-10 blur-3xl" />
+              <div className="relative flex gap-4">
+                <div className="grid flex-1 grid-cols-2 content-start gap-2">
+                  {active.items!.map(({ icon: Icon, href, title, text }) => (
+                    <Link key={title.en} href={`/${locale}${href}`} onClick={() => setOpen(null)}
+                      className="group flex items-center gap-4 rounded-2xl border border-transparent p-4 transition duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white/80 hover:shadow-lg">
+                      <span className="bg-brand-gradient flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white shadow-md transition duration-200 group-hover:scale-110">
+                        <Icon className="h-6 w-6" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="text-ink block text-base font-bold">{title[locale]}</span>
+                        <span className="block text-sm text-gray-600">{text[locale]}</span>
+                      </span>
+                      <ArrowRight className="text-brand-500 h-4 w-4 -translate-x-2 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
+                    </Link>
+                  ))}
+                </div>
+                {active.promo && (
+                  <Link href={`/${locale}${active.promo.href}`} onClick={() => setOpen(null)}
+                    className="group bg-brand-gradient relative flex w-64 shrink-0 flex-col justify-between overflow-hidden rounded-3xl p-6 text-white shadow-xl xl:w-80">
+                    <QrCode aria-hidden="true" className="absolute -right-8 -bottom-8 h-44 w-44 rotate-12 opacity-15 transition duration-500 group-hover:rotate-0 group-hover:scale-110" />
+                    <span className="relative text-2xl font-extrabold">{active.promo.title[locale]}</span>
+                    <span className="relative mt-10 inline-flex w-fit items-center gap-2 rounded-full border border-white/40 bg-white/20 px-4 py-2 text-sm font-semibold backdrop-blur">
+                      {active.promo.cta[locale]} <ArrowRight className="h-4 w-4" />
+                    </span>
+                  </Link>
+                )}
+              </div>
+            </div>
+          </div>
+        </>
+      )}
+    </nav>
+  );
+}
+
+/* ===== Header ===== */
 export function Header() {
   const t = useTranslations("Nav");
   const locale = useLocale();
@@ -83,15 +213,12 @@ export function Header() {
     return segments.join("/") || `/${targetLocale}`;
   };
 
-  const isActive = (href: string) => {
-    const fullHref = `/${locale}${href}`;
-    return href === "" ? pathname === fullHref : pathname.startsWith(fullHref);
-  };
+  const isActive = (href: string) => pathname.startsWith(`/${locale}${href}`);
 
   return (
     <>
       <header className="sticky top-0 z-50 w-full px-4 pt-4 sm:px-6 lg:px-8">
-        <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between rounded-full border border-gray-200/80 bg-white/95 px-4 shadow-lg shadow-gray-900/5 backdrop-blur-md sm:px-6">
+        <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between rounded-full px-4 before:absolute before:inset-0 before:-z-10 before:rounded-full before:border before:border-white/60 before:bg-white/70 before:shadow-lg before:shadow-gray-900/10 before:backdrop-blur-xl before:backdrop-saturate-150 sm:px-6">
           <Link href={`/${locale}`} className="flex items-center text-2xl font-extrabold tracking-tight hover:opacity-90">
             <span className="text-brand-gradient">x2</span>
             <span className="text-ink">
@@ -100,23 +227,9 @@ export function Header() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-1 rounded-full bg-gray-100/80 p-1 md:flex">
-            {DESKTOP_LINKS.map((item) => (
-              <Link
-                key={item.key}
-                href={`/${locale}${item.href}`}
-                className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
-                  isActive(item.href)
-                    ? "bg-brand-gradient font-semibold text-white shadow-sm"
-                    : "text-gray-600 hover:bg-white/60 hover:text-ink"
-                }`}
-              >
-                {t(item.key)}
-              </Link>
-            ))}
-          </nav>
+          <DesktopNav />
 
-          <div className="hidden items-center gap-2.5 md:flex">
+          <div className="hidden items-center gap-2.5 lg:flex">
             {/* Selector limbă */}
             <div className="relative">
               <button
@@ -194,7 +307,7 @@ export function Header() {
               </>
             )}
           </div>
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-2 lg:hidden">
             {user && <Avatar user={user} />}
             <button
               type="button"
@@ -208,7 +321,7 @@ export function Header() {
           </div>
 
           <div
-            className={`absolute top-[calc(100%+10px)] right-0 left-0 z-50 rounded-3xl border border-gray-200 bg-white p-4 shadow-2xl transition md:hidden ${
+            className={`absolute top-[calc(100%+10px)] right-0 left-0 z-50 rounded-3xl border border-white/60 bg-white/85 p-4 max-h-[calc(100dvh-7rem)] overflow-y-auto shadow-2xl backdrop-blur-2xl backdrop-saturate-150 transition lg:hidden ${
               mobileOpen ? "opacity-100" : "pointer-events-none -translate-y-3 opacity-0"
             }`}
           >
@@ -246,7 +359,7 @@ export function Header() {
                   key={item.key}
                   href={`/${locale}${item.href}`}
                   className={`flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-medium ${
-                    isActive(item.href) ? "bg-brand-50 font-semibold text-brand-500" : "text-gray-700 hover:bg-gray-50"
+                    item.href && isActive(item.href) ? "bg-brand-50 font-semibold text-brand-500" : "text-gray-700 hover:bg-gray-50"
                   }`}
                 >
                   <item.icon className="h-4 w-4" />
@@ -278,7 +391,7 @@ export function Header() {
       <div
         onClick={() => setMobileOpen(false)}
         aria-hidden="true"
-        className={`fixed inset-0 z-40 bg-gray-900/25 transition-opacity md:hidden ${
+        className={`fixed inset-0 z-40 bg-gray-900/25 transition-opacity lg:hidden ${
           mobileOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
