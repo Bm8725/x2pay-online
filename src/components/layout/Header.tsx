@@ -115,13 +115,13 @@ function DesktopNav() {
       {MENUS.map((m) =>
         m.href ? (
           <Link key={m.id} href={`/${locale}${m.href}`} onMouseEnter={() => show(null)} onFocus={() => show(null)}
-            className={`${pill} text-[#0b1b3b] hover:bg-[#eef2ff]`}>
+            className={`${pill} text-ink hover:bg-brand-50`}>
             {m.label[locale]}
           </Link>
         ) : (
           <button key={m.id} type="button" aria-expanded={open === m.id}
             onMouseEnter={() => show(m.id)} onFocus={() => show(m.id)} onClick={() => show(m.id)}
-            className={`${pill} ${open === m.id ? "bg-[#0b1b3b] text-white" : "text-[#0b1b3b] hover:bg-[#eef2ff]"}`}>
+            className={`${pill} ${open === m.id ? "bg-brand-50 text-brand-500" : "text-ink hover:bg-brand-50"}`}>
             {m.label[locale]}
             <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open === m.id ? "rotate-180" : ""}`} />
           </button>
@@ -134,7 +134,7 @@ function DesktopNav() {
         onMouseEnter={() => show(last)}
       >
         <div
-          className={`rounded-[1.75rem] border border-white/70 bg-white/85 p-4 shadow-2xl ring-1 shadow-gray-900/15 ring-gray-900/5 backdrop-blur-2xl backdrop-saturate-150 transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-none xl:p-6 ${
+          className={`rounded-[1.75rem] border border-white/70 bg-white/95 p-4 shadow-2xl ring-1 shadow-gray-900/15 ring-gray-900/5 backdrop-blur-3xl transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-none xl:p-6 ${
             open ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
           }`}
         >
@@ -149,24 +149,24 @@ function DesktopNav() {
                 <div className="grid flex-1 grid-cols-2 content-start gap-2 xl:gap-3">
                   {m.items!.map(({ icon: Icon, href, title, text }) => (
                     <Link key={title.en} href={`/${locale}${href}`} onClick={() => setOpen(null)}
-                      className="group flex items-center gap-4 rounded-2xl p-4 transition-colors duration-200 hover:bg-[#eef2ff] xl:p-5">
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#eef2ff] text-[#1f4bff] transition-colors group-hover:bg-[#1f4bff] group-hover:text-white xl:h-14 xl:w-14">
-                        <Icon className="h-6 w-6 xl:h-7 xl:w-7" />
+                      className="group flex items-center gap-4 rounded-2xl p-3 transition-colors duration-200 hover:bg-brand-50">
+                      <span className="bg-brand-50 text-brand-500 group-hover:bg-brand-gradient flex h-9 w-9 shrink-0 items-center justify-center rounded-lg group-hover:text-white">
+                        <Icon className="h-[18px] w-[18px]" />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="text-ink block text-base font-bold xl:text-lg">{title[locale]}</span>
                         <span className="block text-sm text-gray-600 xl:text-[15px]">{text[locale]}</span>
                       </span>
-                      <ArrowRight className="h-4 w-4 shrink-0 -translate-x-1 text-[#1f4bff] opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
+                      <ArrowRight className="text-brand-500 h-4 w-4 shrink-0 -translate-x-1 opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
                     </Link>
                   ))}
                 </div>
                 {m.promo && (
                   <Link href={`/${locale}${m.promo.href}`} onClick={() => setOpen(null)}
-                    className="group relative flex min-h-56 w-64 shrink-0 flex-col justify-between overflow-hidden rounded-3xl bg-linear-to-br from-[#0b1b3b] via-[#132a63] to-[#1f4bff] p-6 text-white xl:w-80 xl:p-8">
+                    className="group relative flex min-h-56 w-64 shrink-0 flex-col justify-between overflow-hidden rounded-3xl bg-brand-gradient p-6 text-white xl:w-80 xl:p-8">
                     <QrCode aria-hidden="true" className="absolute -right-8 -bottom-8 h-48 w-48 opacity-15" />
                     <span className="relative text-2xl font-extrabold xl:text-3xl">{m.promo.title[locale]}</span>
-                    <span className="relative inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-[#0b1b3b] transition-transform group-hover:translate-x-1">
+                    <span className="relative inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-brand-500 text-sm font-bold transition-transform group-hover:translate-x-1">
                       {m.promo.cta[locale]} <ArrowRight className="h-4 w-4" />
                     </span>
                   </Link>
@@ -308,10 +308,10 @@ export function Header() {
               </>
             ) : (
               <>
-                <Link href={`/${locale}/login`} className="rounded-full border border-[#0b1b3b]/15 px-5 py-2 text-sm font-semibold text-[#0b1b3b] transition-colors hover:bg-[#eef2ff]">
+                <Link href={`/${locale}/login`} className="rounded-full text-ink hover:bg-brand-50 border border-gray-200 px-5 py-2 text-sm font-semibold transition-colors">
                   {t("signIn")}
                 </Link>
-                <Link href={`/${locale}/register`} className="inline-flex items-center gap-1.5 rounded-full bg-[#0b1b3b] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1f4bff]">
+                <Link href={`/${locale}/register`} className="inline-flex items-center gap-1.5 rounded-full bg-brand-gradient px-5 py-2 text-sm font-semibold text-white transition hover:opacity-90">
                   {t("getStarted")}
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
