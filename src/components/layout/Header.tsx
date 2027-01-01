@@ -138,7 +138,7 @@ function DesktopNav() {
         onMouseEnter={() => show(last)}
       >
         <div
-          className={`rounded-[1.75rem] border border-white/70 bg-white/95 p-4 shadow-2xl ring-1 shadow-gray-900/15 ring-gray-900/5 backdrop-blur-3xl transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-none xl:p-6 ${
+          className={`rounded-[1.75rem] border border-white/70 bg-white/70 p-4 shadow-2xl ring-1 shadow-gray-900/15 ring-gray-900/5 backdrop-blur-xl backdrop-saturate-150 transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-none xl:p-6 ${
             open ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
           }`}
         >
