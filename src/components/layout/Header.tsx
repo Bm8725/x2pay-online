@@ -96,14 +96,14 @@ function DesktopNav() {
   const [open, setOpen] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  const show = (id: string | null) => { clearTimeout(timer.current); setOpen(id); };
+  const [last, setLast] = useState("product");   // continutul ramane cat se inchide
+  const show = (id: string | null) => { clearTimeout(timer.current); setOpen(id); if (id) setLast(id); };
   const hideSoon = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(null), 150); };
 
   useEffect(() => { setOpen(null); }, [pathname]);
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  const active = MENUS.find((m) => m.id === open && m.items);
-  const pill = "flex items-center gap-1 rounded-full px-4 py-1.5 text-sm font-medium transition";
+  const pill = "flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium transition-colors duration-200 xl:px-5";
 
   return (
     <nav
@@ -128,44 +128,54 @@ function DesktopNav() {
         )
       )}
 
-      {active && (
-        <>
-          <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-20 bg-gray-900/15 transition-opacity duration-300 starting:opacity-0" />
-          <div className="absolute top-full right-0 left-0 z-50 pt-3" onMouseEnter={() => show(active.id)}>
-            <div key={active.id} className="relative overflow-hidden rounded-[2rem] border border-white/70 bg-white/70 p-4 shadow-2xl ring-1 shadow-gray-900/20 ring-gray-900/5 backdrop-blur-2xl backdrop-saturate-200 transition duration-300 ease-out motion-reduce:transition-none starting:-translate-y-3 starting:scale-[0.98] starting:opacity-0">
-              <div aria-hidden="true" className="bg-brand-gradient pointer-events-none absolute -top-24 -left-16 h-56 w-56 rounded-full opacity-20 blur-3xl" />
-              <div aria-hidden="true" className="bg-brand-red pointer-events-none absolute right-40 -bottom-28 h-56 w-56 rounded-full opacity-10 blur-3xl" />
-              <div className="relative flex gap-4">
-                <div className="grid flex-1 grid-cols-2 content-start gap-2">
-                  {active.items!.map(({ icon: Icon, href, title, text }) => (
+      {/* mereu in pagina: se anima doar aparitia, fara reconstruire */}
+      <div
+        className={`absolute top-full right-0 left-0 z-50 pt-3 transition-[visibility] duration-300 ${open ? "visible" : "invisible"}`}
+        onMouseEnter={() => show(last)}
+      >
+        <div
+          className={`rounded-[1.75rem] border border-white/70 bg-white/85 p-4 shadow-2xl ring-1 shadow-gray-900/15 ring-gray-900/5 backdrop-blur-2xl backdrop-saturate-150 transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-none xl:p-6 ${
+            open ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
+          }`}
+        >
+          <div className="grid">
+            {MENUS.filter((m) => m.items).map((m) => (
+              <div
+                key={m.id}
+                className={`flex gap-4 transition-[opacity,visibility] duration-200 [grid-area:1/1] xl:gap-6 ${
+                  last === m.id ? "visible opacity-100" : "invisible opacity-0"
+                }`}
+              >
+                <div className="grid flex-1 grid-cols-2 content-start gap-2 xl:gap-3">
+                  {m.items!.map(({ icon: Icon, href, title, text }) => (
                     <Link key={title.en} href={`/${locale}${href}`} onClick={() => setOpen(null)}
-                      className="group flex items-center gap-4 rounded-2xl border border-transparent p-4 transition duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white/80 hover:shadow-lg">
-                      <span className="bg-brand-gradient flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white shadow-md transition duration-200 group-hover:scale-110">
-                        <Icon className="h-6 w-6" />
+                      className="group flex items-center gap-4 rounded-2xl p-4 transition-colors duration-200 hover:bg-gray-900/5 xl:p-5">
+                      <span className="bg-brand-50 text-brand-500 group-hover:bg-brand-gradient flex h-12 w-12 shrink-0 items-center justify-center rounded-xl group-hover:text-white xl:h-14 xl:w-14">
+                        <Icon className="h-6 w-6 xl:h-7 xl:w-7" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="text-ink block text-base font-bold">{title[locale]}</span>
-                        <span className="block text-sm text-gray-600">{text[locale]}</span>
+                        <span className="text-ink block text-base font-bold xl:text-lg">{title[locale]}</span>
+                        <span className="block text-sm text-gray-600 xl:text-[15px]">{text[locale]}</span>
                       </span>
-                      <ArrowRight className="text-brand-500 h-4 w-4 -translate-x-2 opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
+                      <ArrowRight className="text-brand-500 h-4 w-4 shrink-0 -translate-x-1 opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
                     </Link>
                   ))}
                 </div>
-                {active.promo && (
-                  <Link href={`/${locale}${active.promo.href}`} onClick={() => setOpen(null)}
-                    className="group bg-brand-gradient relative flex w-64 shrink-0 flex-col justify-between overflow-hidden rounded-3xl p-6 text-white shadow-xl xl:w-80">
-                    <QrCode aria-hidden="true" className="absolute -right-8 -bottom-8 h-44 w-44 rotate-12 opacity-15 transition duration-500 group-hover:rotate-0 group-hover:scale-110" />
-                    <span className="relative text-2xl font-extrabold">{active.promo.title[locale]}</span>
-                    <span className="relative mt-10 inline-flex w-fit items-center gap-2 rounded-full border border-white/40 bg-white/20 px-4 py-2 text-sm font-semibold backdrop-blur">
-                      {active.promo.cta[locale]} <ArrowRight className="h-4 w-4" />
+                {m.promo && (
+                  <Link href={`/${locale}${m.promo.href}`} onClick={() => setOpen(null)}
+                    className="group bg-brand-gradient relative flex min-h-56 w-64 shrink-0 flex-col justify-between overflow-hidden rounded-3xl p-6 text-white xl:w-80 xl:p-8">
+                    <QrCode aria-hidden="true" className="absolute -right-8 -bottom-8 h-48 w-48 opacity-15" />
+                    <span className="relative text-2xl font-extrabold xl:text-3xl">{m.promo.title[locale]}</span>
+                    <span className="relative inline-flex w-fit items-center gap-2 rounded-full bg-white/20 px-5 py-2.5 text-sm font-semibold transition-colors group-hover:bg-white/30">
+                      {m.promo.cta[locale]} <ArrowRight className="h-4 w-4" />
                     </span>
                   </Link>
                 )}
               </div>
-            </div>
+            ))}
           </div>
-        </>
-      )}
+        </div>
+      </div>
     </nav>
   );
 }
@@ -218,7 +228,7 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-50 w-full px-4 pt-4 sm:px-6 lg:px-8">
-        <div className="relative mx-auto flex h-16 max-w-7xl items-center justify-between rounded-full px-4 before:absolute before:inset-0 before:-z-10 before:rounded-full before:border before:border-white/60 before:bg-white/70 before:shadow-lg before:shadow-gray-900/10 before:backdrop-blur-xl before:backdrop-saturate-150 sm:px-6">
+        <div className="relative mx-auto flex h-16 max-w-7xl lg:h-[4.5rem] items-center justify-between rounded-full px-4 before:absolute before:inset-0 before:-z-10 before:rounded-full before:border before:border-white/60 before:bg-white/70 before:shadow-lg before:shadow-gray-900/10 before:backdrop-blur-xl before:backdrop-saturate-150 sm:px-6">
           <Link href={`/${locale}`} className="flex items-center text-2xl font-extrabold tracking-tight hover:opacity-90">
             <span className="text-brand-gradient">x2</span>
             <span className="text-ink">
