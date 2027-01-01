@@ -8,7 +8,7 @@ import type { Session } from "next-auth";
 import { useLocale, useTranslations } from "next-intl";
 import {
   Menu, X, ChevronDown, Info, Mail, ArrowRight, LogOut, ShoppingBag,
-  Banknote, Building2, Coffee, Car, Milk, QrCode, ShoppingBasket, Zap, type LucideIcon,
+  Banknote, Building2, Coffee, Home, Car, Milk, QrCode, ShoppingBasket, Zap, type LucideIcon,
 } from "lucide-react";
 import { LocaleFlag } from "@/components/ui/LocaleFlag";
 import { getCart } from "@/lib/cart";
@@ -20,7 +20,7 @@ const LOCALES = [
 ] as const;
 
 const MOBILE_DRAWER_LINKS = [
-  { key: "home", href: "", icon: Building2 },
+  { key: "home", href: "", icon: Home },
   { key: "pricing", href: "/pricing", icon: Banknote },
   { key: "about", href: "/about", icon: Info },
   { key: "contact", href: "/contact", icon: Mail },
@@ -98,6 +98,10 @@ function DesktopNav() {
 
   const [last, setLast] = useState("product");   // continutul ramane cat se inchide
   const show = (id: string | null) => { clearTimeout(timer.current); setOpen(id); if (id) setLast(id); };
+  const showSoon = (id: string) => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => show(id), open ? 0 : 90);
+  };
   const hideSoon = () => { clearTimeout(timer.current); timer.current = setTimeout(() => setOpen(null), 150); };
 
   useEffect(() => { setOpen(null); }, [pathname]);
@@ -107,7 +111,7 @@ function DesktopNav() {
 
   return (
     <nav
-      className="hidden items-center gap-1 lg:flex"
+      className="hidden items-center gap-1 self-stretch lg:flex"
       onMouseLeave={hideSoon}
       onKeyDown={(e) => e.key === "Escape" && setOpen(null)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && hideSoon()}
@@ -115,13 +119,13 @@ function DesktopNav() {
       {MENUS.map((m) =>
         m.href ? (
           <Link key={m.id} href={`/${locale}${m.href}`} onMouseEnter={() => show(null)} onFocus={() => show(null)}
-            className={`${pill} text-ink hover:bg-brand-50`}>
+            className={`${pill} ${pathname.startsWith(`/${locale}${m.href}`) ? "text-brand-500 font-semibold" : "text-ink hover:text-brand-500"}`}>
             {m.label[locale]}
           </Link>
         ) : (
           <button key={m.id} type="button" aria-expanded={open === m.id}
-            onMouseEnter={() => show(m.id)} onFocus={() => show(m.id)} onClick={() => show(m.id)}
-            className={`${pill} ${open === m.id ? "bg-brand-50 text-brand-500" : "text-ink hover:bg-brand-50"}`}>
+            onMouseEnter={() => showSoon(m.id)} onFocus={() => show(m.id)} onClick={() => show(m.id)}
+            className={`${pill} ${open === m.id ? "bg-gray-100 text-brand-500" : "text-ink hover:text-brand-500"}`}>
             {m.label[locale]}
             <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open === m.id ? "rotate-180" : ""}`} />
           </button>
@@ -149,15 +153,14 @@ function DesktopNav() {
                 <div className="grid flex-1 grid-cols-2 content-start gap-2 xl:gap-3">
                   {m.items!.map(({ icon: Icon, href, title, text }) => (
                     <Link key={title.en} href={`/${locale}${href}`} onClick={() => setOpen(null)}
-                      className="group flex items-center gap-4 rounded-2xl p-3 transition-colors duration-200 hover:bg-brand-50">
-                      <span className="bg-brand-50 text-brand-500 group-hover:bg-brand-gradient flex h-9 w-9 shrink-0 items-center justify-center rounded-lg group-hover:text-white">
+                      className="group flex items-center gap-4 rounded-2xl p-3 transition-colors duration-150 hover:bg-gray-50">
+                      <span className="bg-brand-50 text-brand-500 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg">
                         <Icon className="h-[18px] w-[18px]" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="text-ink block text-base font-bold xl:text-lg">{title[locale]}</span>
+                        <span className="text-ink group-hover:text-brand-500 block text-base font-bold transition-colors">{title[locale]}</span>
                         <span className="block text-sm text-gray-600 xl:text-[15px]">{text[locale]}</span>
                       </span>
-                      <ArrowRight className="text-brand-500 h-4 w-4 shrink-0 -translate-x-1 opacity-0 transition duration-200 group-hover:translate-x-0 group-hover:opacity-100" />
                     </Link>
                   ))}
                 </div>
@@ -166,7 +169,7 @@ function DesktopNav() {
                     className="group relative flex min-h-56 w-64 shrink-0 flex-col justify-between overflow-hidden rounded-3xl bg-brand-gradient p-6 text-white xl:w-80 xl:p-8">
                     <QrCode aria-hidden="true" className="absolute -right-8 -bottom-8 h-48 w-48 opacity-15" />
                     <span className="relative text-2xl font-extrabold xl:text-3xl">{m.promo.title[locale]}</span>
-                    <span className="relative inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-brand-500 text-sm font-bold transition-transform group-hover:translate-x-1">
+                    <span className="relative inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-brand-500 text-sm font-bold transition-opacity group-hover:opacity-90">
                       {m.promo.cta[locale]} <ArrowRight className="h-4 w-4" />
                     </span>
                   </Link>
